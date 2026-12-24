@@ -22,6 +22,21 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; }
 
+    /* Login Overlay */
+    #loginOverlay {
+      position: fixed; inset: 0; z-index: 5000;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .login-box {
+      background: #fff; width: 100%; max-width: 400px; border-radius: 14px;
+      padding: 24px 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+    }
+    .login-title { font-size: 19px; font-weight: 800; color: var(--primary); margin: 0 0 4px; text-align: center; }
+    .login-sub { font-size: 12.5px; color: var(--muted); text-align: center; margin-bottom: 18px; }
+    .login-err { color: var(--danger); font-size: 12px; margin-bottom: 10px; min-height: 16px; text-align: center; font-weight: 600; }
+    .login-hint { margin-top: 14px; padding: 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; font-size: 11.5px; color: #475569; line-height: 1.5; }
+
     /* Header */
     header {
       background: var(--primary);
@@ -39,6 +54,11 @@
     }
     header h1 { font-size: 15px; margin: 0; font-weight: 700; display: flex; align-items: center; gap: 6px; }
     .header-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .user-chip {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
 
     /* Buttons & Inputs */
     button, select, input, textarea {
@@ -62,12 +82,10 @@
     /* Layout */
     .container { max-width: 1400px; margin: 0 auto; padding: 10px; display: flex; flex-direction: column; gap: 12px; }
     .top-grid { display: grid; grid-template-columns: 360px 1fr; gap: 12px; align-items: start; }
-    @media (max-width: 900px) {
-      .top-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .top-grid { grid-template-columns: 1fr; } }
 
     .card { background: var(--card); border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; }
-    .card-header { padding: 10px 14px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 13px; text-transform: uppercase; color: var(--primary); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; }
+    .card-header { padding: 10px 14px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 13px; text-transform: uppercase; color: var(--primary); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; flex-wrap: wrap; gap: 6px; }
     .card-body { padding: 12px 14px; }
 
     /* Filter Grid */
@@ -89,20 +107,13 @@
     @media (max-width: 900px) { #map { height: 340px; } }
     .map-hint { padding: 8px 12px; font-size: 12px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
-    /* Permanent Label for Blue Pins */
     .store-label {
-      background: #ffffff;
-      border: 1.5px solid #2563eb;
-      border-radius: 4px;
-      color: #1e3a8a;
-      font-weight: 700;
-      font-size: 11px;
-      padding: 1px 5px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-      white-space: nowrap;
+      background: #ffffff; border: 1.5px solid #2563eb; border-radius: 4px;
+      color: #1e3a8a; font-weight: 700; font-size: 11px; padding: 1px 5px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2); white-space: nowrap;
     }
 
-    /* Store List Table (Below Map) */
+    /* Tables */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: middle; }
@@ -112,11 +123,11 @@
     tr:hover td { background: #f8fafc; }
 
     /* Tabs */
-    .tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--border); margin-bottom: 10px; }
+    .tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--border); margin-bottom: 6px; flex-wrap: wrap; }
     .tab-btn { padding: 8px 14px; font-weight: 700; border: none; background: transparent; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -2px; }
     .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal-backdrop.open { display: flex; }
     .modal { background: #fff; width: 100%; max-width: 780px; max-height: 92vh; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
@@ -128,89 +139,48 @@
     .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #374151; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; }
 
-    /* Product rows inside modal */
     .prod-row { display: grid; grid-template-columns: 1.3fr 0.8fr 1fr 0.9fr 1fr 0.9fr auto; gap: 6px; margin-bottom: 6px; align-items: center; background: #f8fafc; padding: 6px; border-radius: 6px; border: 1px solid var(--border); }
-    @media (max-width: 700px) {
-      .prod-row { grid-template-columns: 1fr 1fr; }
-    }
+    @media (max-width: 700px) { .prod-row { grid-template-columns: 1fr 1fr; } }
     .prod-row input, .prod-row select { padding: 5px 6px; font-size: 12px; }
+
     .dup-banner {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      margin-bottom: 10px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      background: #fef3c7; border: 1px solid #f59e0b; color: #78350f;
+      border-radius: 8px; padding: 9px 12px; font-size: 12.5px; margin-bottom: 10px;
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .dup-banner.show { display: flex; }
+    .dup-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .gps-status { font-size: 11.5px; color: #1e3a8a; margin-top: 4px; min-height: 16px; }
     .gmaps-link { font-size: 11.5px; color: #2563eb; text-decoration: none; font-weight: 600; }
 
-    .dup-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .photo-box {
-      border: 1px dashed #cbd5e1;
-      border-radius: 8px;
-      padding: 8px;
-      background: #f8fafc;
-      margin-top: 6px;
-    }
-    .photo-preview {
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 6px;
-      display: none;
-      margin-top: 6px;
-      border: 1px solid var(--border);
-    }
+    .photo-box { border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px; background: #f8fafc; margin-top: 6px; }
+    .photo-preview { max-width: 100%; max-height: 220px; border-radius: 6px; display: none; margin-top: 6px; border: 1px solid var(--border); }
     .photo-preview.show { display: block; }
-    .thumb-img {
-      width: 54px;
-      height: 40px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .badge-visit {
-      display: inline-block;
-      background: #dbeafe;
-      color: #1e3a8a;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      margin-left: 4px;
-    }
+    .thumb-img { width: 54px; height: 40px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; }
+    .badge-visit { display: inline-block; background: #dbeafe; color: #1e3a8a; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
+    .badge-role { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e0e7ff; color: #1e3a8a; }
 
+    /* Daily Check-in Photo Gallery (Manager View) */
+    .daily-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .daily-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }
+    .daily-card img { width: 100%; height: 150px; object-fit: cover; cursor: pointer; background: #e2e8f0; display: block; }
+    .daily-card-body { padding: 8px 10px; font-size: 12px; }
 
-
-    /* Report Preview (Matches BCTT 02-12.xlsx) */
+    /* Report Preview */
     .report-sheet {
-      background: #fff;
-      padding: 20px 24px;
-      border: 1px solid #cbd5e1;
-      font-family: "Times New Roman", Times, serif;
-      color: #000;
-      font-size: 13px;
-      line-height: 1.4;
+      background: #fff; padding: 20px 24px; border: 1px solid #cbd5e1;
+      font-family: "Times New Roman", Times, serif; color: #000; font-size: 13px; line-height: 1.4;
     }
     .report-title { text-align: center; font-weight: bold; font-size: 17px; margin-bottom: 12px; text-transform: uppercase; }
     .report-meta { margin-bottom: 10px; font-size: 13.5px; }
-    .report-meta div { margin-bottom: 3px; }
     .report-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12px; font-family: "Times New Roman", Times, serif; }
     .report-table th, .report-table td { border: 1px solid #000; padding: 5px 6px; }
     .report-table th { background: #e2e8f0 !important; color: #000; text-align: center; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .report-sign { display: flex; justify-content: flex-end; margin-top: 24px; padding-right: 40px; text-align: center; font-size: 13.5px; }
 
-    /* Print / Export PDF Styling */
     @media print {
       body { background: #fff !important; }
-      header, .no-print, #filterCard, #mapCard, #storeListCard, #allStoresCard, .tabs, .modal-backdrop { display: none !important; }
+      #loginOverlay, header, .no-print, #filterCard, #mapCard, #storeListCard, #allStoresCard, #dailyCheckinCard, #regionStatsCard, #adminUsersCard, .tabs, .modal-backdrop { display: none !important; }
       .container { padding: 0; max-width: 100%; }
       #reportCard { display: block !important; border: none !important; box-shadow: none !important; }
       #reportCard .card-header { display: none !important; }
@@ -222,178 +192,267 @@
 </head>
 <body>
 
-<header class="no-print">
-  <h1>🗺️ Bản đồ VLXD & Báo cáo Thị trường</h1>
-  <div class="header-actions">
-    <select id="roleSelect" title="Chọn vai trò xem">
-      <option value="QLTT">QLTT (Tỉnh)</option>
-      <option value="TRUONG_KHU_VUC" selected>Trưởng khu vực</option>
-      <option value="HDQT">HĐQT / Ban GĐ</option>
-    </select>
-    <button class="btn btn-primary" onclick="openCheckinModal()">+ Thêm cửa hàng / Check-in</button>
-    <button class="btn btn-success" onclick="exportPDF()">🖨️ Xuất PDF Báo cáo</button>
+<!-- LOGIN OVERLAY -->
+<div id="loginOverlay">
+  <div class="login-box">
+    <h2 class="login-title">🗺️ VLXD & Thị Trường</h2>
+    <div class="login-sub">Đăng nhập hệ thống báo cáo & phân quyền theo cấp bậc</div>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label>ID đăng nhập</label>
+      <input type="text" id="loginUser" placeholder="Nhập ID..." autocomplete="username" />
+    </div>
+    <div class="form-group" style="margin-bottom:8px;">
+      <label>Mật khẩu</label>
+      <input type="password" id="loginPass" placeholder="Nhập mật khẩu..." autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()" />
+    </div>
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn btn-blue" style="width:100%;justify-content:center;padding:10px;font-size:14px;" onclick="doLogin()">Đăng nhập</button>
+    <div class="login-hint">
+      <b>Tài khoản mẫu để test (Admin có thể tạo/sửa/xóa thêm):</b><br/>
+      • Admin: <code>admin</code> / <code>admin123</code><br/>
+      • QLTT: <code>qltt1</code> / <code>123456</code><br/>
+      • Trưởng khu vực: <code>tkv</code> / <code>123456</code><br/>
+      • HĐQT / GĐ: <code>hdqt</code> / <code>123456</code>
+    </div>
   </div>
-</header>
+</div>
 
-<div class="container">
-  <!-- TOP: FILTER + MAP -->
-  <div class="top-grid no-print">
-    <!-- Filter Panel -->
-    <div class="card" id="filterCard">
+<!-- MAIN APP -->
+<div id="appRoot" style="display:none;">
+  <header class="no-print">
+    <h1>🗺️ Bản đồ VLXD & Báo cáo Thị trường</h1>
+    <div class="header-actions">
+      <span class="user-chip" id="userChip"></span>
+      <button class="btn btn-primary" id="btnAddStoreHeader" onclick="openCheckinModal()">+ Thêm cửa hàng / Check-in</button>
+      <button class="btn btn-success" id="btnExportPdfHeader" onclick="exportPDF()">🖨️ Xuất PDF Báo cáo</button>
+      <button class="btn btn-light" onclick="doLogout()">Đăng xuất</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- TOP: FILTER + MAP -->
+    <div class="top-grid no-print">
+      <div class="card" id="filterCard">
+        <div class="card-header">
+          <span>Bộ lọc địa bàn</span>
+          <button class="btn btn-light" style="padding:3px 7px;font-size:11px;" onclick="resetFilters()">Đặt lại</button>
+        </div>
+        <div class="card-body">
+          <div class="mode-switch">
+            <button class="mode-btn active" id="btnAfterMerge" onclick="setAdminMode('after')">Sau sáp nhập</button>
+            <button class="mode-btn" id="btnBeforeMerge" onclick="setAdminMode('before')">Trước sáp nhập</button>
+          </div>
+          <div class="filter-group">
+            <div class="filter-row">
+              <label id="lblProvince">Tỉnh / Thành phố (Sau sáp nhập)</label>
+              <select id="filterProvince" onchange="onProvinceChange()">
+                <option value="">-- Tất cả Tỉnh / TP --</option>
+              </select>
+            </div>
+            <div class="filter-row">
+              <label id="lblDistrict">Khu vực quản lý</label>
+              <select id="filterDistrict" onchange="onDistrictChange()">
+                <option value="">-- Tất cả --</option>
+              </select>
+            </div>
+            <div class="filter-row">
+              <label id="lblWard">Xã / Phường (mới)</label>
+              <select id="filterWard" onchange="applyFilters()">
+                <option value="">-- Tất cả Xã / Phường --</option>
+              </select>
+            </div>
+            <div class="filter-row">
+              <label>Tìm tên cửa hàng / người làm việc</label>
+              <input type="text" id="filterSearch" placeholder="Ví dụ: Xuân Huấn, Cô Xuân..." oninput="applyFilters()" />
+            </div>
+            <div class="filter-row">
+              <label>Ngày xem check-in / báo cáo</label>
+              <input type="date" id="reportDate" onchange="onDateChange()" />
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiStores">0</div>
+              <div class="kpi-lbl">Cửa hàng</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiVolume">0</div>
+              <div class="kpi-lbl">Tổng SL TB (tấn)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpiBrands">0</div>
+              <div class="kpi-lbl">Dòng báo giá</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="mapCard">
+        <div class="card-header">
+          <span>Bản đồ hệ thống đại lý (Ghim xanh + Tên)</span>
+          <span style="font-size:11px;font-weight:500;color:#475569;">Chạm ghim để xem chi tiết & Google Maps</span>
+        </div>
+        <div id="map"></div>
+        <div class="map-hint">
+          <span>🔵 Ghim xanh hiển thị cố định tên từng đại lý đã lọc.</span>
+          <button class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="fitMapToStores()">Căn giữa bản đồ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS (Dynamic per role) -->
+    <div class="tabs no-print" id="mainTabs"></div>
+
+    <!-- 1. DAILY CHECK-IN MONITOR (For Trưởng khu vực trở lên & Admin) -->
+    <div class="card no-print" id="dailyCheckinCard" style="display:none;">
       <div class="card-header">
-        <span>Bộ lọc địa bàn</span>
-        <button class="btn btn-light" style="padding:3px 7px;font-size:11px;" onclick="resetFilters()">Đặt lại</button>
+        <span>📅 Thông tin Check-in hàng ngày của QLTT các khu vực</span>
+        <span style="font-size:12px;color:#1e3a8a;">Ngày: <b id="dailyDateLabel"></b></span>
       </div>
       <div class="card-body">
-        <div class="mode-switch">
-          <button class="mode-btn active" id="btnAfterMerge" onclick="setAdminMode('after')">Sau sáp nhập</button>
-          <button class="mode-btn" id="btnBeforeMerge" onclick="setAdminMode('before')">Trước sáp nhập</button>
-        </div>
-
-        <div class="filter-group">
-          <div class="filter-row">
-            <label id="lblProvince">Tỉnh / Thành phố (Sau sáp nhập)</label>
-            <select id="filterProvince" onchange="onProvinceChange()">
-              <option value="">-- Tất cả Tỉnh / TP --</option>
-            </select>
-          </div>
-          <div class="filter-row">
-            <label id="lblDistrict">Khu vực / Huyện / TX / TP cũ</label>
-            <select id="filterDistrict" onchange="onDistrictChange()">
-              <option value="">-- Tất cả --</option>
-            </select>
-          </div>
-          <div class="filter-row">
-            <label id="lblWard">Xã / Phường / Thị trấn</label>
-            <select id="filterWard" onchange="applyFilters()">
-              <option value="">-- Tất cả Xã / Phường --</option>
-            </select>
-          </div>
-          <div class="filter-row">
-            <label>Tìm tên cửa hàng / người làm việc</label>
-            <input type="text" id="filterSearch" placeholder="Ví dụ: Xuân Huấn, Cô Xuân..." oninput="applyFilters()" />
-          </div>
-          <div class="filter-row">
-            <label>Ngày báo cáo</label>
-            <input type="date" id="reportDate" onchange="renderReport()" />
-          </div>
-        </div>
-
-        <div class="kpi-grid">
+        <div class="kpi-grid" style="margin-top:0;margin-bottom:12px;">
           <div class="kpi-box">
-            <div class="kpi-val" id="kpiStores">0</div>
-            <div class="kpi-lbl">Cửa hàng</div>
+            <div class="kpi-val" id="dailyCountStores">0</div>
+            <div class="kpi-lbl">Đại lý ghé thăm trong ngày</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-val" id="kpiVolume">0</div>
-            <div class="kpi-lbl">Tổng SL TB (tấn)</div>
+            <div class="kpi-val" id="dailyCountStaff">0</div>
+            <div class="kpi-lbl">Nhân sự QLTT check-in</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-val" id="kpiBrands">0</div>
-            <div class="kpi-lbl">Dòng báo giá</div>
+            <div class="kpi-val" id="dailyCountPhotos">0</div>
+            <div class="kpi-lbl">Hình ảnh chụp trong ngày</div>
           </div>
         </div>
+        <div class="daily-grid" id="dailyGallery"></div>
       </div>
     </div>
 
-    <!-- Map Panel -->
-    <div class="card" id="mapCard">
+    <!-- 2. REGION STATS (For Trưởng khu vực trở lên & Admin) -->
+    <div class="card no-print" id="regionStatsCard" style="display:none;">
       <div class="card-header">
-        <span>Bản đồ phân bố cửa hàng (Ghim xanh + Tên)</span>
-        <span style="font-size:11px;font-weight:500;color:#475569;">Chạm ghim để xem chi tiết</span>
+        <span>📊 Thống kê số lượng đại lý theo từng vùng</span>
+        <span style="font-size:11px;color:#475569;">Chế độ hiện tại: <b id="statsModeLabel">Sau sáp nhập</b></span>
       </div>
-      <div id="map"></div>
-      <div class="map-hint">
-        <span>🔵 Ghim màu xanh hiển thị cố định tên từng cửa hàng đã thêm / lọc được.</span>
-        <button class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="fitMapToStores()">Căn giữa bản đồ</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TABS FOR BOTTOM SECTION -->
-  <div class="tabs no-print">
-    <button class="tab-btn active" id="tabStoreBtn" onclick="switchTab('stores')">📋 Danh sách cửa hàng (sau khi lọc)</button>
-    <button class="tab-btn" id="tabAllStoresBtn" onclick="switchTab('allstores')">🏪 Toàn bộ cửa hàng hệ thống (<span id="allStoresTabCount">0</span>)</button>
-    <button class="tab-btn" id="tabReportBtn" onclick="switchTab('report')">📄 Khuôn mẫu Báo cáo Thị trường (BCTT - Xuất PDF)</button>
-  </div>
-
-  <!-- STORE LIST CARD (SHOWN BELOW FILTER/MAP) -->
-  <div class="card no-print" id="storeListCard">
-    <div class="card-header">
-      <span>Danh sách cửa hàng & bảng giá ghi nhận (<span id="listCount">0</span> điểm)</span>
-      <button class="btn btn-blue" style="padding:4px 10px;font-size:11.5px;" onclick="openCheckinModal()">+ Thêm cửa hàng</button>
-    </div>
-    <div class="card-body table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>STT</th>
-            <th>Tên NPP / Đại lý / Trạm trộn</th>
-            <th>Người làm việc</th>
-            <th>Địa bàn</th>
-            <th>Sản phẩm / Chủng loại</th>
-            <th>SL TB<br/>(tấn)</th>
-            <th>Giá tại NM<br/>trừ hết CK</th>
-            <th>Cước V/c</th>
-            <th>Giá về đến TT</th>
-            <th>Giá nhập ĐL</th>
-            <th>Lợi nhuận NPP</th>
-            <th>Thao tác</th>
-          </tr>
-        </thead>
-        <tbody id="storeTableBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- ALL STORES CARD (FOR QLTT / SYSTEM MANAGEMENT) -->
-  <div class="card no-print" id="allStoresCard" style="display:none;">
-    <div class="card-header">
-      <span>Toàn bộ cửa hàng đã ghé thăm / trên hệ thống (<span id="allListCount">0</span> điểm)</span>
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        <input type="text" id="allSearchInput" placeholder="Lọc nhanh tên, người làm việc, địa bàn..." oninput="renderAllStores()" style="padding:4px 8px;font-size:12px;width:230px;" />
-        <button class="btn btn-blue" style="padding:4px 10px;font-size:11.5px;" onclick="openCheckinModal()">+ Thêm cửa hàng</button>
+      <div class="card-body table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Tỉnh / Thành phố</th>
+              <th>Số đại lý</th>
+              <th>Tổng sản lượng TB (tấn)</th>
+              <th>Số dòng báo giá</th>
+            </tr>
+          </thead>
+          <tbody id="regionStatsBody"></tbody>
+        </table>
       </div>
     </div>
-    <div class="card-body table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>STT</th>
-            <th>Ảnh mới nhất</th>
-            <th>Tên NPP / Đại lý / Trạm trộn</th>
-            <th>Người làm việc</th>
-            <th>Địa bàn (Trước / Sau)</th>
-            <th>Số lần ghé</th>
-            <th>Cập nhật cuối</th>
-            <th>SL TB (tấn)</th>
-            <th>Số SP</th>
-            <th>Thao tác</th>
-          </tr>
-        </thead>
-        <tbody id="allStoresTableBody"></tbody>
-      </table>
-    </div>
-  </div>
 
-  <!-- REPORT CARD (MATCHES BCTT 02-12.xlsx) -->
-  <div class="card" id="reportCard" style="display:none;">
-    <div class="card-header no-print">
-      <span>Bản xem trước Báo cáo Thị trường (chuẩn mẫu BCTT)</span>
-      <div style="display:flex;gap:6px;">
-        <button class="btn btn-light" style="padding:4px 10px;font-size:11.5px;" onclick="openReportMetaModal()">✏️ Sửa thông tin chung / Kế hoạch</button>
-        <button class="btn btn-success" style="padding:4px 10px;font-size:11.5px;" onclick="exportPDF()">🖨️ Xuất PDF</button>
+    <!-- 3. STORE LIST (Filtered) -->
+    <div class="card no-print" id="storeListCard" style="display:none;">
+      <div class="card-header">
+        <span>Danh sách đại lý theo bộ lọc (<span id="listCount">0</span> điểm)</span>
+        <button class="btn btn-blue" id="btnAddStoreList" style="padding:4px 10px;font-size:11.5px;" onclick="openCheckinModal()">+ Thêm cửa hàng</button>
+      </div>
+      <div class="card-body table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Tên NPP / Đại lý / Trạm trộn</th>
+              <th>Người làm việc</th>
+              <th>Địa bàn</th>
+              <th>Sản phẩm / Chủng loại</th>
+              <th>SL TB<br/>(tấn)</th>
+              <th>Giá tại NM<br/>trừ hết CK</th>
+              <th>Cước V/c</th>
+              <th>Giá về đến TT</th>
+              <th>Giá nhập ĐL</th>
+              <th>Lợi nhuận NPP</th>
+              <th id="thStoreActions">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="storeTableBody"></tbody>
+        </table>
       </div>
     </div>
-    <div class="card-body">
-      <div class="report-sheet" id="reportSheet">
-        <!-- Rendered dynamically -->
+
+    <!-- 4. ALL STORES CARD (For QLTT & Admin) -->
+    <div class="card no-print" id="allStoresCard" style="display:none;">
+      <div class="card-header">
+        <span>Toàn bộ cửa hàng đã ghé thăm / trên hệ thống (<span id="allListCount">0</span> điểm)</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="allSearchInput" placeholder="Lọc nhanh tên, người làm việc, địa bàn..." oninput="renderAllStores()" style="padding:4px 8px;font-size:12px;width:230px;" />
+          <button class="btn btn-blue" style="padding:4px 10px;font-size:11.5px;" onclick="openCheckinModal()">+ Thêm cửa hàng</button>
+        </div>
+      </div>
+      <div class="card-body table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Ảnh mới nhất</th>
+              <th>Tên NPP / Đại lý / Trạm trộn</th>
+              <th>Người làm việc</th>
+              <th>Địa bàn (Trước / Sau)</th>
+              <th>Số lần ghé</th>
+              <th>Cập nhật cuối</th>
+              <th>SL TB (tấn)</th>
+              <th>Số SP</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="allStoresTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. REPORT CARD (BCTT - For QLTT & Admin) -->
+    <div class="card" id="reportCard" style="display:none;">
+      <div class="card-header no-print">
+        <span>Bản xem trước Báo cáo Thị trường (chuẩn mẫu BCTT)</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-light" style="padding:4px 10px;font-size:11.5px;" onclick="openReportMetaModal()">✏️ Sửa thông tin chung / Kế hoạch</button>
+          <button class="btn btn-success" style="padding:4px 10px;font-size:11.5px;" onclick="exportPDF()">🖨️ Xuất PDF</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="report-sheet" id="reportSheet"></div>
+      </div>
+    </div>
+
+    <!-- 6. ADMIN USER MANAGEMENT (ADMIN ONLY) -->
+    <div class="card no-print" id="adminUsersCard" style="display:none;">
+      <div class="card-header">
+        <span>🔐 Quản lý tài khoản & Phân quyền nhân sự (Admin)</span>
+        <button class="btn btn-blue" style="padding:4px 10px;font-size:11.5px;" onclick="openUserModal()">+ Tạo tài khoản mới</button>
+      </div>
+      <div class="card-body table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>ID đăng nhập</th>
+              <th>Mật khẩu</th>
+              <th>Họ và tên</th>
+              <th>Ngày sinh</th>
+              <th>Mã NV</th>
+              <th>Chức danh</th>
+              <th>Cấp bậc phân quyền</th>
+              <th>Khu vực</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL: ADD/EDIT STORE & CHECK-IN (BASED ON BCTT 02-12.xlsx) -->
+<!-- MODAL: ADD/EDIT STORE & CHECK-IN -->
 <div class="modal-backdrop" id="checkinModal">
   <div class="modal">
     <div class="modal-header">
@@ -405,8 +464,8 @@
       <div class="dup-banner" id="dupBanner">
         <div id="dupBannerText"></div>
         <div class="dup-actions">
-          <button type="button" class="btn btn-blue" style="padding:4px 9px;font-size:11px;white-space:nowrap;" onclick="applyMatchedStoreForUpdate()">Cập nhật đại lý đã có</button>
-          <button type="button" class="btn btn-light" style="padding:4px 9px;font-size:11px;white-space:nowrap;" onclick="clearMatchedStore()">Thêm đại lý mới</button>
+          <button type="button" class="btn btn-blue" style="padding:4px 9px;font-size:11px;" onclick="applyMatchedStoreForUpdate()">Cập nhật đại lý đã có</button>
+          <button type="button" class="btn btn-light" style="padding:4px 9px;font-size:11px;" onclick="clearMatchedStore()">Thêm đại lý mới</button>
         </div>
       </div>
       <div class="form-grid">
@@ -446,7 +505,7 @@
           <input type="text" id="inpStreet" placeholder="VD: 123 Nguyễn Tất Thành..." />
         </div>
         <div class="form-group" style="grid-column: 1 / -1;">
-          <label>Tọa độ GPS (Vĩ độ, Kinh độ) & Địa chỉ Google Maps</label>
+          <label>Tọa độ GPS & Địa chỉ Google Maps</label>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <input type="number" step="any" id="inpLat" placeholder="12.666..." style="flex:1;min-width:120px;" oninput="checkNearbyDuplicate()" />
             <input type="number" step="any" id="inpLng" placeholder="108.038..." style="flex:1;min-width:120px;" oninput="checkNearbyDuplicate()" />
@@ -463,27 +522,18 @@
 
       <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong style="font-size:13px;color:var(--primary);">Sản phẩm đang bán / sử dụng (theo mẫu báo cáo BCTT)</strong>
+        <strong style="font-size:13px;color:var(--primary);">Sản phẩm đang bán / sử dụng (theo mẫu BCTT)</strong>
         <button type="button" class="btn btn-light" style="font-size:12px;padding:4px 8px;" onclick="addProductRow()">+ Thêm dòng sản phẩm</button>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">
-        Thứ tự cột: <b>Sản phẩm</b> | <b>Chủng loại</b> | <b>Giá NM trừ hết CK</b> | <b>Cước V/c</b> | <b>Giá nhập ĐL</b> | <b>Ghi chú</b> (<i>Giá về đến TT</i> & <i>Lợi nhuận NPP</i> tự động tính)
       </div>
       <div id="productRows"></div>
 
       <div class="form-group" style="margin-top:8px;">
-        <label>Ảnh ghé thăm (Bắt buộc chụp trực tiếp — không cho tải ảnh cũ; mỗi lần lưu sẽ ghi đè ảnh mới nhất)</label>
+        <label>Ảnh ghé thăm (Bắt buộc chụp trực tiếp — ghi đè ảnh mới nhất)</label>
         <div class="photo-box">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <input type="file" id="inpPhoto" accept="image/*" capture="environment" style="display:none;" onchange="handleLivePhotoCaptured(this)" />
             <button type="button" class="btn btn-blue" onclick="triggerLiveCamera()">📷 Chụp ảnh trực tiếp</button>
-            <button type="button" class="btn btn-light" id="btnOpenWebcam" style="display:none;" onclick="openWebcamStream()">🎥 Bật camera máy</button>
             <span id="photoStatusText" style="font-size:11.5px;color:var(--muted);">Chưa có ảnh chụp mới</span>
-          </div>
-          <video id="webcamVideo" autoplay playsinline style="display:none;width:100%;max-height:240px;border-radius:6px;margin-top:8px;background:#000;"></video>
-          <div id="webcamControls" style="display:none;gap:6px;margin-top:6px;">
-            <button type="button" class="btn btn-success" onclick="captureWebcamFrame()">📸 Chụp khung hình</button>
-            <button type="button" class="btn btn-light" onclick="stopWebcamStream()">Đóng camera</button>
           </div>
           <img id="photoPreview" class="photo-preview" alt="Ảnh ghé thăm mới nhất" />
         </div>
@@ -497,7 +547,7 @@
   </div>
 </div>
 
-<!-- MODAL: REPORT META (HEADER + SECTION II) -->
+<!-- MODAL: REPORT META -->
 <div class="modal-backdrop" id="reportMetaModal">
   <div class="modal" style="max-width:600px;">
     <div class="modal-header">
@@ -506,31 +556,13 @@
     </div>
     <div class="modal-body">
       <div class="form-grid">
-        <div class="form-group">
-          <label>Họ và tên người báo cáo</label>
-          <input type="text" id="metaName" />
-        </div>
-        <div class="form-group">
-          <label>Chức vụ</label>
-          <input type="text" id="metaRole" />
-        </div>
+        <div class="form-group"><label>Họ và tên người báo cáo</label><input type="text" id="metaName" /></div>
+        <div class="form-group"><label>Chức vụ</label><input type="text" id="metaRole" /></div>
       </div>
-      <div class="form-group" style="margin-top:8px;">
-        <label>Tiêu đề tóm tắt (Ví dụ: tỉnh Đăk Lăk)</label>
-        <input type="text" id="metaAreaText" />
-      </div>
-      <div class="form-group" style="margin-top:8px;">
-        <label>II. Kết quả công việc trong ngày</label>
-        <textarea id="metaResult" rows="2" placeholder="Nhập kết quả công việc trong ngày..."></textarea>
-      </div>
-      <div class="form-group" style="margin-top:8px;">
-        <label>II. Phương án đề xuất</label>
-        <textarea id="metaProposal" rows="3"></textarea>
-      </div>
-      <div class="form-group" style="margin-top:8px;">
-        <label>II. Kế hoạch ngày mai</label>
-        <textarea id="metaPlan" rows="2"></textarea>
-      </div>
+      <div class="form-group" style="margin-top:8px;"><label>Tiêu đề khu vực</label><input type="text" id="metaAreaText" /></div>
+      <div class="form-group" style="margin-top:8px;"><label>II. Kết quả công việc trong ngày</label><textarea id="metaResult" rows="2"></textarea></div>
+      <div class="form-group" style="margin-top:8px;"><label>II. Phương án đề xuất</label><textarea id="metaProposal" rows="3"></textarea></div>
+      <div class="form-group" style="margin-top:8px;"><label>II. Kế hoạch ngày mai</label><textarea id="metaPlan" rows="2"></textarea></div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-light" onclick="closeReportMetaModal()">Hủy</button>
@@ -539,10 +571,82 @@
   </div>
 </div>
 
+<!-- MODAL: ADMIN CREATE / EDIT USER -->
+<div class="modal-backdrop" id="userModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">
+      <span id="userModalTitle">Tạo tài khoản nhân sự mới</span>
+      <button class="btn btn-light" style="padding:3px 8px;" onclick="closeUserModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editUserOriginalId" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ID đăng nhập *</label>
+          <input type="text" id="uId" placeholder="VD: qltt_daklak" />
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu *</label>
+          <input type="text" id="uPass" placeholder="Nhập mật khẩu..." />
+        </div>
+        <div class="form-group">
+          <label>Họ và tên *</label>
+          <input type="text" id="uFullName" placeholder="VD: Nguyễn Văn A" />
+        </div>
+        <div class="form-group">
+          <label>Ngày sinh</label>
+          <input type="date" id="uDob" />
+        </div>
+        <div class="form-group">
+          <label>Mã nhân viên</label>
+          <input type="text" id="uEmpCode" placeholder="VD: NV001" />
+        </div>
+        <div class="form-group">
+          <label>Chức danh</label>
+          <input type="text" id="uTitle" placeholder="VD: Quản lý thị trường tỉnh Đắk Lắk" />
+        </div>
+        <div class="form-group">
+          <label>Cấp bậc phân quyền *</label>
+          <select id="uRole">
+            <option value="QLTT">Quản lý thị trường (QLTT)</option>
+            <option value="TRUONG_KHU_VUC">Trưởng khu vực</option>
+            <option value="GIAM_DOC_TRAM">Giám đốc trạm / Kinh doanh</option>
+            <option value="HDQT">HĐQT / Ban Giám đốc</option>
+            <option value="ADMIN">Admin (Toàn quyền)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Khu vực phụ trách</label>
+          <input type="text" id="uRegion" placeholder="VD: Đắk Lắk" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-light" onclick="closeUserModal()">Hủy</button>
+      <button class="btn btn-success" onclick="saveUser()">💾 Lưu tài khoản</button>
+    </div>
+  </div>
+</div>
+
 <script>
 // =====================
-// 1. ADMIN DATA (BEFORE & AFTER MERGE)
+// 1. DEFAULT DATA & AUTH
 // =====================
+const ROLE_LABELS = {
+  ADMIN: "Admin",
+  QLTT: "Quản lý thị trường",
+  TRUONG_KHU_VUC: "Trưởng khu vực",
+  GIAM_DOC_TRAM: "Giám đốc trạm",
+  HDQT: "HĐQT / Ban GĐ"
+};
+
+const DEFAULT_USERS = [
+  { id: "admin", password: "admin123", fullName: "Phạm Ngọc Trường", dob: "1987-04-10", empCode: "AD001", title: "Admin / Trưởng khu vực", role: "ADMIN", region: "Tây Nguyên - Nam Trung Bộ" },
+  { id: "qltt1", password: "123456", fullName: "Nguyễn Hữu Nghị", dob: "1990-05-12", empCode: "QL001", title: "Quản lý thị trường Đắk Lắk", role: "QLTT", region: "Đắk Lắk" },
+  { id: "tkv", password: "123456", fullName: "Phạm Ngọc Trường", dob: "1987-04-10", empCode: "KV001", title: "Trưởng khu vực", role: "TRUONG_KHU_VUC", region: "Tây Nguyên - Nam Trung Bộ" },
+  { id: "hdqt", password: "123456", fullName: "Ban Giám Đốc", dob: "", empCode: "BG001", title: "HĐQT / Ban Giám đốc", role: "HDQT", region: "Toàn quốc" }
+];
+
 const ADMIN_DATA = {
   before: {
     "Đắk Lắk": {
@@ -595,50 +699,34 @@ const ADMIN_DATA = {
   }
 };
 
-// =====================
-// 2. SAMPLE DATA FROM BCTT 02-12.xlsx
-// =====================
+const todayISO = new Date().toISOString().slice(0, 10);
+
 const DEFAULT_STORES = [
   {
-    id: "st1",
-    name: "VLXD Xuân Huấn",
-    contact: "Cô Xuân",
-    volume: 60,
-    lat: 12.6812,
-    lng: 108.0556,
+    id: "st1", name: "VLXD Xuân Huấn", contact: "Cô Xuân", volume: 60, lat: 12.6812, lng: 108.0556,
     before: { province: "Đắk Lắk", district: "TP. Buôn Ma Thuột", ward: "P. Tân Lợi" },
     after: { province: "Tỉnh Đắk Lắk (mới)", district: "Khu vực Buôn Ma Thuột", ward: "P. Tân An" },
-    note: "",
+    visitedBy: "Nguyễn Hữu Nghị", visitedById: "qltt1", visitCount: 1, lastVisitedAt: todayISO + "T08:30:00",
     products: [
       { brand: "Hạ Long", type: "PCB40", factoryPrice: 1400000, freight: 300000, dealerPrice: 1820000, note: "" },
       { brand: "Hà Tiên 1", type: "PCB40", factoryPrice: 1400000, freight: 320000, dealerPrice: 1920000, note: "" }
     ]
   },
   {
-    id: "st2",
-    name: "VLXD Đồng Khuyên",
-    contact: "Anh Đồng",
-    volume: 120,
-    lat: 12.7124,
-    lng: 108.3081,
+    id: "st2", name: "VLXD Đồng Khuyên", contact: "Anh Đồng", volume: 120, lat: 12.7124, lng: 108.3081,
     before: { province: "Đắk Lắk", district: "H. Krông Pắk", ward: "TT. Phước An" },
     after: { province: "Tỉnh Đắk Lắk (mới)", district: "Khu vực Krông Pắk", ward: "X. Krông Pắk" },
-    note: "",
+    visitedBy: "Nguyễn Hữu Nghị", visitedById: "qltt1", visitCount: 1, lastVisitedAt: todayISO + "T09:45:00",
     products: [
       { brand: "Nghi Sơn", type: "PCB40", factoryPrice: 1590000, freight: 300000, dealerPrice: 2090000, note: "" },
       { brand: "Hà Trung", type: "PCB40", factoryPrice: 1320000, freight: 300000, dealerPrice: 1710000, note: "" }
     ]
   },
   {
-    id: "st3",
-    name: "VLXD Xuân Quang",
-    contact: "Anh Quang",
-    volume: 180,
-    lat: 12.6625,
-    lng: 108.0342,
+    id: "st3", name: "VLXD Xuân Quang", contact: "Anh Quang", volume: 180, lat: 12.6625, lng: 108.0342,
     before: { province: "Đắk Lắk", district: "TP. Buôn Ma Thuột", ward: "P. Tự An" },
     after: { province: "Tỉnh Đắk Lắk (mới)", district: "Khu vực Buôn Ma Thuột", ward: "P. Buôn Ma Thuột" },
-    note: "",
+    visitedBy: "Nguyễn Hữu Nghị", visitedById: "qltt1", visitCount: 2, lastVisitedAt: todayISO + "T10:15:00",
     products: [
       { brand: "Hà Tiên 1", type: "PCB40", factoryPrice: 1400000, freight: 320000, dealerPrice: 1920000, note: "" },
       { brand: "Xuân Thành", type: "PCB40", factoryPrice: 1404000, freight: 300000, dealerPrice: 1800000, note: "" },
@@ -646,30 +734,20 @@ const DEFAULT_STORES = [
     ]
   },
   {
-    id: "st4",
-    name: "VLXD Thuận Thảo",
-    contact: "Anh Thuận",
-    volume: 140,
-    lat: 12.6150,
-    lng: 108.1180,
+    id: "st4", name: "VLXD Thuận Thảo", contact: "Anh Thuận", volume: 140, lat: 12.6150, lng: 108.1180,
     before: { province: "Đắk Lắk", district: "H. Cư Kuin", ward: "X. Ea Tiêu" },
     after: { province: "Tỉnh Đắk Lắk (mới)", district: "Khu vực Cư Kuin", ward: "X. Dray Bhăng" },
-    note: "",
+    visitedBy: "Nguyễn Hữu Nghị", visitedById: "qltt1", visitCount: 1, lastVisitedAt: todayISO + "T14:00:00",
     products: [
       { brand: "Hoàng Thạch", type: "PCB40", factoryPrice: 1540000, freight: 300000, dealerPrice: 2040000, note: "" },
       { brand: "Long Thành", type: "PCB40", factoryPrice: 1364000, freight: 300000, dealerPrice: 1760000, note: "" }
     ]
   },
   {
-    id: "st5",
-    name: "VLXD Quang Hoa",
-    contact: "Chú Quang",
-    volume: 70,
-    lat: 12.6345,
-    lng: 108.0468,
+    id: "st5", name: "VLXD Quang Hoa", contact: "Chú Quang", volume: 70, lat: 12.6345, lng: 108.0468,
     before: { province: "Đắk Lắk", district: "TP. Buôn Ma Thuột", ward: "X. Ea Kao" },
     after: { province: "Tỉnh Đắk Lắk (mới)", district: "Khu vực Buôn Ma Thuột", ward: "P. Ea Kao" },
-    note: "",
+    visitedBy: "Nguyễn Hữu Nghị", visitedById: "qltt1", visitCount: 1, lastVisitedAt: todayISO + "T15:20:00",
     products: [
       { brand: "Hà Tiên 1", type: "PCB40", factoryPrice: 1400000, freight: 320000, dealerPrice: 1920000, note: "" },
       { brand: "Hà Trung", type: "PCB40", factoryPrice: 1320000, freight: 300000, dealerPrice: 1710000, note: "" },
@@ -679,41 +757,142 @@ const DEFAULT_STORES = [
 ];
 
 const DEFAULT_META = {
-  name: "Phạm Ngọc Trường",
-  role: "Quản lý thị trường tỉnh Đắk Lắk",
-  areaText: "tỉnh Đắk Lắk",
+  name: "Phạm Ngọc Trường", role: "Quản lý thị trường tỉnh Đắk Lắk", areaText: "tỉnh Đắk Lắk",
   result: "",
   proposal: "1. Kéo dài chương trình khuyến mại 6 ngày.\n2. Tăng giá trị km lên 60.000\n3. Tổ chức các chương trình thầu thợ cho C2 và đại lý",
   plan: "Đi TT Huyện Krông Pắk"
 };
 
+let users = JSON.parse(localStorage.getItem("vlxd_users_v1") || "null") || DEFAULT_USERS;
 let stores = JSON.parse(localStorage.getItem("vlxd_stores_v2") || "null") || DEFAULT_STORES;
 let reportMeta = JSON.parse(localStorage.getItem("vlxd_meta_v2") || "null") || DEFAULT_META;
-let adminMode = "after"; // 'after' | 'before'
+let currentUser = JSON.parse(sessionStorage.getItem("vlxd_session_user") || "null");
+
+let adminMode = "after";
 let filteredStores = [...stores];
 let pendingPhotoDataUrl = "";
 let existingPhotoDataUrl = "";
 let matchedCandidateId = "";
-let webcamStream = null;
+let map = null;
+let markersLayer = null;
+let activeTab = "";
 
-// =====================
-// 3. LEAFLET MAP WITH BLUE PIN & PERMANENT STORE NAME
-// =====================
-const map = L.map("map").setView([12.668, 108.11], 11);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: "&copy; OpenStreetMap"
-}).addTo(map);
+const isManagerRole = (role) => ["TRUONG_KHU_VUC", "GIAM_DOC_TRAM", "HDQT"].includes(role);
+const canEditStores = (role) => ["ADMIN", "QLTT"].includes(role);
 
-const markersLayer = L.layerGroup().addTo(map);
+function doLogin() {
+  const id = document.getElementById("loginUser").value.trim();
+  const pw = document.getElementById("loginPass").value;
+  const errEl = document.getElementById("loginErr");
+  const u = users.find(x => x.id === id && x.password === pw);
+  if (!u) {
+    errEl.textContent = "Sai ID đăng nhập hoặc mật khẩu.";
+    return;
+  }
+  errEl.textContent = "";
+  currentUser = u;
+  sessionStorage.setItem("vlxd_session_user", JSON.stringify(u));
+  bootApp();
+}
 
-const bluePinIcon = L.icon({
-  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png",
-  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41]
-});
+function doLogout() {
+  currentUser = null;
+  sessionStorage.removeItem("vlxd_session_user");
+  document.getElementById("appRoot").style.display = "none";
+  document.getElementById("loginOverlay").style.display = "flex";
+  document.getElementById("loginPass").value = "";
+}
+
+function bootApp() {
+  document.getElementById("loginOverlay").style.display = "none";
+  document.getElementById("appRoot").style.display = "block";
+  document.getElementById("userChip").textContent = `👤 ${currentUser.fullName} (${ROLE_LABELS[currentUser.role] || currentUser.role})`;
+
+  const allowEdit = canEditStores(currentUser.role);
+  document.getElementById("btnAddStoreHeader").style.display = allowEdit ? "inline-flex" : "none";
+  document.getElementById("btnAddStoreList").style.display = allowEdit ? "inline-flex" : "none";
+  document.getElementById("btnExportPdfHeader").style.display = allowEdit ? "inline-flex" : "none";
+  document.getElementById("thStoreActions").style.display = allowEdit ? "" : "none";
+
+  if (!map) {
+    map = L.map("map").setView([12.668, 108.11], 11);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
+    markersLayer = L.layerGroup().addTo(map);
+  }
+  setTimeout(() => map.invalidateSize(), 150);
+
+  if (!document.getElementById("reportDate").value) {
+    document.getElementById("reportDate").value = todayISO;
+  }
+
+  buildTabsForRole();
+  setAdminMode("after");
+}
+
+function buildTabsForRole() {
+  const tabsEl = document.getElementById("mainTabs");
+  const r = currentUser.role;
+  let tabs = [];
+  if (r === "QLTT") {
+    tabs = [
+      { id: "stores", label: "📋 Danh sách cửa hàng (sau khi lọc)" },
+      { id: "allstores", label: `🏪 Toàn bộ cửa hàng (${stores.length})` },
+      { id: "report", label: "📄 Báo cáo Thị trường (BCTT - PDF)" }
+    ];
+  } else if (isManagerRole(r)) {
+    tabs = [
+      { id: "daily", label: "📅 Check-in hàng ngày QLTT" },
+      { id: "stats", label: "📊 Thống kê đại lý theo vùng" },
+      { id: "stores", label: "📋 Danh sách đại lý theo bộ lọc" }
+    ];
+  } else if (r === "ADMIN") {
+    tabs = [
+      { id: "daily", label: "📅 Check-in hàng ngày QLTT" },
+      { id: "stats", label: "📊 Thống kê vùng" },
+      { id: "stores", label: "📋 Danh sách lọc" },
+      { id: "allstores", label: `🏪 Toàn bộ (${stores.length})` },
+      { id: "report", label: "📄 Báo cáo BCTT" },
+      { id: "users", label: "🔐 Quản lý tài khoản" }
+    ];
+  }
+
+  tabsEl.innerHTML = tabs.map(t =>
+    `<button class="tab-btn" id="tabBtn_${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`
+  ).join("");
+
+  switchTab(tabs[0].id);
+}
+
+function switchTab(tabId) {
+  activeTab = tabId;
+  document.querySelectorAll("#mainTabs .tab-btn").forEach(b => b.classList.remove("active"));
+  const btn = document.getElementById("tabBtn_" + tabId);
+  if (btn) btn.classList.add("active");
+
+  ["dailyCheckinCard", "regionStatsCard", "storeListCard", "allStoresCard", "reportCard", "adminUsersCard"].forEach(id => {
+    document.getElementById(id).style.display = "none";
+  });
+
+  if (tabId === "daily") {
+    document.getElementById("dailyCheckinCard").style.display = "block";
+    renderDailyCheckin();
+  } else if (tabId === "stats") {
+    document.getElementById("regionStatsCard").style.display = "block";
+    renderRegionStats();
+  } else if (tabId === "stores") {
+    document.getElementById("storeListCard").style.display = "block";
+    renderStoreList();
+  } else if (tabId === "allstores") {
+    document.getElementById("allStoresCard").style.display = "block";
+    renderAllStores();
+  } else if (tabId === "report") {
+    document.getElementById("reportCard").style.display = "block";
+    renderReport();
+  } else if (tabId === "users") {
+    document.getElementById("adminUsersCard").style.display = "block";
+    renderUsersTable();
+  }
+}
 
 function formatMoney(n) {
   if (n === "" || n === null || n === undefined || isNaN(n)) return "";
@@ -721,7 +900,14 @@ function formatMoney(n) {
 }
 
 function renderMap() {
+  if (!markersLayer) return;
   markersLayer.clearLayers();
+  const bluePinIcon = L.icon({
+    iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png",
+    shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+    iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+  });
+
   filteredStores.forEach((s) => {
     if (!s.lat || !s.lng) return;
     const area = s[adminMode] || s.after || s.before || {};
@@ -731,7 +917,7 @@ function renderMap() {
       return `<div>• <b>${p.brand}</b> (${p.type}): NM ${formatMoney(p.factoryPrice)} | TT ${formatMoney(tt)} | ĐL ${formatMoney(p.dealerPrice)} | LN ${formatMoney(profit)}</div>`;
     }).join("");
 
-    const marker = L.marker([Number(s.lat), Number(s.lng)], { icon: bluePinIcon })
+    L.marker([Number(s.lat), Number(s.lng)], { icon: bluePinIcon })
       .bindTooltip(s.name, { permanent: true, direction: "top", offset: [0, -38], className: "store-label" })
       .bindPopup(`
         <div style="min-width:210px;font-size:12px;">
@@ -743,23 +929,17 @@ function renderMap() {
           <hr style="margin:5px 0;border:none;border-top:1px solid #ddd;"/>
           ${prodHtml || "<i>Chưa có báo giá</i>"}
         </div>
-      `);
-    markersLayer.addLayer(marker);
+      `).addTo(markersLayer);
   });
 }
 
 function fitMapToStores() {
+  if (!map) return;
   const pts = filteredStores.filter(s => s.lat && s.lng).map(s => [Number(s.lat), Number(s.lng)]);
-  if (pts.length === 1) {
-    map.setView(pts[0], 14);
-  } else if (pts.length > 1) {
-    map.fitBounds(pts, { padding: [45, 45] });
-  }
+  if (pts.length === 1) map.setView(pts[0], 14);
+  else if (pts.length > 1) map.fitBounds(pts, { padding: [45, 45] });
 }
 
-// =====================
-// 4. FILTER LOGIC (BEFORE / AFTER MERGE)
-// =====================
 function setAdminMode(mode) {
   adminMode = mode;
   document.getElementById("btnAfterMerge").classList.toggle("active", mode === "after");
@@ -774,9 +954,7 @@ function setAdminMode(mode) {
 function populateProvinceFilter() {
   const sel = document.getElementById("filterProvince");
   sel.innerHTML = `<option value="">-- Tất cả Tỉnh / TP --</option>`;
-  Object.keys(ADMIN_DATA[adminMode]).forEach(p => {
-    sel.innerHTML += `<option value="${p}">${p}</option>`;
-  });
+  Object.keys(ADMIN_DATA[adminMode]).forEach(p => { sel.innerHTML += `<option value="${p}">${p}</option>`; });
   document.getElementById("filterDistrict").innerHTML = `<option value="">-- Tất cả --</option>`;
   document.getElementById("filterWard").innerHTML = `<option value="">-- Tất cả Xã / Phường --</option>`;
 }
@@ -787,9 +965,7 @@ function onProvinceChange() {
   distSel.innerHTML = `<option value="">-- Tất cả --</option>`;
   document.getElementById("filterWard").innerHTML = `<option value="">-- Tất cả Xã / Phường --</option>`;
   if (p && ADMIN_DATA[adminMode][p]) {
-    Object.keys(ADMIN_DATA[adminMode][p]).forEach(d => {
-      distSel.innerHTML += `<option value="${d}">${d}</option>`;
-    });
+    Object.keys(ADMIN_DATA[adminMode][p]).forEach(d => { distSel.innerHTML += `<option value="${d}">${d}</option>`; });
   }
   applyFilters();
 }
@@ -800,11 +976,14 @@ function onDistrictChange() {
   const wardSel = document.getElementById("filterWard");
   wardSel.innerHTML = `<option value="">-- Tất cả Xã / Phường --</option>`;
   if (p && d && ADMIN_DATA[adminMode][p]?.[d]) {
-    ADMIN_DATA[adminMode][p][d].forEach(w => {
-      wardSel.innerHTML += `<option value="${w}">${w}</option>`;
-    });
+    ADMIN_DATA[adminMode][p][d].forEach(w => { wardSel.innerHTML += `<option value="${w}">${w}</option>`; });
   }
   applyFilters();
+}
+
+function onDateChange() {
+  if (activeTab === "daily") renderDailyCheckin();
+  if (activeTab === "report") renderReport();
 }
 
 function applyFilters() {
@@ -825,13 +1004,18 @@ function applyFilters() {
     return true;
   });
 
-  renderKPI();
+  document.getElementById("kpiStores").textContent = filteredStores.length;
+  document.getElementById("listCount").textContent = filteredStores.length;
+  document.getElementById("kpiVolume").textContent = formatMoney(filteredStores.reduce((a, s) => a + (Number(s.volume)||0), 0));
+  document.getElementById("kpiBrands").textContent = filteredStores.reduce((a, s) => a + (s.products?.length||0), 0);
+
   renderMap();
   fitMapToStores();
   renderStoreList();
+  renderRegionStats();
+  renderDailyCheckin();
   renderReport();
-  updateAllCounts();
-  if (document.getElementById('allStoresCard').style.display !== 'none') renderAllStores();
+  if (activeTab === "allstores") renderAllStores();
 }
 
 function resetFilters() {
@@ -842,39 +1026,91 @@ function resetFilters() {
   applyFilters();
 }
 
-function renderKPI() {
-  document.getElementById("kpiStores").textContent = filteredStores.length;
-  document.getElementById("listCount").textContent = filteredStores.length;
-  const vol = filteredStores.reduce((sum, s) => sum + (Number(s.volume) || 0), 0);
-  const brands = filteredStores.reduce((sum, s) => sum + (s.products?.length || 0), 0);
-  document.getElementById("kpiVolume").textContent = formatMoney(vol);
-  document.getElementById("kpiBrands").textContent = brands;
-}
+// MANAGER VIEW: DAILY CHECK-IN
+function renderDailyCheckin() {
+  const dateVal = document.getElementById("reportDate").value || todayISO;
+  const [y, m, d] = dateVal.split("-");
+  document.getElementById("dailyDateLabel").textContent = `${d}/${m}/${y}`;
 
-// =====================
-// 5. STORE LIST TABLE (BELOW FILTER/MAP)
-// =====================
-function renderStoreList() {
-  const tbody = document.getElementById("storeTableBody");
-  if (!filteredStores.length) {
-    tbody.innerHTML = `<tr><td colspan="12" class="center" style="padding:18px;color:#6b7280;">Không có cửa hàng nào khớp bộ lọc hiện tại.</td></tr>`;
+  const visitedToday = filteredStores.filter(s => (s.lastVisitedAt || "").slice(0, 10) === dateVal);
+  const staffSet = new Set(visitedToday.map(s => s.visitedBy || "Chưa rõ"));
+  const withPhoto = visitedToday.filter(s => !!s.photoDataUrl);
+
+  document.getElementById("dailyCountStores").textContent = visitedToday.length;
+  document.getElementById("dailyCountStaff").textContent = staffSet.size;
+  document.getElementById("dailyCountPhotos").textContent = withPhoto.length;
+
+  const gallery = document.getElementById("dailyGallery");
+  if (!visitedToday.length) {
+    gallery.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:#6b7280;">Không có lượt check-in nào trong ngày ${d}/${m}/${y} theo bộ lọc hiện tại.</div>`;
     return;
   }
 
+  gallery.innerHTML = visitedToday.map(s => {
+    const area = s[adminMode] || s.after || s.before || {};
+    const timeStr = s.lastVisitedAt && s.lastVisitedAt.includes("T") ? s.lastVisitedAt.slice(11, 16) : "";
+    const imgBlock = s.photoDataUrl
+      ? `<img src="${s.photoDataUrl}" onclick="viewPhotoModal('${s.id}')" alt="${s.name}" />`
+      : `<div style="height:120px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">Chưa chụp ảnh</div>`;
+    return `
+      <div class="daily-card">
+        ${imgBlock}
+        <div class="daily-card-body">
+          <b style="color:#1e3a8a;">${s.name}</b><br/>
+          <span>QLTT: <b>${s.visitedBy || "Chưa rõ"}</b> ${timeStr ? `• ${timeStr}` : ""}</span><br/>
+          <span style="color:#64748b;">${[area.ward, area.district, area.province].filter(Boolean).join(", ")}</span>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// MANAGER VIEW: REGION STATS
+function renderRegionStats() {
+  document.getElementById("statsModeLabel").textContent = adminMode === "after" ? "Sau sáp nhập" : "Trước sáp nhập";
+  const tbody = document.getElementById("regionStatsBody");
+  const groups = {};
+  filteredStores.forEach(s => {
+    const prov = (s[adminMode] && s[adminMode].province) || "Chưa phân vùng";
+    if (!groups[prov]) groups[prov] = { count: 0, vol: 0, brands: 0 };
+    groups[prov].count += 1;
+    groups[prov].vol += Number(s.volume) || 0;
+    groups[prov].brands += (s.products || []).length;
+  });
+  const keys = Object.keys(groups);
+  if (!keys.length) {
+    tbody.innerHTML = `<tr><td colspan="5" class="center" style="padding:14px;color:#6b7280;">Không có dữ liệu thống kê.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = keys.map((k, i) => `
+    <tr>
+      <td class="center">${i + 1}</td>
+      <td><b>${k}</b></td>
+      <td class="center"><b>${groups[k].count}</b></td>
+      <td class="num">${formatMoney(groups[k].vol)}</td>
+      <td class="center">${groups[k].brands}</td>
+    </tr>
+  `).join("");
+}
+
+function renderStoreList() {
+  const tbody = document.getElementById("storeTableBody");
+  const allowEdit = canEditStores(currentUser.role);
+  if (!filteredStores.length) {
+    tbody.innerHTML = `<tr><td colspan="${allowEdit ? 12 : 11}" class="center" style="padding:18px;color:#6b7280;">Không có đại lý nào khớp bộ lọc hiện tại.</td></tr>`;
+    return;
+  }
   let html = "";
   filteredStores.forEach((s, idx) => {
     const prods = s.products && s.products.length ? s.products : [{}];
     const span = prods.length;
     const area = s[adminMode] || s.after || s.before || {};
     const areaText = [area.ward, area.district, area.province].filter(Boolean).join(", ");
-
     prods.forEach((p, pi) => {
       const factoryPrice = Number(p.factoryPrice) || 0;
       const freight = Number(p.freight) || 0;
       const tt = factoryPrice + freight;
       const dealerPrice = Number(p.dealerPrice) || 0;
       const profit = dealerPrice - tt;
-
       html += `<tr>`;
       if (pi === 0) {
         html += `<td rowspan="${span}" class="center"><b>${idx + 1}</b></td>`;
@@ -883,15 +1119,13 @@ function renderStoreList() {
         html += `<td rowspan="${span}" style="font-size:11.5px;">${areaText}</td>`;
       }
       html += `<td><b>${p.brand || ""}</b> ${p.type ? `<span style="color:#64748b;">(${p.type})</span>` : ""}</td>`;
-      if (pi === 0) {
-        html += `<td rowspan="${span}" class="num"><b>${s.volume || ""}</b></td>`;
-      }
+      if (pi === 0) html += `<td rowspan="${span}" class="num"><b>${s.volume || ""}</b></td>`;
       html += `<td class="num">${factoryPrice ? formatMoney(factoryPrice) : ""}</td>`;
       html += `<td class="num">${freight ? formatMoney(freight) : ""}</td>`;
       html += `<td class="num"><b>${tt ? formatMoney(tt) : ""}</b></td>`;
       html += `<td class="num">${dealerPrice ? formatMoney(dealerPrice) : ""}</td>`;
       html += `<td class="num" style="color:${profit >= 0 ? '#059669' : '#dc2626'};font-weight:700;">${dealerPrice ? formatMoney(profit) : ""}</td>`;
-      if (pi === 0) {
+      if (pi === 0 && allowEdit) {
         html += `<td rowspan="${span}" class="center" style="white-space:nowrap;">
           <button class="btn btn-light" style="padding:3px 6px;font-size:11px;" onclick="editStore('${s.id}')">Sửa</button>
           <button class="btn btn-danger" style="padding:3px 6px;font-size:11px;" onclick="deleteStore('${s.id}')">Xóa</button>
@@ -903,388 +1137,27 @@ function renderStoreList() {
   tbody.innerHTML = html;
 }
 
-// =====================
-// 6. REPORT VIEW & PDF EXPORT (MATCHES BCTT 02-12.xlsx)
-// =====================
-function renderReport() {
-  const rawDate = document.getElementById("reportDate").value;
-  let dateStr = "19/09/2026";
-  if (rawDate) {
-    const [y, m, d] = rawDate.split("-");
-    dateStr = `${d}/${m}/${y}`;
-  }
-
-  let rowsHtml = "";
-  filteredStores.forEach((s, idx) => {
-    const prods = s.products && s.products.length ? s.products : [{}];
-    const span = prods.length;
-    prods.forEach((p, pi) => {
-      const factoryPrice = Number(p.factoryPrice) || 0;
-      const freight = Number(p.freight) || 0;
-      const tt = factoryPrice + freight;
-      const dealerPrice = Number(p.dealerPrice) || 0;
-      const profit = dealerPrice - tt;
-
-      rowsHtml += `<tr>`;
-      if (pi === 0) {
-        rowsHtml += `<td rowspan="${span}" style="text-align:center;">${idx + 1}</td>`;
-        rowsHtml += `<td rowspan="${span}">${s.name}</td>`;
-        rowsHtml += `<td rowspan="${span}">${s.contact || ""}</td>`;
-      }
-      rowsHtml += `<td>${p.brand || ""}</td>`;
-      rowsHtml += `<td style="text-align:center;">${p.type || ""}</td>`;
-      if (pi === 0) {
-        rowsHtml += `<td rowspan="${span}" style="text-align:right;">${s.volume || ""}</td>`;
-      }
-      rowsHtml += `<td style="text-align:right;">${factoryPrice ? formatMoney(factoryPrice) : ""}</td>`;
-      rowsHtml += `<td style="text-align:right;">${freight ? formatMoney(freight) : ""}</td>`;
-      rowsHtml += `<td style="text-align:right;">${tt ? formatMoney(tt) : ""}</td>`;
-      rowsHtml += `<td style="text-align:right;">${dealerPrice ? formatMoney(dealerPrice) : ""}</td>`;
-      rowsHtml += `<td style="text-align:right;">${dealerPrice ? formatMoney(profit) : ""}</td>`;
-      rowsHtml += `<td>${p.note || (pi === 0 ? (s.note || "") : "")}</td>`;
-      rowsHtml += `</tr>`;
-    });
-  });
-
-  if (!rowsHtml) {
-    rowsHtml = `<tr><td colspan="12" style="text-align:center;padding:12px;">Chưa có dữ liệu cửa hàng theo bộ lọc hiện tại.</td></tr>`;
-  }
-
-  const fmtMultiline = (t) => (t || "").replace(/\n/g, "<br/>");
-
-  document.getElementById("reportSheet").innerHTML = `
-    <div class="report-title">BÁO CÁO<br/><span style="font-size:14px;text-transform:none;font-weight:normal;">(công việc thị trường)</span></div>
-    <div class="report-meta">
-      <div><b>Họ và tên:</b> ${reportMeta.name}</div>
-      <div><b>Chức vụ:</b> ${reportMeta.role}</div>
-      <div style="margin-top:6px;">Tôi xin báo cáo tình hình công việc thị trường ${reportMeta.areaText} ngày ${dateStr}, cụ thể như sau:</div>
-    </div>
-
-    <div style="font-weight:bold;margin:8px 0 4px;">I/ Các Nhà Phân phối, đại lý, công trình, trạm trộn đã đến làm việc trong ngày:</div>
-    <table class="report-table">
-      <thead>
-        <tr>
-          <th style="width:32px;">Stt</th>
-          <th>Tên NPP/<br/>đại lý/<br/>trạm trộn</th>
-          <th>Người làm việc</th>
-          <th>Sản phẩm đang<br/>bán/ sử dụng</th>
-          <th>Chủng<br/>loại</th>
-          <th>Sản lượng<br/>TB</th>
-          <th>Giá tại NM<br/>trừ hết CK</th>
-          <th>Cước<br/>V/c</th>
-          <th>Giá về<br/>đến TT</th>
-          <th>Giá nhập<br/>đại lý</th>
-          <th>Lợi<br/>nhuận NPP</th>
-          <th>Ghi<br/>Chú</th>
-        </tr>
-      </thead>
-      <tbody>${rowsHtml}</tbody>
-    </table>
-
-    <div style="font-weight:bold;margin:12px 0 4px;">II/ Kết quả, Phương án đề xuất, kế hoạch công việc tiếp theo:</div>
-    <table class="report-table">
-      <thead>
-        <tr>
-          <th style="width:33%;">KẾT QUẢ CÔNG VIỆC TRONG NGÀY</th>
-          <th style="width:37%;">PHƯƠNG ÁN ĐỀ XUẤT</th>
-          <th style="width:30%;">KẾ HOẠCH NGÀY MAI</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="vertical-align:top;min-height:60px;">${fmtMultiline(reportMeta.result)}</td>
-          <td style="vertical-align:top;">${fmtMultiline(reportMeta.proposal)}</td>
-          <td style="vertical-align:top;">${fmtMultiline(reportMeta.plan)}</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="report-sign">
-      <div>
-        <b>NGƯỜI THỰC HIỆN</b><br/><br/><br/><br/>
-        <b>${reportMeta.name}</b>
-      </div>
-    </div>
-  `;
-}
-
-function exportPDF() {
-  switchTab("report");
-  renderReport();
-  setTimeout(() => window.print(), 150);
-}
-
-// =====================
-// 7. TABS & MODALS
-// =====================
-function switchTab(tab) {
-  const isStores = tab === "stores";
-  const isAll = tab === "allstores";
-  const isReport = tab === "report";
-  document.getElementById("tabStoreBtn").classList.toggle("active", isStores);
-  document.getElementById("tabAllStoresBtn").classList.toggle("active", isAll);
-  document.getElementById("tabReportBtn").classList.toggle("active", isReport);
-  document.getElementById("storeListCard").style.display = isStores ? "block" : "none";
-  document.getElementById("allStoresCard").style.display = isAll ? "block" : "none";
-  document.getElementById("reportCard").style.display = isReport ? "block" : "none";
-  if (isAll) renderAllStores();
-}
-
-function populateModalProvince(selected = "") {
-  const mode = document.getElementById("inpAdminMode").value;
-  const sel = document.getElementById("inpProvince");
-  sel.innerHTML = "";
-  Object.keys(ADMIN_DATA[mode]).forEach(p => {
-    sel.innerHTML += `<option value="${p}" ${p === selected ? "selected" : ""}>${p}</option>`;
-  });
-  populateModalDistrict();
-}
-
-function populateModalDistrict(selected = "") {
-  const mode = document.getElementById("inpAdminMode").value;
-  const p = document.getElementById("inpProvince").value;
-  const sel = document.getElementById("inpDistrict");
-  sel.innerHTML = "";
-  if (ADMIN_DATA[mode][p]) {
-    Object.keys(ADMIN_DATA[mode][p]).forEach(d => {
-      sel.innerHTML += `<option value="${d}" ${d === selected ? "selected" : ""}>${d}</option>`;
-    });
-  }
-  populateModalWard();
-}
-
-function populateModalWard(selected = "") {
-  const mode = document.getElementById("inpAdminMode").value;
-  const p = document.getElementById("inpProvince").value;
-  const d = document.getElementById("inpDistrict").value;
-  const sel = document.getElementById("inpWard");
-  sel.innerHTML = "";
-  if (ADMIN_DATA[mode][p]?.[d]) {
-    ADMIN_DATA[mode][p][d].forEach(w => {
-      sel.innerHTML += `<option value="${w}" ${w === selected ? "selected" : ""}>${w}</option>`;
-    });
-  }
-}
-
-function addProductRow(p = {}) {
-  const div = document.createElement("div");
-  div.className = "prod-row";
-  div.innerHTML = `
-    <input type="text" class="p-brand" placeholder="Tên SP (VD: Xuân Thành)" value="${p.brand || ""}" />
-    <input type="text" class="p-type" placeholder="Chủng loại" value="${p.type || "PCB40"}" />
-    <input type="number" class="p-factory" placeholder="Giá NM trừ CK" value="${p.factoryPrice || ""}" />
-    <input type="number" class="p-freight" placeholder="Cước V/c" value="${p.freight || ""}" />
-    <input type="number" class="p-dealer" placeholder="Giá nhập ĐL" value="${p.dealerPrice || ""}" />
-    <input type="text" class="p-note" placeholder="Ghi chú" value="${p.note || ""}" />
-    <button type="button" class="btn btn-danger" style="padding:4px 7px;" onclick="this.parentElement.remove()">✕</button>
-  `;
-  document.getElementById("productRows").appendChild(div);
-}
-
-function openCheckinModal() {
-  document.getElementById("editId").value = "";
-  document.getElementById("modalTitle").textContent = "Thêm cửa hàng / Check-in thị trường";
-  document.getElementById("inpName").value = "";
-  document.getElementById("inpContact").value = "";
-  document.getElementById("inpVolume").value = "";
-  document.getElementById("inpStreet").value = "";
-  document.getElementById("inpFullAddress").value = "";
-  document.getElementById("gpsStatus").textContent = "";
-  document.getElementById("dupBanner").classList.remove("show");
-  delete document.getElementById("dupBanner").dataset.matchedId;
-  updateGmapsPreview("", "");
-  document.getElementById("inpLat").value = "";
-  document.getElementById("inpLng").value = "";
-  document.getElementById("inpStoreNote").value = "";
-  pendingPhotoDataUrl = "";
-  existingPhotoDataUrl = "";
-  matchedCandidateId = "";
-  const prev = document.getElementById("photoPreview");
-  prev.src = "";
-  prev.classList.remove("show");
-  document.getElementById("photoStatusText").textContent = "Chưa có ảnh chụp mới";
-  document.getElementById("photoStatusText").style.color = "var(--muted)";
-  document.getElementById("inpAdminMode").value = adminMode;
-  populateModalProvince();
-  document.getElementById("productRows").innerHTML = "";
-  addProductRow({ brand: "Xuân Thành", type: "PCB40" });
-  document.getElementById("checkinModal").classList.add("open");
-}
-
-function editStore(id) {
-  const s = stores.find(x => x.id === id);
-  if (!s) return;
-  document.getElementById("editId").value = s.id;
-  document.getElementById("modalTitle").textContent = "Cập nhật thông tin cửa hàng";
-  document.getElementById("inpName").value = s.name;
-  document.getElementById("inpContact").value = s.contact || "";
-  document.getElementById("inpVolume").value = s.volume || "";
-  document.getElementById("inpStreet").value = s.street || "";
-  document.getElementById("inpFullAddress").value = s.fullAddress || "";
-  document.getElementById("gpsStatus").textContent = "";
-  document.getElementById("dupBanner").classList.remove("show");
-  delete document.getElementById("dupBanner").dataset.matchedId;
-  updateGmapsPreview(s.lat, s.lng);
-  document.getElementById("inpLat").value = s.lat || "";
-  document.getElementById("inpLng").value = s.lng || "";
-  document.getElementById("inpStoreNote").value = s.note || "";
-  pendingPhotoDataUrl = "";
-  existingPhotoDataUrl = s.photoDataUrl || "";
-  matchedCandidateId = "";
-  const prev = document.getElementById("photoPreview");
-  if (existingPhotoDataUrl) {
-    prev.src = existingPhotoDataUrl;
-    prev.classList.add("show");
-    document.getElementById("photoStatusText").textContent = "Ảnh hiện tại (chụp mới để ghi đè)";
-    document.getElementById("photoStatusText").style.color = "#1e3a8a";
-  } else {
-    prev.src = "";
-    prev.classList.remove("show");
-    document.getElementById("photoStatusText").textContent = "Chưa có ảnh chụp mới";
-    document.getElementById("photoStatusText").style.color = "var(--muted)";
-  }
-  document.getElementById("inpAdminMode").value = adminMode;
-  const area = s[adminMode] || {};
-  populateModalProvince(area.province);
-  populateModalDistrict(area.district);
-  populateModalWard(area.ward);
-  document.getElementById("productRows").innerHTML = "";
-  (s.products && s.products.length ? s.products : [{}]).forEach(p => addProductRow(p));
-  document.getElementById("checkinModal").classList.add("open");
-}
-
-function closeCheckinModal() {
-  stopWebcamStream();
-  document.getElementById("checkinModal").classList.remove("open");
-}
-
-function triggerLiveCamera() {
-  const inp = document.getElementById("inpPhoto");
-  inp.value = "";
-  inp.click();
-}
-
-function compressImageToDataUrl(dataUrl, maxWidth = 1024, quality = 0.72) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, maxWidth / (img.width || maxWidth));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round((img.width || maxWidth) * scale);
-      canvas.height = Math.round((img.height || maxWidth) * scale);
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      resolve(canvas.toDataURL("image/jpeg", quality));
-    };
-    img.onerror = () => resolve(dataUrl);
-    img.src = dataUrl;
-  });
-}
-
-function handleLivePhotoCaptured(inputEl) {
-  const file = inputEl.files && inputEl.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async (e) => {
-    const compressed = await compressImageToDataUrl(e.target.result);
-    pendingPhotoDataUrl = compressed;
-    const prev = document.getElementById("photoPreview");
-    prev.src = pendingPhotoDataUrl;
-    prev.classList.add("show");
-    document.getElementById("photoStatusText").textContent = "✅ Đã chụp ảnh mới (sẽ ghi đè khi lưu)";
-    document.getElementById("photoStatusText").style.color = "#059669";
-  };
-  reader.readAsDataURL(file);
-}
-
-async function openWebcamStream() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-  try {
-    webcamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
-    const video = document.getElementById("webcamVideo");
-    video.srcObject = webcamStream;
-    video.style.display = "block";
-    document.getElementById("webcamControls").style.display = "flex";
-  } catch (err) {
-    alert("Không mở được camera trực tiếp: " + err.message);
-  }
-}
-
-function captureWebcamFrame() {
-  const video = document.getElementById("webcamVideo");
-  if (!video.videoWidth) return;
-  const canvas = document.createElement("canvas");
-  canvas.width = video.videoWidth;
-  canvas.height = video.videoHeight;
-  canvas.getContext("2d").drawImage(video, 0, 0);
-  pendingPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
-  const prev = document.getElementById("photoPreview");
-  prev.src = pendingPhotoDataUrl;
-  prev.classList.add("show");
-  document.getElementById("photoStatusText").textContent = "✅ Đã chụp ảnh mới (sẽ ghi đè khi lưu)";
-  document.getElementById("photoStatusText").style.color = "#059669";
-  stopWebcamStream();
-}
-
-function stopWebcamStream() {
-  if (webcamStream) {
-    webcamStream.getTracks().forEach(t => t.stop());
-    webcamStream = null;
-  }
-  const video = document.getElementById("webcamVideo");
-  if (video) {
-    video.style.display = "none";
-    video.srcObject = null;
-  }
-  const ctrl = document.getElementById("webcamControls");
-  if (ctrl) ctrl.style.display = "none";
-}
-
-function updateAllCounts() {
-  const el = document.getElementById("allStoresTabCount");
-  if (el) el.textContent = stores.length;
-}
-
 function renderAllStores() {
-  updateAllCounts();
   const tbody = document.getElementById("allStoresTableBody");
   if (!tbody) return;
   const q = (document.getElementById("allSearchInput")?.value || "").trim().toLowerCase();
   const list = stores.filter(s => {
     if (!q) return true;
-    const b = s.before || {};
-    const a = s.after || {};
-    const hay = `${s.name} ${s.contact || ""} ${s.street || ""} ${b.province || ""} ${b.district || ""} ${b.ward || ""} ${a.province || ""} ${a.district || ""} ${a.ward || ""}`.toLowerCase();
-    return hay.includes(q);
+    const b = s.before || {}, a = s.after || {};
+    return `${s.name} ${s.contact||""} ${s.street||""} ${b.province||""} ${b.district||""} ${b.ward||""} ${a.province||""} ${a.district||""} ${a.ward||""}`.toLowerCase().includes(q);
   });
-  const countEl = document.getElementById("allListCount");
-  if (countEl) countEl.textContent = list.length;
-
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="10" class="center" style="padding:16px;color:#6b7280;">Không có cửa hàng nào trên hệ thống.</td></tr>`;
-    return;
-  }
-
+  document.getElementById("allListCount").textContent = list.length;
   tbody.innerHTML = list.map((s, i) => {
-    const b = s.before || {};
-    const a = s.after || {};
-    const bTxt = [b.ward, b.district, b.province].filter(Boolean).join(", ");
-    const aTxt = [a.ward, a.district, a.province].filter(Boolean).join(", ");
-    const lastVisit = s.lastVisitedAt ? new Date(s.lastVisitedAt).toLocaleString("vi-VN") : "Dữ liệu mẫu";
-    const imgHtml = s.photoDataUrl
-      ? `<img src="${s.photoDataUrl}" class="thumb-img" onclick="viewPhotoModal('${s.id}')" title="Xem ảnh mới nhất" />`
-      : `<span style="font-size:11px;color:#9ca3af;">Chưa chụp</span>`;
+    const b = s.before || {}, a = s.after || {};
+    const imgHtml = s.photoDataUrl ? `<img src="${s.photoDataUrl}" class="thumb-img" onclick="viewPhotoModal('${s.id}')" />` : `<span style="font-size:11px;color:#9ca3af;">Chưa chụp</span>`;
     return `<tr>
       <td class="center"><b>${i + 1}</b></td>
       <td class="center">${imgHtml}</td>
       <td><b>${s.name}</b>${s.street ? `<div style="font-size:11px;color:#64748b;">${s.street}</div>` : ""}</td>
       <td>${s.contact || ""}</td>
-      <td style="font-size:11px;">
-        <div><b>Sau:</b> ${aTxt || "-"}</div>
-        <div><b>Trước:</b> ${bTxt || "-"}</div>
-      </td>
+      <td style="font-size:11px;"><div><b>Sau:</b> ${[a.ward,a.district,a.province].filter(Boolean).join(", ")||"-"}</div><div><b>Trước:</b> ${[b.ward,b.district,b.province].filter(Boolean).join(", ")||"-"}</div></td>
       <td class="center"><span class="badge-visit">${s.visitCount || 1} lần</span></td>
-      <td style="font-size:11px;white-space:nowrap;">${lastVisit}</td>
+      <td style="font-size:11px;white-space:nowrap;">${s.lastVisitedAt ? new Date(s.lastVisitedAt).toLocaleString("vi-VN") : "-"}</td>
       <td class="num">${s.volume || 0}</td>
       <td class="center">${(s.products || []).length}</td>
       <td class="center" style="white-space:nowrap;">
@@ -1299,275 +1172,314 @@ function viewPhotoModal(id) {
   const s = stores.find(x => x.id === id);
   if (!s || !s.photoDataUrl) return;
   const w = window.open("", "_blank");
-  if (w) {
-    w.document.write(`<title>Ảnh mới nhất - ${s.name}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${s.photoDataUrl}" style="max-width:100%;max-height:100vh;" /></body>`);
-  }
+  if (w) w.document.write(`<title>Ảnh - ${s.name}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${s.photoDataUrl}" style="max-width:100%;max-height:100vh;" /></body>`);
 }
 
+function renderReport() {
+  const rawDate = document.getElementById("reportDate").value;
+  let dateStr = todayISO.split("-").reverse().join("/");
+  if (rawDate) { const [y, m, d] = rawDate.split("-"); dateStr = `${d}/${m}/${y}`; }
+  let rowsHtml = "";
+  filteredStores.forEach((s, idx) => {
+    const prods = s.products && s.products.length ? s.products : [{}];
+    const span = prods.length;
+    prods.forEach((p, pi) => {
+      const fp = Number(p.factoryPrice)||0, fr = Number(p.freight)||0, tt = fp + fr, dp = Number(p.dealerPrice)||0, pr = dp - tt;
+      rowsHtml += `<tr>`;
+      if (pi === 0) rowsHtml += `<td rowspan="${span}" style="text-align:center;">${idx+1}</td><td rowspan="${span}">${s.name}</td><td rowspan="${span}">${s.contact||""}</td>`;
+      rowsHtml += `<td>${p.brand||""}</td><td style="text-align:center;">${p.type||""}</td>`;
+      if (pi === 0) rowsHtml += `<td rowspan="${span}" style="text-align:right;">${s.volume||""}</td>`;
+      rowsHtml += `<td style="text-align:right;">${fp?formatMoney(fp):""}</td><td style="text-align:right;">${fr?formatMoney(fr):""}</td><td style="text-align:right;">${tt?formatMoney(tt):""}</td><td style="text-align:right;">${dp?formatMoney(dp):""}</td><td style="text-align:right;">${dp?formatMoney(pr):""}</td><td>${p.note||""}</td></tr>`;
+    });
+  });
+  const fmt = t => (t || "").replace(/\n/g, "<br/>");
+  document.getElementById("reportSheet").innerHTML = `
+    <div class="report-title">BÁO CÁO<br/><span style="font-size:14px;text-transform:none;font-weight:normal;">(công việc thị trường)</span></div>
+    <div class="report-meta">
+      <div><b>Họ và tên:</b> ${currentUser ? currentUser.fullName : reportMeta.name}</div>
+      <div><b>Chức vụ:</b> ${currentUser ? currentUser.title : reportMeta.role}</div>
+      <div style="margin-top:6px;">Tôi xin báo cáo tình hình công việc thị trường ${reportMeta.areaText} ngày ${dateStr}, cụ thể như sau:</div>
+    </div>
+    <div style="font-weight:bold;margin:8px 0 4px;">I/ Các Nhà Phân phối, đại lý, công trình, trạm trộn đã đến làm việc trong ngày:</div>
+    <table class="report-table"><thead><tr><th>Stt</th><th>Tên NPP/đại lý/trạm trộn</th><th>Người làm việc</th><th>Sản phẩm</th><th>Chủng loại</th><th>Sản lượng TB</th><th>Giá NM trừ CK</th><th>Cước V/c</th><th>Giá về đến TT</th><th>Giá nhập ĐL</th><th>Lợi nhuận NPP</th><th>Ghi chú</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    <div style="font-weight:bold;margin:12px 0 4px;">II/ Kết quả, Phương án đề xuất, kế hoạch công việc tiếp theo:</div>
+    <table class="report-table"><thead><tr><th style="width:33%;">KẾT QUẢ CÔNG VIỆC TRONG NGÀY</th><th style="width:37%;">PHƯƠNG ÁN ĐỀ XUẤT</th><th style="width:30%;">KẾ HOẠCH NGÀY MAI</th></tr></thead><tbody><tr><td style="vertical-align:top;">${fmt(reportMeta.result)}</td><td style="vertical-align:top;">${fmt(reportMeta.proposal)}</td><td style="vertical-align:top;">${fmt(reportMeta.plan)}</td></tr></tbody></table>
+    <div class="report-sign"><div><b>NGƯỜI THỰC HIỆN</b><br/><br/><br/><br/><b>${currentUser ? currentUser.fullName : reportMeta.name}</b></div></div>`;
+}
+
+function exportPDF() { switchTab("report"); renderReport(); setTimeout(() => window.print(), 150); }
+
+// ADMIN USER MANAGEMENT
+function renderUsersTable() {
+  const tbody = document.getElementById("usersTableBody");
+  tbody.innerHTML = users.map((u, i) => `
+    <tr>
+      <td class="center">${i + 1}</td>
+      <td><b>${u.id}</b></td>
+      <td><code>${u.password}</code></td>
+      <td><b>${u.fullName}</b></td>
+      <td class="center">${u.dob ? u.dob.split("-").reverse().join("/") : "-"}</td>
+      <td class="center">${u.empCode || "-"}</td>
+      <td>${u.title || "-"}</td>
+      <td class="center"><span class="badge-role">${ROLE_LABELS[u.role] || u.role}</span></td>
+      <td>${u.region || "-"}</td>
+      <td class="center" style="white-space:nowrap;">
+        <button class="btn btn-light" style="padding:3px 6px;font-size:11px;" onclick="editUser('${u.id}')">Sửa</button>
+        ${u.id !== "admin" ? `<button class="btn btn-danger" style="padding:3px 6px;font-size:11px;" onclick="deleteUser('${u.id}')">Xóa</button>` : ""}
+      </td>
+    </tr>`).join("");
+}
+
+function openUserModal() {
+  document.getElementById("editUserOriginalId").value = "";
+  document.getElementById("userModalTitle").textContent = "Tạo tài khoản nhân sự mới";
+  ["uId","uPass","uFullName","uDob","uEmpCode","uTitle","uRegion"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("uRole").value = "QLTT";
+  document.getElementById("userModal").classList.add("open");
+}
+
+function editUser(id) {
+  const u = users.find(x => x.id === id);
+  if (!u) return;
+  document.getElementById("editUserOriginalId").value = u.id;
+  document.getElementById("userModalTitle").textContent = "Cập nhật tài khoản: " + u.id;
+  document.getElementById("uId").value = u.id;
+  document.getElementById("uPass").value = u.password;
+  document.getElementById("uFullName").value = u.fullName;
+  document.getElementById("uDob").value = u.dob || "";
+  document.getElementById("uEmpCode").value = u.empCode || "";
+  document.getElementById("uTitle").value = u.title || "";
+  document.getElementById("uRole").value = u.role;
+  document.getElementById("uRegion").value = u.region || "";
+  document.getElementById("userModal").classList.add("open");
+}
+
+function closeUserModal() { document.getElementById("userModal").classList.remove("open"); }
+
+function saveUser() {
+  const id = document.getElementById("uId").value.trim();
+  const password = document.getElementById("uPass").value;
+  const fullName = document.getElementById("uFullName").value.trim();
+  if (!id || !password || !fullName) { alert("Vui lòng nhập đủ ID, mật khẩu và Họ tên."); return; }
+  const obj = {
+    id, password, fullName,
+    dob: document.getElementById("uDob").value,
+    empCode: document.getElementById("uEmpCode").value.trim(),
+    title: document.getElementById("uTitle").value.trim(),
+    role: document.getElementById("uRole").value,
+    region: document.getElementById("uRegion").value.trim()
+  };
+  const orig = document.getElementById("editUserOriginalId").value;
+  if (orig) {
+    const idx = users.findIndex(x => x.id === orig);
+    if (idx !== -1) users[idx] = obj;
+  } else {
+    if (users.some(x => x.id === id)) { alert("ID này đã tồn tại!"); return; }
+    users.push(obj);
+  }
+  localStorage.setItem("vlxd_users_v1", JSON.stringify(users));
+  closeUserModal();
+  renderUsersTable();
+}
+
+function deleteUser(id) {
+  if (!confirm(`Xóa tài khoản "${id}"?`)) return;
+  users = users.filter(x => x.id !== id);
+  localStorage.setItem("vlxd_users_v1", JSON.stringify(users));
+  renderUsersTable();
+}
+
+// STORE MODAL, GPS, DUPLICATE CHECK & LIVE CAMERA
+function populateModalProvince(selVal="") {
+  const mode = document.getElementById("inpAdminMode").value;
+  const sel = document.getElementById("inpProvince");
+  sel.innerHTML = "";
+  Object.keys(ADMIN_DATA[mode]).forEach(p => { sel.innerHTML += `<option value="${p}" ${p===selVal?"selected":""}>${p}</option>`; });
+  populateModalDistrict();
+}
+function populateModalDistrict(selVal="") {
+  const mode = document.getElementById("inpAdminMode").value;
+  const p = document.getElementById("inpProvince").value;
+  const sel = document.getElementById("inpDistrict");
+  sel.innerHTML = "";
+  if (ADMIN_DATA[mode][p]) Object.keys(ADMIN_DATA[mode][p]).forEach(d => { sel.innerHTML += `<option value="${d}" ${d===selVal?"selected":""}>${d}</option>`; });
+  populateModalWard();
+}
+function populateModalWard(selVal="") {
+  const mode = document.getElementById("inpAdminMode").value;
+  const p = document.getElementById("inpProvince").value, d = document.getElementById("inpDistrict").value;
+  const sel = document.getElementById("inpWard");
+  sel.innerHTML = "";
+  if (ADMIN_DATA[mode][p]?.[d]) ADMIN_DATA[mode][p][d].forEach(w => { sel.innerHTML += `<option value="${w}" ${w===selVal?"selected":""}>${w}</option>`; });
+}
+function addProductRow(p = {}) {
+  const div = document.createElement("div");
+  div.className = "prod-row";
+  div.innerHTML = `
+    <input type="text" class="p-brand" placeholder="Tên SP" value="${p.brand||""}" />
+    <input type="text" class="p-type" placeholder="Chủng loại" value="${p.type||"PCB40"}" />
+    <input type="number" class="p-factory" placeholder="Giá NM trừ CK" value="${p.factoryPrice||""}" />
+    <input type="number" class="p-freight" placeholder="Cước V/c" value="${p.freight||""}" />
+    <input type="number" class="p-dealer" placeholder="Giá nhập ĐL" value="${p.dealerPrice||""}" />
+    <input type="text" class="p-note" placeholder="Ghi chú" value="${p.note||""}" />
+    <button type="button" class="btn btn-danger" style="padding:4px 7px;" onclick="this.parentElement.remove()">✕</button>`;
+  document.getElementById("productRows").appendChild(div);
+}
+function openCheckinModal() {
+  document.getElementById("editId").value = "";
+  document.getElementById("modalTitle").textContent = "Thêm cửa hàng / Check-in thị trường";
+  ["inpName","inpContact","inpVolume","inpStreet","inpFullAddress","inpLat","inpLng","inpStoreNote"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("gpsStatus").textContent = "";
+  document.getElementById("dupBanner").classList.remove("show");
+  matchedCandidateId = ""; pendingPhotoDataUrl = ""; existingPhotoDataUrl = "";
+  const prev = document.getElementById("photoPreview"); prev.src = ""; prev.classList.remove("show");
+  document.getElementById("photoStatusText").textContent = "Chưa có ảnh chụp mới";
+  document.getElementById("gmapsPreviewLink").style.display = "none";
+  document.getElementById("inpAdminMode").value = adminMode;
+  populateModalProvince();
+  document.getElementById("productRows").innerHTML = "";
+  addProductRow({ brand: "Xuân Thành", type: "PCB40" });
+  document.getElementById("checkinModal").classList.add("open");
+}
+function editStore(id) {
+  const s = stores.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById("editId").value = s.id;
+  document.getElementById("modalTitle").textContent = "Cập nhật đại lý: " + s.name;
+  document.getElementById("inpName").value = s.name;
+  document.getElementById("inpContact").value = s.contact || "";
+  document.getElementById("inpVolume").value = s.volume || "";
+  document.getElementById("inpStreet").value = s.street || "";
+  document.getElementById("inpFullAddress").value = s.fullAddress || "";
+  document.getElementById("inpLat").value = s.lat || "";
+  document.getElementById("inpLng").value = s.lng || "";
+  document.getElementById("inpStoreNote").value = s.note || "";
+  document.getElementById("dupBanner").classList.remove("show");
+  pendingPhotoDataUrl = ""; existingPhotoDataUrl = s.photoDataUrl || "";
+  const prev = document.getElementById("photoPreview");
+  if (existingPhotoDataUrl) { prev.src = existingPhotoDataUrl; prev.classList.add("show"); document.getElementById("photoStatusText").textContent = "Ảnh hiện tại (chụp mới để ghi đè)"; }
+  else { prev.src = ""; prev.classList.remove("show"); document.getElementById("photoStatusText").textContent = "Chưa có ảnh chụp mới"; }
+  updateGmapsPreview(s.lat, s.lng);
+  document.getElementById("inpAdminMode").value = adminMode;
+  const area = s[adminMode] || {};
+  populateModalProvince(area.province);
+  populateModalDistrict(area.district);
+  populateModalWard(area.ward);
+  document.getElementById("productRows").innerHTML = "";
+  (s.products && s.products.length ? s.products : [{}]).forEach(p => addProductRow(p));
+  document.getElementById("checkinModal").classList.add("open");
+}
+function closeCheckinModal() { document.getElementById("checkinModal").classList.remove("open"); }
+function triggerLiveCamera() { const inp = document.getElementById("inpPhoto"); inp.value = ""; inp.click(); }
+function handleLivePhotoCaptured(el) {
+  const file = el.files && el.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1024 / (img.width || 1024));
+      const c = document.createElement("canvas");
+      c.width = Math.round((img.width || 1024) * scale);
+      c.height = Math.round((img.height || 768) * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      pendingPhotoDataUrl = c.toDataURL("image/jpeg", 0.72);
+      const prev = document.getElementById("photoPreview"); prev.src = pendingPhotoDataUrl; prev.classList.add("show");
+      document.getElementById("photoStatusText").textContent = "✅ Đã chụp ảnh mới (sẽ ghi đè khi lưu)";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
 function distanceMeters(lat1, lng1, lat2, lng2) {
-  const R = 6371000;
-  const toRad = d => d * Math.PI / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)**2;
+  const R = 6371000, r = d => d * Math.PI / 180;
+  const a = Math.sin(r(lat2-lat1)/2)**2 + Math.cos(r(lat1))*Math.cos(r(lat2))*Math.sin(r(lng2-lng1)/2)**2;
   return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
-
-function normalizeText(str) {
-  return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, " ").trim();
-}
-
+function normalizeText(str) { return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, " ").trim(); }
 function updateGmapsPreview(lat, lng) {
   const link = document.getElementById("gmapsPreviewLink");
-  if (lat && lng && !isNaN(lat) && !isNaN(lng)) {
-    link.href = `https://www.google.com/maps?q=${Number(lat)},${Number(lng)}`;
-    link.style.display = "inline";
-  } else {
-    link.style.display = "none";
-  }
+  if (lat && lng && !isNaN(lat) && !isNaN(lng)) { link.href = `https://www.google.com/maps?q=${Number(lat)},${Number(lng)}`; link.style.display = "inline"; }
+  else link.style.display = "none";
 }
-
-function findMatchingOption(selectEl, candidates) {
-  if (!selectEl) return "";
-  const opts = Array.from(selectEl.options).map(o => o.value).filter(Boolean);
-  for (const cand of candidates) {
-    const nc = normalizeText(cand);
-    if (!nc) continue;
-    const exact = opts.find(v => normalizeText(v).includes(nc) || nc.includes(normalizeText(v).replace(/^(tinh|tp|huyen|tx|xa|phuong|tt|khu vuc|p|x)\s+/i, "")));
-    if (exact) return exact;
-  }
-  return "";
-}
-
-async function reverseGeocodeGPS(lat, lng) {
-  const statusEl = document.getElementById("gpsStatus");
-  statusEl.textContent = "⏳ Đang nhận diện số nhà, đường, xã/phường từ GPS...";
-  try {
-    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&addressdetails=1&accept-language=vi`;
-    const res = await fetch(url, { headers: { "Accept": "application/json" } });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    const addr = data.address || {};
-
-    const house = addr.house_number || "";
-    const road = addr.road || addr.pedestrian || addr.suburb || "";
-    const street = [house, road].filter(Boolean).join(" ").trim();
-    if (street) document.getElementById("inpStreet").value = street;
-    if (data.display_name) document.getElementById("inpFullAddress").value = data.display_name;
-
-    const mode = document.getElementById("inpAdminMode").value;
-    const provCandidates = [addr.state, addr.province, addr.city];
-    const distCandidates = [addr.county, addr.city_district, addr.district, addr.town];
-    const wardCandidates = [addr.quarter, addr.neighbourhood, addr.suburb, addr.village, addr.hamlet, addr.town];
-
-    const matchedProv = findMatchingOption(document.getElementById("inpProvince"), provCandidates);
-    if (matchedProv) {
-      document.getElementById("inpProvince").value = matchedProv;
-      populateModalDistrict();
-      const matchedDist = findMatchingOption(document.getElementById("inpDistrict"), distCandidates);
-      if (matchedDist) {
-        document.getElementById("inpDistrict").value = matchedDist;
-        populateModalWard();
-        const matchedWard = findMatchingOption(document.getElementById("inpWard"), wardCandidates);
-        if (matchedWard) {
-          document.getElementById("inpWard").value = matchedWard;
-        }
-      }
-    }
-    statusEl.textContent = "✅ Đã nhận diện địa chỉ từ GPS (bạn có thể chỉnh lại nếu cần).";
-  } catch (e) {
-    statusEl.textContent = "⚠️ Không tự lấy được địa chỉ chi tiết, vẫn giữ tọa độ GPS & link Google Maps.";
-  }
-}
-
 function checkNearbyDuplicate() {
-  const currentEditId = document.getElementById("editId").value;
+  const curId = document.getElementById("editId").value;
   const nameVal = normalizeText(document.getElementById("inpName").value);
-  const latVal = Number(document.getElementById("inpLat").value);
-  const lngVal = Number(document.getElementById("inpLng").value);
+  const latVal = Number(document.getElementById("inpLat").value), lngVal = Number(document.getElementById("inpLng").value);
   updateGmapsPreview(latVal, lngVal);
-
-  const banner = document.getElementById("dupBanner");
-  const bannerText = document.getElementById("dupBannerText");
-
   const match = stores.find(s => {
-    if (currentEditId && s.id === currentEditId) return false;
-    const hasCoords = s.lat && s.lng && !isNaN(latVal) && !isNaN(lngVal) && latVal !== 0 && lngVal !== 0;
-    const dist = hasCoords ? distanceMeters(latVal, lngVal, Number(s.lat), Number(s.lng)) : Infinity;
-    const sameName = nameVal && normalizeText(s.name) === nameVal;
-    return dist <= 80 || (sameName && dist <= 300);
+    if (curId && s.id === curId) return false;
+    const hasC = s.lat && s.lng && !isNaN(latVal) && !isNaN(lngVal) && latVal !== 0 && lngVal !== 0;
+    const dist = hasC ? distanceMeters(latVal, lngVal, Number(s.lat), Number(s.lng)) : Infinity;
+    return dist <= 80 || (nameVal && normalizeText(s.name) === nameVal && dist <= 300);
   });
-
-  if (match) {
-    const distText = (match.lat && match.lng && !isNaN(latVal) && !isNaN(lngVal))
-      ? ` (cách ${Math.round(distanceMeters(latVal, lngVal, Number(match.lat), Number(match.lng)))}m)`
-      : "";
-    bannerText.innerHTML = `⚠️ Phát hiện đại lý <b>${match.name}</b>${distText} quanh khu vực. Chọn <b>Cập nhật đại lý đã có</b> để tự điền dữ liệu lần trước & sửa giá/sản phẩm, hoặc <b>Thêm đại lý mới</b>.`;
-    banner.classList.add("show");
-    banner.dataset.matchedId = match.id;
-    matchedCandidateId = match.id;
-  } else {
-    banner.classList.remove("show");
-    delete banner.dataset.matchedId;
-    matchedCandidateId = "";
-  }
-}
-
-function applyMatchedStoreForUpdate() {
-  const id = matchedCandidateId || document.getElementById("dupBanner").dataset.matchedId;
-  if (!id) return;
-  editStore(id);
-}
-
-function clearMatchedStore() {
-  document.getElementById("editId").value = "";
-  matchedCandidateId = "";
   const banner = document.getElementById("dupBanner");
-  banner.classList.remove("show");
-  delete banner.dataset.matchedId;
-  document.getElementById("modalTitle").textContent = "Thêm đại lý mới / Check-in thị trường";
-}
-
-function getGPS() {
-  if (!navigator.geolocation) {
-    alert("Trình duyệt không hỗ trợ định vị GPS.");
-    return;
+  if (match) {
+    matchedCandidateId = match.id;
+    document.getElementById("dupBannerText").innerHTML = `⚠️ Phát hiện đại lý <b>${match.name}</b> quanh khu vực. Chọn cập nhật dữ liệu cũ hoặc thêm mới.`;
+    banner.classList.add("show");
+  } else {
+    matchedCandidateId = "";
+    banner.classList.remove("show");
   }
-  document.getElementById("gpsStatus").textContent = "⏳ Đang lấy tọa độ GPS...";
-  navigator.geolocation.getCurrentPosition(
-    async (pos) => {
-      const lat = pos.coords.latitude.toFixed(6);
-      const lng = pos.coords.longitude.toFixed(6);
-      document.getElementById("inpLat").value = lat;
-      document.getElementById("inpLng").value = lng;
-      updateGmapsPreview(lat, lng);
-      await reverseGeocodeGPS(lat, lng);
-      checkNearbyDuplicate();
-    },
-    (err) => {
-      document.getElementById("gpsStatus").textContent = "❌ Không lấy được GPS: " + err.message;
-      alert("Không lấy được GPS: " + err.message);
-    },
-    { enableHighAccuracy: true, timeout: 10000 }
-  );
 }
-
+function applyMatchedStoreForUpdate() { if (matchedCandidateId) editStore(matchedCandidateId); }
+function clearMatchedStore() { document.getElementById("editId").value = ""; matchedCandidateId = ""; document.getElementById("dupBanner").classList.remove("show"); }
+function getGPS() {
+  if (!navigator.geolocation) { alert("Trình duyệt không hỗ trợ GPS."); return; }
+  document.getElementById("gpsStatus").textContent = "⏳ Đang lấy tọa độ GPS...";
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
+    document.getElementById("inpLat").value = lat; document.getElementById("inpLng").value = lng;
+    updateGmapsPreview(lat, lng);
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&addressdetails=1&accept-language=vi`);
+      const data = await res.json();
+      const addr = data.address || {};
+      const st = [addr.house_number, addr.road || addr.suburb].filter(Boolean).join(" ").trim();
+      if (st) document.getElementById("inpStreet").value = st;
+      if (data.display_name) document.getElementById("inpFullAddress").value = data.display_name;
+      document.getElementById("gpsStatus").textContent = "✅ Đã nhận diện địa chỉ từ GPS.";
+    } catch { document.getElementById("gpsStatus").textContent = "⚠️ Đã lấy tọa độ GPS (không tải được tên đường)."; }
+    checkNearbyDuplicate();
+  }, err => { document.getElementById("gpsStatus").textContent = "❌ " + err.message; }, { enableHighAccuracy: true, timeout: 10000 });
+}
 function saveStore() {
   const name = document.getElementById("inpName").value.trim();
-  if (!name) {
-    alert("Vui lòng nhập Tên NPP / Đại lý / Trạm trộn.");
-    return;
-  }
-  const editIdVal = document.getElementById("editId").value;
-  const finalPhoto = pendingPhotoDataUrl || (editIdVal ? existingPhotoDataUrl : "");
-  if (!finalPhoto) {
-    alert("Bắt buộc chụp ảnh trực tiếp tại điểm ghé thăm trước khi lưu.");
-    return;
-  }
+  if (!name) { alert("Vui lòng nhập Tên NPP / Đại lý."); return; }
+  const editId = document.getElementById("editId").value;
+  const finalPhoto = pendingPhotoDataUrl || (editId ? existingPhotoDataUrl : "");
+  if (!finalPhoto) { alert("Bắt buộc chụp ảnh trực tiếp tại điểm ghé thăm trước khi lưu."); return; }
   const mode = document.getElementById("inpAdminMode").value;
-  const areaObj = {
-    province: document.getElementById("inpProvince").value,
-    district: document.getElementById("inpDistrict").value,
-    ward: document.getElementById("inpWard").value
-  };
+  const areaObj = { province: document.getElementById("inpProvince").value, district: document.getElementById("inpDistrict").value, ward: document.getElementById("inpWard").value };
   const products = [];
   document.querySelectorAll("#productRows .prod-row").forEach(row => {
     const brand = row.querySelector(".p-brand").value.trim();
-    if (brand) {
-      products.push({
-        brand,
-        type: row.querySelector(".p-type").value.trim() || "PCB40",
-        factoryPrice: Number(row.querySelector(".p-factory").value) || 0,
-        freight: Number(row.querySelector(".p-freight").value) || 0,
-        dealerPrice: Number(row.querySelector(".p-dealer").value) || 0,
-        note: row.querySelector(".p-note").value.trim()
-      });
-    }
+    if (brand) products.push({ brand, type: row.querySelector(".p-type").value.trim()||"PCB40", factoryPrice: Number(row.querySelector(".p-factory").value)||0, freight: Number(row.querySelector(".p-freight").value)||0, dealerPrice: Number(row.querySelector(".p-dealer").value)||0, note: row.querySelector(".p-note").value.trim() });
   });
-
-  const streetVal = document.getElementById("inpStreet").value.trim();
-  const fullAddressVal = document.getElementById("inpFullAddress").value.trim();
-  const latVal = Number(document.getElementById("inpLat").value);
-  const lngVal = Number(document.getElementById("inpLng").value);
-  const contactVal = document.getElementById("inpContact").value.trim();
-  const volumeVal = Number(document.getElementById("inpVolume").value) || 0;
-  const noteVal = document.getElementById("inpStoreNote").value.trim();
-
-  const bannerMatchedId = document.getElementById("dupBanner").dataset.matchedId;
-  const targetId = document.getElementById("editId").value || bannerMatchedId || "";
-
-  if (targetId) {
-    const idx = stores.findIndex(x => x.id === targetId);
-    if (idx !== -1) {
-      const existing = stores[idx];
-      const mergedProducts = [...(existing.products || [])];
-      products.forEach(np => {
-        const pIdx = mergedProducts.findIndex(ep =>
-          normalizeText(ep.brand) === normalizeText(np.brand) &&
-          normalizeText(ep.type) === normalizeText(np.type)
-        );
-        if (pIdx !== -1) {
-          mergedProducts[pIdx] = { ...mergedProducts[pIdx], ...np };
-        } else {
-          mergedProducts.push(np);
-        }
-      });
-
-      stores[idx] = {
-        ...existing,
-        name: name || existing.name,
-        contact: contactVal || existing.contact,
-        volume: volumeVal || existing.volume,
-        street: streetVal || existing.street || "",
-        fullAddress: fullAddressVal || existing.fullAddress || "",
-        lat: (!isNaN(latVal) && latVal !== 0) ? latVal : existing.lat,
-        lng: (!isNaN(lngVal) && lngVal !== 0) ? lngVal : existing.lng,
-        note: noteVal || existing.note || "",
-        photoDataUrl: finalPhoto,
-        visitCount: (existing.visitCount || 1) + 1,
-        lastVisitedAt: new Date().toISOString(),
-        [mode]: areaObj,
-        products: mergedProducts
-      };
-    }
+  const baseObj = {
+    name, contact: document.getElementById("inpContact").value.trim(), volume: Number(document.getElementById("inpVolume").value)||0,
+    street: document.getElementById("inpStreet").value.trim(), fullAddress: document.getElementById("inpFullAddress").value.trim(),
+    lat: Number(document.getElementById("inpLat").value)||12.666, lng: Number(document.getElementById("inpLng").value)||108.05,
+    note: document.getElementById("inpStoreNote").value.trim(), photoDataUrl: finalPhoto,
+    visitedBy: currentUser.fullName, visitedById: currentUser.id, lastVisitedAt: new Date().toISOString()
+  };
+  if (editId) {
+    const idx = stores.findIndex(x => x.id === editId);
+    if (idx !== -1) stores[idx] = { ...stores[idx], ...baseObj, visitCount: (stores[idx].visitCount||1)+1, [mode]: areaObj, products };
   } else {
-    const newStore = {
-      id: "st_" + Date.now(),
-      name,
-      contact: contactVal,
-      volume: volumeVal,
-      street: streetVal,
-      fullAddress: fullAddressVal,
-      lat: (!isNaN(latVal) && latVal !== 0) ? latVal : (12.666 + (Math.random() - 0.5) * 0.04),
-      lng: (!isNaN(lngVal) && lngVal !== 0) ? lngVal : (108.05 + (Math.random() - 0.5) * 0.04),
-      note: noteVal,
-      photoDataUrl: finalPhoto,
-      visitCount: 1,
-      lastVisitedAt: new Date().toISOString(),
-      before: mode === "before" ? areaObj : { province: "", district: "", ward: "" },
-      after: mode === "after" ? areaObj : { province: "", district: "", ward: "" },
-      products
-    };
-    stores.push(newStore);
+    stores.push({ id: "st_" + Date.now(), ...baseObj, visitCount: 1, before: mode==="before"?areaObj:{}, after: mode==="after"?areaObj:{}, products });
   }
-
   localStorage.setItem("vlxd_stores_v2", JSON.stringify(stores));
   closeCheckinModal();
   applyFilters();
 }
-
-function deleteStore(id, isClosed = false) {
-  const s = stores.find(x => x.id === id);
-  const msg = isClosed
-    ? `Xác nhận xóa đại lý "${s?.name || ""}" khỏi hệ thống do đã nghỉ?`
-    : "Xóa cửa hàng này khỏi danh sách?";
-  if (!confirm(msg)) return;
+function deleteStore(id, isClosed=false) {
+  if (!confirm(isClosed ? "Xác nhận xóa đại lý đã nghỉ?" : "Xóa cửa hàng này?")) return;
   stores = stores.filter(x => x.id !== id);
   localStorage.setItem("vlxd_stores_v2", JSON.stringify(stores));
   applyFilters();
-  renderAllStores();
+  if (activeTab === "allstores") renderAllStores();
 }
-
 function openReportMetaModal() {
   document.getElementById("metaName").value = reportMeta.name;
   document.getElementById("metaRole").value = reportMeta.role;
@@ -1577,28 +1489,16 @@ function openReportMetaModal() {
   document.getElementById("metaPlan").value = reportMeta.plan;
   document.getElementById("reportMetaModal").classList.add("open");
 }
-
-function closeReportMetaModal() {
-  document.getElementById("reportMetaModal").classList.remove("open");
-}
-
+function closeReportMetaModal() { document.getElementById("reportMetaModal").classList.remove("open"); }
 function saveReportMeta() {
-  reportMeta = {
-    name: document.getElementById("metaName").value.trim(),
-    role: document.getElementById("metaRole").value.trim(),
-    areaText: document.getElementById("metaAreaText").value.trim(),
-    result: document.getElementById("metaResult").value,
-    proposal: document.getElementById("metaProposal").value,
-    plan: document.getElementById("metaPlan").value
-  };
+  reportMeta = { name: document.getElementById("metaName").value.trim(), role: document.getElementById("metaRole").value.trim(), areaText: document.getElementById("metaAreaText").value.trim(), result: document.getElementById("metaResult").value, proposal: document.getElementById("metaProposal").value, plan: document.getElementById("metaPlan").value };
   localStorage.setItem("vlxd_meta_v2", JSON.stringify(reportMeta));
   closeReportMetaModal();
   renderReport();
 }
 
-// Init
-document.getElementById("reportDate").valueAsDate = new Date();
-setAdminMode("after");
+// Auto-boot if already logged in this session
+if (currentUser) bootApp();
 </script>
 </body>
 </html>
