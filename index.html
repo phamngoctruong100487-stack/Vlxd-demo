@@ -150,7 +150,43 @@
     .dup-banner.show { display: flex; }
     .gps-status { font-size: 11.5px; color: #1e3a8a; margin-top: 4px; min-height: 16px; }
     .gmaps-link { font-size: 11.5px; color: #2563eb; text-decoration: none; font-weight: 600; }
-    .gmaps-link:hover { text-decoration: underline; }
+
+    .dup-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .photo-box {
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      background: #f8fafc;
+      margin-top: 6px;
+    }
+    .photo-preview {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 6px;
+      display: none;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+    }
+    .photo-preview.show { display: block; }
+    .thumb-img {
+      width: 54px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .badge-visit {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
 
 
     /* Report Preview (Matches BCTT 02-12.xlsx) */
@@ -174,7 +210,7 @@
     /* Print / Export PDF Styling */
     @media print {
       body { background: #fff !important; }
-      header, .no-print, #filterCard, #mapCard, #storeListCard, .tabs, .modal-backdrop { display: none !important; }
+      header, .no-print, #filterCard, #mapCard, #storeListCard, #allStoresCard, .tabs, .modal-backdrop { display: none !important; }
       .container { padding: 0; max-width: 100%; }
       #reportCard { display: block !important; border: none !important; box-shadow: none !important; }
       #reportCard .card-header { display: none !important; }
@@ -277,6 +313,7 @@
   <!-- TABS FOR BOTTOM SECTION -->
   <div class="tabs no-print">
     <button class="tab-btn active" id="tabStoreBtn" onclick="switchTab('stores')">📋 Danh sách cửa hàng (sau khi lọc)</button>
+    <button class="tab-btn" id="tabAllStoresBtn" onclick="switchTab('allstores')">🏪 Toàn bộ cửa hàng hệ thống (<span id="allStoresTabCount">0</span>)</button>
     <button class="tab-btn" id="tabReportBtn" onclick="switchTab('report')">📄 Khuôn mẫu Báo cáo Thị trường (BCTT - Xuất PDF)</button>
   </div>
 
@@ -309,6 +346,36 @@
     </div>
   </div>
 
+  <!-- ALL STORES CARD (FOR QLTT / SYSTEM MANAGEMENT) -->
+  <div class="card no-print" id="allStoresCard" style="display:none;">
+    <div class="card-header">
+      <span>Toàn bộ cửa hàng đã ghé thăm / trên hệ thống (<span id="allListCount">0</span> điểm)</span>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <input type="text" id="allSearchInput" placeholder="Lọc nhanh tên, người làm việc, địa bàn..." oninput="renderAllStores()" style="padding:4px 8px;font-size:12px;width:230px;" />
+        <button class="btn btn-blue" style="padding:4px 10px;font-size:11.5px;" onclick="openCheckinModal()">+ Thêm cửa hàng</button>
+      </div>
+    </div>
+    <div class="card-body table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Ảnh mới nhất</th>
+            <th>Tên NPP / Đại lý / Trạm trộn</th>
+            <th>Người làm việc</th>
+            <th>Địa bàn (Trước / Sau)</th>
+            <th>Số lần ghé</th>
+            <th>Cập nhật cuối</th>
+            <th>SL TB (tấn)</th>
+            <th>Số SP</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="allStoresTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
   <!-- REPORT CARD (MATCHES BCTT 02-12.xlsx) -->
   <div class="card" id="reportCard" style="display:none;">
     <div class="card-header no-print">
@@ -337,7 +404,10 @@
       <input type="hidden" id="editId" />
       <div class="dup-banner" id="dupBanner">
         <div id="dupBannerText"></div>
-        <button type="button" class="btn btn-light" style="padding:4px 8px;font-size:11px;white-space:nowrap;" onclick="clearMatchedStore()">Nhập cửa hàng mới</button>
+        <div class="dup-actions">
+          <button type="button" class="btn btn-blue" style="padding:4px 9px;font-size:11px;white-space:nowrap;" onclick="applyMatchedStoreForUpdate()">Cập nhật đại lý đã có</button>
+          <button type="button" class="btn btn-light" style="padding:4px 9px;font-size:11px;white-space:nowrap;" onclick="clearMatchedStore()">Thêm đại lý mới</button>
+        </div>
       </div>
       <div class="form-grid">
         <div class="form-group">
@@ -402,9 +472,22 @@
       <div id="productRows"></div>
 
       <div class="form-group" style="margin-top:8px;">
-        <label>Ghi chú cửa hàng / Ảnh thực tế</label>
-        <input type="file" id="inpPhoto" accept="image/*" capture="environment" style="margin-bottom:6px;" />
-        <textarea id="inpStoreNote" rows="2" placeholder="Ghi chú thêm nếu có..."></textarea>
+        <label>Ảnh ghé thăm (Bắt buộc chụp trực tiếp — không cho tải ảnh cũ; mỗi lần lưu sẽ ghi đè ảnh mới nhất)</label>
+        <div class="photo-box">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="file" id="inpPhoto" accept="image/*" capture="environment" style="display:none;" onchange="handleLivePhotoCaptured(this)" />
+            <button type="button" class="btn btn-blue" onclick="triggerLiveCamera()">📷 Chụp ảnh trực tiếp</button>
+            <button type="button" class="btn btn-light" id="btnOpenWebcam" style="display:none;" onclick="openWebcamStream()">🎥 Bật camera máy</button>
+            <span id="photoStatusText" style="font-size:11.5px;color:var(--muted);">Chưa có ảnh chụp mới</span>
+          </div>
+          <video id="webcamVideo" autoplay playsinline style="display:none;width:100%;max-height:240px;border-radius:6px;margin-top:8px;background:#000;"></video>
+          <div id="webcamControls" style="display:none;gap:6px;margin-top:6px;">
+            <button type="button" class="btn btn-success" onclick="captureWebcamFrame()">📸 Chụp khung hình</button>
+            <button type="button" class="btn btn-light" onclick="stopWebcamStream()">Đóng camera</button>
+          </div>
+          <img id="photoPreview" class="photo-preview" alt="Ảnh ghé thăm mới nhất" />
+        </div>
+        <textarea id="inpStoreNote" rows="2" placeholder="Ghi chú thêm nếu có..." style="margin-top:6px;"></textarea>
       </div>
     </div>
     <div class="modal-footer">
@@ -608,6 +691,10 @@ let stores = JSON.parse(localStorage.getItem("vlxd_stores_v2") || "null") || DEF
 let reportMeta = JSON.parse(localStorage.getItem("vlxd_meta_v2") || "null") || DEFAULT_META;
 let adminMode = "after"; // 'after' | 'before'
 let filteredStores = [...stores];
+let pendingPhotoDataUrl = "";
+let existingPhotoDataUrl = "";
+let matchedCandidateId = "";
+let webcamStream = null;
 
 // =====================
 // 3. LEAFLET MAP WITH BLUE PIN & PERMANENT STORE NAME
@@ -743,6 +830,8 @@ function applyFilters() {
   fitMapToStores();
   renderStoreList();
   renderReport();
+  updateAllCounts();
+  if (document.getElementById('allStoresCard').style.display !== 'none') renderAllStores();
 }
 
 function resetFilters() {
@@ -930,10 +1019,15 @@ function exportPDF() {
 // =====================
 function switchTab(tab) {
   const isStores = tab === "stores";
+  const isAll = tab === "allstores";
+  const isReport = tab === "report";
   document.getElementById("tabStoreBtn").classList.toggle("active", isStores);
-  document.getElementById("tabReportBtn").classList.toggle("active", !isStores);
+  document.getElementById("tabAllStoresBtn").classList.toggle("active", isAll);
+  document.getElementById("tabReportBtn").classList.toggle("active", isReport);
   document.getElementById("storeListCard").style.display = isStores ? "block" : "none";
-  document.getElementById("reportCard").style.display = isStores ? "none" : "block";
+  document.getElementById("allStoresCard").style.display = isAll ? "block" : "none";
+  document.getElementById("reportCard").style.display = isReport ? "block" : "none";
+  if (isAll) renderAllStores();
 }
 
 function populateModalProvince(selected = "") {
@@ -1002,6 +1096,14 @@ function openCheckinModal() {
   document.getElementById("inpLat").value = "";
   document.getElementById("inpLng").value = "";
   document.getElementById("inpStoreNote").value = "";
+  pendingPhotoDataUrl = "";
+  existingPhotoDataUrl = "";
+  matchedCandidateId = "";
+  const prev = document.getElementById("photoPreview");
+  prev.src = "";
+  prev.classList.remove("show");
+  document.getElementById("photoStatusText").textContent = "Chưa có ảnh chụp mới";
+  document.getElementById("photoStatusText").style.color = "var(--muted)";
   document.getElementById("inpAdminMode").value = adminMode;
   populateModalProvince();
   document.getElementById("productRows").innerHTML = "";
@@ -1026,6 +1128,21 @@ function editStore(id) {
   document.getElementById("inpLat").value = s.lat || "";
   document.getElementById("inpLng").value = s.lng || "";
   document.getElementById("inpStoreNote").value = s.note || "";
+  pendingPhotoDataUrl = "";
+  existingPhotoDataUrl = s.photoDataUrl || "";
+  matchedCandidateId = "";
+  const prev = document.getElementById("photoPreview");
+  if (existingPhotoDataUrl) {
+    prev.src = existingPhotoDataUrl;
+    prev.classList.add("show");
+    document.getElementById("photoStatusText").textContent = "Ảnh hiện tại (chụp mới để ghi đè)";
+    document.getElementById("photoStatusText").style.color = "#1e3a8a";
+  } else {
+    prev.src = "";
+    prev.classList.remove("show");
+    document.getElementById("photoStatusText").textContent = "Chưa có ảnh chụp mới";
+    document.getElementById("photoStatusText").style.color = "var(--muted)";
+  }
   document.getElementById("inpAdminMode").value = adminMode;
   const area = s[adminMode] || {};
   populateModalProvince(area.province);
@@ -1037,7 +1154,154 @@ function editStore(id) {
 }
 
 function closeCheckinModal() {
+  stopWebcamStream();
   document.getElementById("checkinModal").classList.remove("open");
+}
+
+function triggerLiveCamera() {
+  const inp = document.getElementById("inpPhoto");
+  inp.value = "";
+  inp.click();
+}
+
+function compressImageToDataUrl(dataUrl, maxWidth = 1024, quality = 0.72) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round((img.width || maxWidth) * scale);
+      canvas.height = Math.round((img.height || maxWidth) * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
+
+function handleLivePhotoCaptured(inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    const compressed = await compressImageToDataUrl(e.target.result);
+    pendingPhotoDataUrl = compressed;
+    const prev = document.getElementById("photoPreview");
+    prev.src = pendingPhotoDataUrl;
+    prev.classList.add("show");
+    document.getElementById("photoStatusText").textContent = "✅ Đã chụp ảnh mới (sẽ ghi đè khi lưu)";
+    document.getElementById("photoStatusText").style.color = "#059669";
+  };
+  reader.readAsDataURL(file);
+}
+
+async function openWebcamStream() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  try {
+    webcamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+    const video = document.getElementById("webcamVideo");
+    video.srcObject = webcamStream;
+    video.style.display = "block";
+    document.getElementById("webcamControls").style.display = "flex";
+  } catch (err) {
+    alert("Không mở được camera trực tiếp: " + err.message);
+  }
+}
+
+function captureWebcamFrame() {
+  const video = document.getElementById("webcamVideo");
+  if (!video.videoWidth) return;
+  const canvas = document.createElement("canvas");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(video, 0, 0);
+  pendingPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+  const prev = document.getElementById("photoPreview");
+  prev.src = pendingPhotoDataUrl;
+  prev.classList.add("show");
+  document.getElementById("photoStatusText").textContent = "✅ Đã chụp ảnh mới (sẽ ghi đè khi lưu)";
+  document.getElementById("photoStatusText").style.color = "#059669";
+  stopWebcamStream();
+}
+
+function stopWebcamStream() {
+  if (webcamStream) {
+    webcamStream.getTracks().forEach(t => t.stop());
+    webcamStream = null;
+  }
+  const video = document.getElementById("webcamVideo");
+  if (video) {
+    video.style.display = "none";
+    video.srcObject = null;
+  }
+  const ctrl = document.getElementById("webcamControls");
+  if (ctrl) ctrl.style.display = "none";
+}
+
+function updateAllCounts() {
+  const el = document.getElementById("allStoresTabCount");
+  if (el) el.textContent = stores.length;
+}
+
+function renderAllStores() {
+  updateAllCounts();
+  const tbody = document.getElementById("allStoresTableBody");
+  if (!tbody) return;
+  const q = (document.getElementById("allSearchInput")?.value || "").trim().toLowerCase();
+  const list = stores.filter(s => {
+    if (!q) return true;
+    const b = s.before || {};
+    const a = s.after || {};
+    const hay = `${s.name} ${s.contact || ""} ${s.street || ""} ${b.province || ""} ${b.district || ""} ${b.ward || ""} ${a.province || ""} ${a.district || ""} ${a.ward || ""}`.toLowerCase();
+    return hay.includes(q);
+  });
+  const countEl = document.getElementById("allListCount");
+  if (countEl) countEl.textContent = list.length;
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="10" class="center" style="padding:16px;color:#6b7280;">Không có cửa hàng nào trên hệ thống.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map((s, i) => {
+    const b = s.before || {};
+    const a = s.after || {};
+    const bTxt = [b.ward, b.district, b.province].filter(Boolean).join(", ");
+    const aTxt = [a.ward, a.district, a.province].filter(Boolean).join(", ");
+    const lastVisit = s.lastVisitedAt ? new Date(s.lastVisitedAt).toLocaleString("vi-VN") : "Dữ liệu mẫu";
+    const imgHtml = s.photoDataUrl
+      ? `<img src="${s.photoDataUrl}" class="thumb-img" onclick="viewPhotoModal('${s.id}')" title="Xem ảnh mới nhất" />`
+      : `<span style="font-size:11px;color:#9ca3af;">Chưa chụp</span>`;
+    return `<tr>
+      <td class="center"><b>${i + 1}</b></td>
+      <td class="center">${imgHtml}</td>
+      <td><b>${s.name}</b>${s.street ? `<div style="font-size:11px;color:#64748b;">${s.street}</div>` : ""}</td>
+      <td>${s.contact || ""}</td>
+      <td style="font-size:11px;">
+        <div><b>Sau:</b> ${aTxt || "-"}</div>
+        <div><b>Trước:</b> ${bTxt || "-"}</div>
+      </td>
+      <td class="center"><span class="badge-visit">${s.visitCount || 1} lần</span></td>
+      <td style="font-size:11px;white-space:nowrap;">${lastVisit}</td>
+      <td class="num">${s.volume || 0}</td>
+      <td class="center">${(s.products || []).length}</td>
+      <td class="center" style="white-space:nowrap;">
+        <button class="btn btn-blue" style="padding:3px 7px;font-size:11px;" onclick="editStore('${s.id}')">Cập nhật</button>
+        <button class="btn btn-danger" style="padding:3px 7px;font-size:11px;" onclick="deleteStore('${s.id}', true)">Xóa (đã nghỉ)</button>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+function viewPhotoModal(id) {
+  const s = stores.find(x => x.id === id);
+  if (!s || !s.photoDataUrl) return;
+  const w = window.open("", "_blank");
+  if (w) {
+    w.document.write(`<title>Ảnh mới nhất - ${s.name}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${s.photoDataUrl}" style="max-width:100%;max-height:100vh;" /></body>`);
+  }
 }
 
 function distanceMeters(lat1, lng1, lat2, lng2) {
@@ -1138,21 +1402,30 @@ function checkNearbyDuplicate() {
     const distText = (match.lat && match.lng && !isNaN(latVal) && !isNaN(lngVal))
       ? ` (cách ${Math.round(distanceMeters(latVal, lngVal, Number(match.lat), Number(match.lng)))}m)`
       : "";
-    bannerText.innerHTML = `⚠️ Đã nhận diện cửa hàng <b>${match.name}</b>${distText}. Khi lưu sẽ <b>ghi đè/cập nhật sản phẩm</b> cho cửa hàng này để tránh trùng.`;
+    bannerText.innerHTML = `⚠️ Phát hiện đại lý <b>${match.name}</b>${distText} quanh khu vực. Chọn <b>Cập nhật đại lý đã có</b> để tự điền dữ liệu lần trước & sửa giá/sản phẩm, hoặc <b>Thêm đại lý mới</b>.`;
     banner.classList.add("show");
     banner.dataset.matchedId = match.id;
+    matchedCandidateId = match.id;
   } else {
     banner.classList.remove("show");
     delete banner.dataset.matchedId;
+    matchedCandidateId = "";
   }
+}
+
+function applyMatchedStoreForUpdate() {
+  const id = matchedCandidateId || document.getElementById("dupBanner").dataset.matchedId;
+  if (!id) return;
+  editStore(id);
 }
 
 function clearMatchedStore() {
   document.getElementById("editId").value = "";
+  matchedCandidateId = "";
   const banner = document.getElementById("dupBanner");
   banner.classList.remove("show");
   delete banner.dataset.matchedId;
-  document.getElementById("modalTitle").textContent = "Thêm cửa hàng mới / Check-in thị trường";
+  document.getElementById("modalTitle").textContent = "Thêm đại lý mới / Check-in thị trường";
 }
 
 function getGPS() {
@@ -1183,6 +1456,12 @@ function saveStore() {
   const name = document.getElementById("inpName").value.trim();
   if (!name) {
     alert("Vui lòng nhập Tên NPP / Đại lý / Trạm trộn.");
+    return;
+  }
+  const editIdVal = document.getElementById("editId").value;
+  const finalPhoto = pendingPhotoDataUrl || (editIdVal ? existingPhotoDataUrl : "");
+  if (!finalPhoto) {
+    alert("Bắt buộc chụp ảnh trực tiếp tại điểm ghé thăm trước khi lưu.");
     return;
   }
   const mode = document.getElementById("inpAdminMode").value;
@@ -1244,6 +1523,7 @@ function saveStore() {
         lat: (!isNaN(latVal) && latVal !== 0) ? latVal : existing.lat,
         lng: (!isNaN(lngVal) && lngVal !== 0) ? lngVal : existing.lng,
         note: noteVal || existing.note || "",
+        photoDataUrl: finalPhoto,
         visitCount: (existing.visitCount || 1) + 1,
         lastVisitedAt: new Date().toISOString(),
         [mode]: areaObj,
@@ -1261,6 +1541,7 @@ function saveStore() {
       lat: (!isNaN(latVal) && latVal !== 0) ? latVal : (12.666 + (Math.random() - 0.5) * 0.04),
       lng: (!isNaN(lngVal) && lngVal !== 0) ? lngVal : (108.05 + (Math.random() - 0.5) * 0.04),
       note: noteVal,
+      photoDataUrl: finalPhoto,
       visitCount: 1,
       lastVisitedAt: new Date().toISOString(),
       before: mode === "before" ? areaObj : { province: "", district: "", ward: "" },
@@ -1275,11 +1556,16 @@ function saveStore() {
   applyFilters();
 }
 
-function deleteStore(id) {
-  if (!confirm("Xóa cửa hàng này khỏi danh sách?")) return;
+function deleteStore(id, isClosed = false) {
+  const s = stores.find(x => x.id === id);
+  const msg = isClosed
+    ? `Xác nhận xóa đại lý "${s?.name || ""}" khỏi hệ thống do đã nghỉ?`
+    : "Xóa cửa hàng này khỏi danh sách?";
+  if (!confirm(msg)) return;
   stores = stores.filter(x => x.id !== id);
   localStorage.setItem("vlxd_stores_v2", JSON.stringify(stores));
   applyFilters();
+  renderAllStores();
 }
 
 function openReportMetaModal() {
