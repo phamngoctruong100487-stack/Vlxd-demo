@@ -134,6 +134,24 @@
       .prod-row { grid-template-columns: 1fr 1fr; }
     }
     .prod-row input, .prod-row select { padding: 5px 6px; font-size: 12px; }
+    .dup-banner {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dup-banner.show { display: flex; }
+    .gps-status { font-size: 11.5px; color: #1e3a8a; margin-top: 4px; min-height: 16px; }
+    .gmaps-link { font-size: 11.5px; color: #2563eb; text-decoration: none; font-weight: 600; }
+    .gmaps-link:hover { text-decoration: underline; }
+
 
     /* Report Preview (Matches BCTT 02-12.xlsx) */
     .report-sheet {
@@ -317,10 +335,14 @@
     </div>
     <div class="modal-body">
       <input type="hidden" id="editId" />
+      <div class="dup-banner" id="dupBanner">
+        <div id="dupBannerText"></div>
+        <button type="button" class="btn btn-light" style="padding:4px 8px;font-size:11px;white-space:nowrap;" onclick="clearMatchedStore()">Nhập cửa hàng mới</button>
+      </div>
       <div class="form-grid">
         <div class="form-group">
           <label>Tên NPP / Đại lý / Trạm trộn *</label>
-          <input type="text" id="inpName" placeholder="VD: VLXD Xuân Huấn" />
+          <input type="text" id="inpName" placeholder="VD: VLXD Xuân Huấn" oninput="checkNearbyDuplicate()" />
         </div>
         <div class="form-group">
           <label>Người làm việc *</label>
@@ -350,11 +372,21 @@
           <select id="inpWard"></select>
         </div>
         <div class="form-group">
-          <label>Tọa độ GPS (Vĩ độ, Kinh độ)</label>
-          <div style="display:flex;gap:6px;">
-            <input type="number" step="any" id="inpLat" placeholder="12.666..." />
-            <input type="number" step="any" id="inpLng" placeholder="108.038..." />
-            <button type="button" class="btn btn-blue" style="white-space:nowrap;" onclick="getGPS()">📍 Lấy GPS</button>
+          <label>Số nhà / Tên đường (tự động từ GPS hoặc nhập)</label>
+          <input type="text" id="inpStreet" placeholder="VD: 123 Nguyễn Tất Thành..." />
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Tọa độ GPS (Vĩ độ, Kinh độ) & Địa chỉ Google Maps</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="number" step="any" id="inpLat" placeholder="12.666..." style="flex:1;min-width:120px;" oninput="checkNearbyDuplicate()" />
+            <input type="number" step="any" id="inpLng" placeholder="108.038..." style="flex:1;min-width:120px;" oninput="checkNearbyDuplicate()" />
+            <button type="button" class="btn btn-blue" style="white-space:nowrap;" onclick="getGPS()">📍 Lấy GPS & Tự điền</button>
+          </div>
+          <div class="gps-status" id="gpsStatus"></div>
+          <input type="text" id="inpFullAddress" placeholder="Địa chỉ đầy đủ nhận diện từ GPS / Google Maps..." style="margin-top:6px;" />
+          <div style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:11px;color:var(--muted);">Bán kính nhận diện trùng cửa hàng: <b>80m</b></span>
+            <a id="gmapsPreviewLink" class="gmaps-link" href="#" target="_blank" rel="noopener" style="display:none;">🔗 Mở trên Google Maps</a>
           </div>
         </div>
       </div>
@@ -619,7 +651,8 @@ function renderMap() {
           <b style="color:#1e3a8a;font-size:13px;">${s.name}</b><br/>
           Người làm việc: <b>${s.contact}</b><br/>
           Sản lượng TB: <b>${s.volume || 0} tấn</b><br/>
-          Địa bàn: ${[area.ward, area.district, area.province].filter(Boolean).join(", ")}
+          Địa bàn: ${[s.street, area.ward, area.district, area.province].filter(Boolean).join(", ")}<br/>
+          <a href="https://www.google.com/maps?q=${Number(s.lat)},${Number(s.lng)}" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;">Xem trên Google Maps</a>
           <hr style="margin:5px 0;border:none;border-top:1px solid #ddd;"/>
           ${prodHtml || "<i>Chưa có báo giá</i>"}
         </div>
@@ -960,6 +993,12 @@ function openCheckinModal() {
   document.getElementById("inpName").value = "";
   document.getElementById("inpContact").value = "";
   document.getElementById("inpVolume").value = "";
+  document.getElementById("inpStreet").value = "";
+  document.getElementById("inpFullAddress").value = "";
+  document.getElementById("gpsStatus").textContent = "";
+  document.getElementById("dupBanner").classList.remove("show");
+  delete document.getElementById("dupBanner").dataset.matchedId;
+  updateGmapsPreview("", "");
   document.getElementById("inpLat").value = "";
   document.getElementById("inpLng").value = "";
   document.getElementById("inpStoreNote").value = "";
@@ -978,6 +1017,12 @@ function editStore(id) {
   document.getElementById("inpName").value = s.name;
   document.getElementById("inpContact").value = s.contact || "";
   document.getElementById("inpVolume").value = s.volume || "";
+  document.getElementById("inpStreet").value = s.street || "";
+  document.getElementById("inpFullAddress").value = s.fullAddress || "";
+  document.getElementById("gpsStatus").textContent = "";
+  document.getElementById("dupBanner").classList.remove("show");
+  delete document.getElementById("dupBanner").dataset.matchedId;
+  updateGmapsPreview(s.lat, s.lng);
   document.getElementById("inpLat").value = s.lat || "";
   document.getElementById("inpLng").value = s.lng || "";
   document.getElementById("inpStoreNote").value = s.note || "";
@@ -995,17 +1040,141 @@ function closeCheckinModal() {
   document.getElementById("checkinModal").classList.remove("open");
 }
 
+function distanceMeters(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)**2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function normalizeText(str) {
+  return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, " ").trim();
+}
+
+function updateGmapsPreview(lat, lng) {
+  const link = document.getElementById("gmapsPreviewLink");
+  if (lat && lng && !isNaN(lat) && !isNaN(lng)) {
+    link.href = `https://www.google.com/maps?q=${Number(lat)},${Number(lng)}`;
+    link.style.display = "inline";
+  } else {
+    link.style.display = "none";
+  }
+}
+
+function findMatchingOption(selectEl, candidates) {
+  if (!selectEl) return "";
+  const opts = Array.from(selectEl.options).map(o => o.value).filter(Boolean);
+  for (const cand of candidates) {
+    const nc = normalizeText(cand);
+    if (!nc) continue;
+    const exact = opts.find(v => normalizeText(v).includes(nc) || nc.includes(normalizeText(v).replace(/^(tinh|tp|huyen|tx|xa|phuong|tt|khu vuc|p|x)\s+/i, "")));
+    if (exact) return exact;
+  }
+  return "";
+}
+
+async function reverseGeocodeGPS(lat, lng) {
+  const statusEl = document.getElementById("gpsStatus");
+  statusEl.textContent = "⏳ Đang nhận diện số nhà, đường, xã/phường từ GPS...";
+  try {
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&addressdetails=1&accept-language=vi`;
+    const res = await fetch(url, { headers: { "Accept": "application/json" } });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const addr = data.address || {};
+
+    const house = addr.house_number || "";
+    const road = addr.road || addr.pedestrian || addr.suburb || "";
+    const street = [house, road].filter(Boolean).join(" ").trim();
+    if (street) document.getElementById("inpStreet").value = street;
+    if (data.display_name) document.getElementById("inpFullAddress").value = data.display_name;
+
+    const mode = document.getElementById("inpAdminMode").value;
+    const provCandidates = [addr.state, addr.province, addr.city];
+    const distCandidates = [addr.county, addr.city_district, addr.district, addr.town];
+    const wardCandidates = [addr.quarter, addr.neighbourhood, addr.suburb, addr.village, addr.hamlet, addr.town];
+
+    const matchedProv = findMatchingOption(document.getElementById("inpProvince"), provCandidates);
+    if (matchedProv) {
+      document.getElementById("inpProvince").value = matchedProv;
+      populateModalDistrict();
+      const matchedDist = findMatchingOption(document.getElementById("inpDistrict"), distCandidates);
+      if (matchedDist) {
+        document.getElementById("inpDistrict").value = matchedDist;
+        populateModalWard();
+        const matchedWard = findMatchingOption(document.getElementById("inpWard"), wardCandidates);
+        if (matchedWard) {
+          document.getElementById("inpWard").value = matchedWard;
+        }
+      }
+    }
+    statusEl.textContent = "✅ Đã nhận diện địa chỉ từ GPS (bạn có thể chỉnh lại nếu cần).";
+  } catch (e) {
+    statusEl.textContent = "⚠️ Không tự lấy được địa chỉ chi tiết, vẫn giữ tọa độ GPS & link Google Maps.";
+  }
+}
+
+function checkNearbyDuplicate() {
+  const currentEditId = document.getElementById("editId").value;
+  const nameVal = normalizeText(document.getElementById("inpName").value);
+  const latVal = Number(document.getElementById("inpLat").value);
+  const lngVal = Number(document.getElementById("inpLng").value);
+  updateGmapsPreview(latVal, lngVal);
+
+  const banner = document.getElementById("dupBanner");
+  const bannerText = document.getElementById("dupBannerText");
+
+  const match = stores.find(s => {
+    if (currentEditId && s.id === currentEditId) return false;
+    const hasCoords = s.lat && s.lng && !isNaN(latVal) && !isNaN(lngVal) && latVal !== 0 && lngVal !== 0;
+    const dist = hasCoords ? distanceMeters(latVal, lngVal, Number(s.lat), Number(s.lng)) : Infinity;
+    const sameName = nameVal && normalizeText(s.name) === nameVal;
+    return dist <= 80 || (sameName && dist <= 300);
+  });
+
+  if (match) {
+    const distText = (match.lat && match.lng && !isNaN(latVal) && !isNaN(lngVal))
+      ? ` (cách ${Math.round(distanceMeters(latVal, lngVal, Number(match.lat), Number(match.lng)))}m)`
+      : "";
+    bannerText.innerHTML = `⚠️ Đã nhận diện cửa hàng <b>${match.name}</b>${distText}. Khi lưu sẽ <b>ghi đè/cập nhật sản phẩm</b> cho cửa hàng này để tránh trùng.`;
+    banner.classList.add("show");
+    banner.dataset.matchedId = match.id;
+  } else {
+    banner.classList.remove("show");
+    delete banner.dataset.matchedId;
+  }
+}
+
+function clearMatchedStore() {
+  document.getElementById("editId").value = "";
+  const banner = document.getElementById("dupBanner");
+  banner.classList.remove("show");
+  delete banner.dataset.matchedId;
+  document.getElementById("modalTitle").textContent = "Thêm cửa hàng mới / Check-in thị trường";
+}
+
 function getGPS() {
   if (!navigator.geolocation) {
     alert("Trình duyệt không hỗ trợ định vị GPS.");
     return;
   }
+  document.getElementById("gpsStatus").textContent = "⏳ Đang lấy tọa độ GPS...";
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      document.getElementById("inpLat").value = pos.coords.latitude.toFixed(6);
-      document.getElementById("inpLng").value = pos.coords.longitude.toFixed(6);
+    async (pos) => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      document.getElementById("inpLat").value = lat;
+      document.getElementById("inpLng").value = lng;
+      updateGmapsPreview(lat, lng);
+      await reverseGeocodeGPS(lat, lng);
+      checkNearbyDuplicate();
     },
-    (err) => alert("Không lấy được GPS: " + err.message),
+    (err) => {
+      document.getElementById("gpsStatus").textContent = "❌ Không lấy được GPS: " + err.message;
+      alert("Không lấy được GPS: " + err.message);
+    },
     { enableHighAccuracy: true, timeout: 10000 }
   );
 }
@@ -1037,31 +1206,63 @@ function saveStore() {
     }
   });
 
-  const editId = document.getElementById("editId").value;
-  if (editId) {
-    const idx = stores.findIndex(x => x.id === editId);
+  const streetVal = document.getElementById("inpStreet").value.trim();
+  const fullAddressVal = document.getElementById("inpFullAddress").value.trim();
+  const latVal = Number(document.getElementById("inpLat").value);
+  const lngVal = Number(document.getElementById("inpLng").value);
+  const contactVal = document.getElementById("inpContact").value.trim();
+  const volumeVal = Number(document.getElementById("inpVolume").value) || 0;
+  const noteVal = document.getElementById("inpStoreNote").value.trim();
+
+  const bannerMatchedId = document.getElementById("dupBanner").dataset.matchedId;
+  const targetId = document.getElementById("editId").value || bannerMatchedId || "";
+
+  if (targetId) {
+    const idx = stores.findIndex(x => x.id === targetId);
     if (idx !== -1) {
+      const existing = stores[idx];
+      const mergedProducts = [...(existing.products || [])];
+      products.forEach(np => {
+        const pIdx = mergedProducts.findIndex(ep =>
+          normalizeText(ep.brand) === normalizeText(np.brand) &&
+          normalizeText(ep.type) === normalizeText(np.type)
+        );
+        if (pIdx !== -1) {
+          mergedProducts[pIdx] = { ...mergedProducts[pIdx], ...np };
+        } else {
+          mergedProducts.push(np);
+        }
+      });
+
       stores[idx] = {
-        ...stores[idx],
-        name,
-        contact: document.getElementById("inpContact").value.trim(),
-        volume: Number(document.getElementById("inpVolume").value) || 0,
-        lat: Number(document.getElementById("inpLat").value) || stores[idx].lat,
-        lng: Number(document.getElementById("inpLng").value) || stores[idx].lng,
-        note: document.getElementById("inpStoreNote").value.trim(),
+        ...existing,
+        name: name || existing.name,
+        contact: contactVal || existing.contact,
+        volume: volumeVal || existing.volume,
+        street: streetVal || existing.street || "",
+        fullAddress: fullAddressVal || existing.fullAddress || "",
+        lat: (!isNaN(latVal) && latVal !== 0) ? latVal : existing.lat,
+        lng: (!isNaN(lngVal) && lngVal !== 0) ? lngVal : existing.lng,
+        note: noteVal || existing.note || "",
+        visitCount: (existing.visitCount || 1) + 1,
+        lastVisitedAt: new Date().toISOString(),
         [mode]: areaObj,
-        products
+        products: mergedProducts
       };
     }
   } else {
     const newStore = {
       id: "st_" + Date.now(),
       name,
-      contact: document.getElementById("inpContact").value.trim(),
-      volume: Number(document.getElementById("inpVolume").value) || 0,
-      lat: Number(document.getElementById("inpLat").value) || (12.666 + (Math.random() - 0.5) * 0.04),
-      lng: Number(document.getElementById("inpLng").value) || (108.05 + (Math.random() - 0.5) * 0.04),
-      note: document.getElementById("inpStoreNote").value.trim(),
+      contact: contactVal,
+      volume: volumeVal,
+      street: streetVal,
+      fullAddress: fullAddressVal,
+      lat: (!isNaN(latVal) && latVal !== 0) ? latVal : (12.666 + (Math.random() - 0.5) * 0.04),
+      lng: (!isNaN(lngVal) && lngVal !== 0) ? lngVal : (108.05 + (Math.random() - 0.5) * 0.04),
+      note: noteVal,
+      visitCount: 1,
+      lastVisitedAt: new Date().toISOString(),
       before: mode === "before" ? areaObj : { province: "", district: "", ward: "" },
       after: mode === "after" ? areaObj : { province: "", district: "", ward: "" },
       products
