@@ -243,6 +243,17 @@
     .st-miss { background: #fee2e2; color: #991b1b; }
     .st-stay { background: #dbeafe; color: #1e40af; }
 
+
+    .att-photo-thumb {
+      width: 48px; height: 36px; object-fit: cover; border-radius: 4px;
+      border: 1px solid #cbd5e1; cursor: pointer; display: block;
+    }
+    .att-preview {
+      width: 100%; max-height: 150px; object-fit: cover; border-radius: 6px;
+      border: 1px solid #cbd5e1; margin-top: 4px; display: none;
+    }
+    .att-preview.show { display: block; }
+
   </style>
 </head>
 <body>
@@ -374,6 +385,7 @@
         <span style="font-size:12px;color:#0054a6;">Quy định: Sáng ≤ 08:00 • Chiều ≥ 17:00 • Tối (19:00–23:59) ở lại thị trường</span>
       </div>
       <div class="card-body">
+        <input type="file" id="attPhotoInput" accept="image/*" capture="environment" style="display:none;" onchange="handleAttendancePhoto(this)" />
         <div class="att-grid">
           <div class="att-box">
             <div class="att-box-title">
@@ -381,7 +393,8 @@
               <span class="att-status st-miss" id="attMorningBadge">Chưa check-in</span>
             </div>
             <div style="font-size:12px;color:#334155;" id="attMorningInfo">Chưa có dữ liệu ngày đang chọn.</div>
-            <button type="button" class="btn btn-blue" style="justify-content:center;" onclick="recordAttendance('morning')">📍 Check-in sáng (GPS)</button>
+            <img id="attMorningPreview" class="att-preview" alt="Ảnh check-in sáng" onclick="viewAnyPhoto(this.src, 'Check-in sáng')" />
+            <button type="button" class="btn btn-blue" style="justify-content:center;" onclick="startAttendanceWithPhoto('morning')">📷 Check-in sáng (Ảnh Timemark)</button>
           </div>
           <div class="att-box">
             <div class="att-box-title">
@@ -389,7 +402,8 @@
               <span class="att-status st-miss" id="attEveningBadge">Chưa check-out</span>
             </div>
             <div style="font-size:12px;color:#334155;" id="attEveningInfo">Chưa có dữ liệu ngày đang chọn.</div>
-            <button type="button" class="btn btn-primary" style="justify-content:center;" onclick="recordAttendance('evening')">🏁 Check-out chiều (GPS)</button>
+            <img id="attEveningPreview" class="att-preview" alt="Ảnh check-out chiều" onclick="viewAnyPhoto(this.src, 'Check-out chiều')" />
+            <button type="button" class="btn btn-primary" style="justify-content:center;" onclick="startAttendanceWithPhoto('evening')">📷 Check-out chiều (Ảnh Timemark)</button>
           </div>
           <div class="att-box">
             <div class="att-box-title">
@@ -397,9 +411,10 @@
               <span class="att-status st-miss" id="attOvernightBadge">Không đăng ký</span>
             </div>
             <div style="font-size:12px;color:#334155;" id="attOvernightInfo">Chưa có check-in tối.</div>
+            <img id="attOvernightPreview" class="att-preview" alt="Ảnh ở lại thị trường" onclick="viewAnyPhoto(this.src, 'Ở lại thị trường')" />
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <input type="text" id="attStayNote" placeholder="Địa bàn / Khách sạn lưu trú..." style="flex:1;min-width:130px;padding:5px 8px;font-size:12px;" />
-              <button type="button" class="btn btn-success" onclick="recordAttendance('overnight')">🏨 Check-in tối</button>
+              <button type="button" class="btn btn-success" onclick="startAttendanceWithPhoto('overnight')">📷 Check-in tối</button>
             </div>
           </div>
         </div>
@@ -1163,6 +1178,223 @@ function resetFilters() {
 }
 
 
+
+// =====================
+// TIMEMARK WATERMARK ENGINE
+// =====================
+function viewAnyPhoto(dataUrl, title = "Ảnh Timemark") {
+  if (!dataUrl) return;
+  const w = window.open("", "_blank");
+  if (w) w.document.write(`<title>${title}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${dataUrl}" style="max-width:100%;max-height:100vh;" /></body>`);
+}
+
+function getCurrentGPSAndAddress() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) {
+      resolve({ lat: "", lng: "", address: "Không hỗ trợ GPS trên thiết bị này" });
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        let address = `Tọa độ: ${lat}, ${lng}`;
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&addressdetails=1&accept-language=vi`);
+          const data = await res.json();
+          if (data && data.display_name) address = data.display_name;
+        } catch (e) {}
+        resolve({ lat, lng, address });
+      },
+      () => resolve({ lat: "", lng: "", address: "Không lấy được GPS (kiểm tra quyền vị trí)" }),
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  });
+}
+
+function wrapCanvasText(ctx, text, maxWidth) {
+  const words = (text || "").split(" ");
+  const lines = [];
+  let line = "";
+  for (let i = 0; i < words.length; i++) {
+    const testLine = line + (line ? " " : "") + words[i];
+    if (ctx.measureText(testLine).width > maxWidth && line) {
+      lines.push(line);
+      line = words[i];
+    } else {
+      line = testLine;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawTimemarkStamp(file, meta) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Không đọc được file ảnh"));
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("File ảnh không hợp lệ"));
+      img.onload = () => {
+        const maxW = 1280;
+        const scale = Math.min(1, maxW / (img.width || maxW));
+        const w = Math.round((img.width || maxW) * scale);
+        const h = Math.round((img.height || 960) * scale);
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+
+        // Date/time formatted in Asia/Ho_Chi_Minh
+        const now = new Date();
+        const vn = getVNTimeParts(now);
+        const dParts = vn.dateISO.split("-");
+        const dateVN = `${dParts[2]}/${dParts[1]}/${dParts[0]}`;
+        const weekdayVN = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", weekday: "long" }).format(now);
+
+        // Sizing relative to image width
+        const pad = Math.max(14, Math.round(w * 0.025));
+        const fontMain = Math.max(16, Math.round(w * 0.022));
+        const fontTime = Math.max(30, Math.round(w * 0.056));
+        const fontSmall = Math.max(13, Math.round(w * 0.017));
+
+        ctx.font = `600 ${fontSmall}px Arial, sans-serif`;
+        const addrLines = wrapCanvasText(ctx, `📍 ${meta.address || "Đang cập nhật địa chỉ"}`, w - pad * 2.4).slice(0, 2);
+        const gpsLine = meta.lat && meta.lng ? `GPS: ${meta.lat}, ${meta.lng}` : "GPS: Chưa xác định";
+        const staffLine = `👤 ${meta.staff || ""}  •  ${meta.label || ""}`;
+
+        // Bottom dark gradient overlay for Timemark readability
+        const boxH = pad * 2 + fontTime + (addrLines.length * (fontSmall + 6)) + (fontSmall + 8) * 2 + 10;
+        const grad = ctx.createLinearGradient(0, h - boxH - 40, 0, h);
+        grad.addColorStop(0, "rgba(0,0,0,0)");
+        grad.addColorStop(0.28, "rgba(0,0,0,0.62)");
+        grad.addColorStop(1, "rgba(0,0,0,0.82)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, h - boxH - 40, w, boxH + 40);
+
+        // Top-right Timemark/Company badge
+        ctx.fillStyle = "rgba(0, 84, 166, 0.88)";
+        const badgeText = "XUAN THANH • TIMEMARK";
+        ctx.font = `700 ${fontSmall}px Arial, sans-serif`;
+        const bw = ctx.measureText(badgeText).width + 20;
+        const bh = fontSmall + 14;
+        ctx.fillRect(w - bw - pad, pad, bw, bh);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(badgeText, w - bw - pad + 10, pad + fontSmall + 2);
+
+        // Draw bottom-left accent bar (Timemark signature vertical bar)
+        const contentTop = h - boxH + pad;
+        ctx.fillStyle = "#f59e0b";
+        ctx.fillRect(pad, contentTop, 6, boxH - pad * 2);
+
+        const tx = pad + 18;
+        // Large Time
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 ${fontTime}px Arial, sans-serif`;
+        ctx.fillText(vn.hm, tx, contentTop + fontTime - 4);
+        const timeW = ctx.measureText(vn.hm).width;
+
+        // Date & Weekday beside Time
+        ctx.font = `700 ${fontMain}px Arial, sans-serif`;
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(dateVN, tx + timeW + 14, contentTop + fontMain + 2);
+        ctx.font = `500 ${fontSmall}px Arial, sans-serif`;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillText(weekdayVN.charAt(0).toUpperCase() + weekdayVN.slice(1), tx + timeW + 14, contentTop + fontTime - 6);
+
+        // Address lines
+        let curY = contentTop + fontTime + 14;
+        ctx.font = `600 ${fontSmall}px Arial, sans-serif`;
+        ctx.fillStyle = "#ffffff";
+        addrLines.forEach(line => {
+          ctx.fillText(line, tx, curY + fontSmall);
+          curY += fontSmall + 6;
+        });
+
+        // GPS + Staff + Status
+        ctx.font = `500 ${fontSmall}px Arial, sans-serif`;
+        ctx.fillStyle = "#fde68a";
+        ctx.fillText(gpsLine, tx, curY + fontSmall);
+        curY += fontSmall + 8;
+        ctx.fillStyle = "#bae6fd";
+        ctx.fillText(staffLine, tx, curY + fontSmall);
+
+        resolve({ dataUrl: c.toDataURL("image/jpeg", 0.78), vn });
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+let pendingAttendanceSlot = null;
+function startAttendanceWithPhoto(slot) {
+  if (!currentUser) return;
+  pendingAttendanceSlot = slot;
+  const inp = document.getElementById("attPhotoInput");
+  inp.value = "";
+  inp.click();
+}
+
+async function handleAttendancePhoto(el) {
+  const file = el.files && el.files[0];
+  if (!file || !pendingAttendanceSlot) return;
+  const slot = pendingAttendanceSlot;
+  pendingAttendanceSlot = null;
+
+  const selectedDate = document.getElementById("reportDate").value || todayISO;
+  const stayNote = (document.getElementById("attStayNote")?.value || "").trim();
+  const slotLabel = slot === "morning" ? "CHECK-IN SÁNG" : slot === "evening" ? "CHECK-OUT CHIỀU" : "Ở LẠI THỊ TRƯỜNG";
+
+  const geo = await getCurrentGPSAndAddress();
+  const stamped = await drawTimemarkStamp(file, {
+    address: geo.address,
+    lat: geo.lat,
+    lng: geo.lng,
+    staff: currentUser.fullName,
+    label: slotLabel + (stayNote ? ` (${stayNote})` : "")
+  });
+
+  const vn = stamped.vn;
+  let status = "Hợp lệ";
+  if (slot === "morning") {
+    status = vn.minutes <= 8 * 60 ? "Đúng giờ (≤08:00)" : `Trễ giờ (${vn.hm})`;
+  } else if (slot === "evening") {
+    status = vn.minutes >= 17 * 60 ? "Đủ giờ (≥17:00)" : `Về sớm (${vn.hm})`;
+  } else if (slot === "overnight") {
+    const inWindow = vn.minutes >= 19 * 60 && vn.minutes <= 23 * 60 + 59;
+    status = inWindow ? "Ở lại thị trường (Đúng khung 19:00–23:59)" : `Ở lại thị trường (Ngoài khung: ${vn.hm})`;
+  }
+
+  let rec = attendanceLogs.find(x => x.date === selectedDate && x.userId === currentUser.id);
+  if (!rec) {
+    rec = {
+      id: "att_" + Date.now(),
+      date: selectedDate,
+      userId: currentUser.id,
+      fullName: currentUser.fullName,
+      region: currentUser.region || "",
+      morning: null, evening: null, overnight: null
+    };
+    attendanceLogs.unshift(rec);
+  }
+  const payload = {
+    time: vn.hm, status,
+    lat: geo.lat, lng: geo.lng,
+    address: geo.address,
+    note: stayNote,
+    photoDataUrl: stamped.dataUrl,
+    recordedAt: new Date().toISOString()
+  };
+  if (slot === "morning") rec.morning = payload;
+  if (slot === "evening") rec.evening = payload;
+  if (slot === "overnight") rec.overnight = payload;
+  localStorage.setItem("vlxd_attendance_v1", JSON.stringify(attendanceLogs));
+  renderAttendance();
+  alert(`✅ Đã ghi nhận ${slotLabel} kèm ảnh Timemark lúc ${vn.hm} (${status}).`);
+}
+
 let attendanceLogs = JSON.parse(localStorage.getItem("vlxd_attendance_v1") || "[]");
 
 function getVNTimeParts(dateObj = new Date()) {
@@ -1237,6 +1469,13 @@ function renderAttendance() {
   const dayLogs = attendanceLogs.filter(x => x.date === dateVal);
   const myRec = currentUser ? dayLogs.find(x => x.userId === currentUser.id) : null;
 
+  const setPreview = (id, rec) => {
+    const img = document.getElementById(id);
+    if (!img) return;
+    if (rec && rec.photoDataUrl) { img.src = rec.photoDataUrl; img.classList.add("show"); }
+    else { img.src = ""; img.classList.remove("show"); }
+  };
+
   const mBadge = document.getElementById("attMorningBadge");
   const mInfo = document.getElementById("attMorningInfo");
   if (myRec?.morning) {
@@ -1248,6 +1487,7 @@ function renderAttendance() {
     mBadge.textContent = "Chưa check-in"; mBadge.className = "att-status st-miss";
     mInfo.textContent = "Chưa có check-in sáng (quy định ≤ 08:00).";
   }
+  setPreview("attMorningPreview", myRec?.morning);
 
   const eBadge = document.getElementById("attEveningBadge");
   const eInfo = document.getElementById("attEveningInfo");
@@ -1260,6 +1500,7 @@ function renderAttendance() {
     eBadge.textContent = "Chưa check-out"; eBadge.className = "att-status st-miss";
     eInfo.textContent = "Chưa có check-out chiều (quy định ≥ 17:00).";
   }
+  setPreview("attEveningPreview", myRec?.evening);
 
   const oBadge = document.getElementById("attOvernightBadge");
   const oInfo = document.getElementById("attOvernightInfo");
@@ -1270,6 +1511,7 @@ function renderAttendance() {
     oBadge.textContent = "Không đăng ký"; oBadge.className = "att-status st-miss";
     oInfo.textContent = "Chưa check-in tối (19:00–23:59).";
   }
+  setPreview("attOvernightPreview", myRec?.overnight);
 
   const visibleLogs = (currentUser && (currentUser.role === "ADMIN" || isManagerRole(currentUser.role)))
     ? dayLogs
@@ -1280,19 +1522,22 @@ function renderAttendance() {
     return;
   }
 
+  const slotCell = (rec, label) => {
+    if (!rec) return `<span style="color:#dc2626;">Thiếu</span>`;
+    const thumb = rec.photoDataUrl ? `<img src="${rec.photoDataUrl}" class="att-photo-thumb" onclick="viewAnyPhoto('${rec.photoDataUrl}', '${label}')" alt="${label}" />` : "";
+    return `<div style="display:flex;align-items:center;gap:6px;">${thumb}<div><b>${rec.time}</b><div style="font-size:10.5px;color:#475569;">${rec.status}</div></div></div>`;
+  };
+
   tbody.innerHTML = visibleLogs.map((r, i) => {
-    const mTxt = r.morning ? `<b>${r.morning.time}</b> (${r.morning.status})` : `<span style="color:#dc2626;">Thiếu</span>`;
-    const eTxt = r.evening ? `<b>${r.evening.time}</b> (${r.evening.status})` : `<span style="color:#dc2626;">Thiếu</span>`;
-    const oTxt = r.overnight ? `<b>${r.overnight.time}</b> (${r.overnight.status})` : `<span style="color:#64748b;">Không</span>`;
-    const noteTxt = [r.overnight?.note, r.morning?.lat ? `GPS: ${r.morning.lat},${r.morning.lng}` : ""].filter(Boolean).join(" • ") || "-";
+    const noteTxt = [r.overnight?.note, r.morning?.address || (r.morning?.lat ? `GPS: ${r.morning.lat},${r.morning.lng}` : "")].filter(Boolean).join(" • ") || "-";
     return `<tr>
       <td class="center">${i + 1}</td>
       <td class="center">${r.date.split("-").reverse().join("/")}</td>
       <td><b>${r.fullName}</b></td>
-      <td>${mTxt}</td>
-      <td>${eTxt}</td>
-      <td>${oTxt}</td>
-      <td style="font-size:11.5px;">${noteTxt}</td>
+      <td>${slotCell(r.morning, "Check-in sáng")}</td>
+      <td>${slotCell(r.evening, "Check-out chiều")}</td>
+      <td>${r.overnight ? slotCell(r.overnight, "Ở lại thị trường") : `<span style="color:#64748b;">Không</span>`}</td>
+      <td style="font-size:11px;max-width:220px;">${noteTxt}</td>
     </tr>`;
   }).join("");
 }
@@ -1763,24 +2008,30 @@ function editStore(id) {
 }
 function closeCheckinModal() { document.getElementById("checkinModal").classList.remove("open"); }
 function triggerLiveCamera() { const inp = document.getElementById("inpPhoto"); inp.value = ""; inp.click(); }
-function handleLivePhotoCaptured(el) {
+async function handleLivePhotoCaptured(el) {
   const file = el.files && el.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, 1024 / (img.width || 1024));
-      const c = document.createElement("canvas");
-      c.width = Math.round((img.width || 1024) * scale);
-      c.height = Math.round((img.height || 768) * scale);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      pendingPhotoDataUrl = c.toDataURL("image/jpeg", 0.72);
-      const prev = document.getElementById("photoPreview"); prev.src = pendingPhotoDataUrl; prev.classList.add("show");
-      document.getElementById("photoStatusText").textContent = "✅ Đã chụp ảnh mới (sẽ ghi đè khi lưu)";
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
+  const statusEl = document.getElementById("photoStatusText");
+  if (statusEl) statusEl.textContent = "⏳ Đang đóng dấu Timemark (GPS, địa chỉ, giờ)...";
+
+  let lat = document.getElementById("inpLat").value.trim();
+  let lng = document.getElementById("inpLng").value.trim();
+  let addr = document.getElementById("inpFullAddress").value.trim();
+  if (!lat || !lng || !addr) {
+    const geo = await getCurrentGPSAndAddress();
+    if (!lat && geo.lat) { lat = geo.lat; document.getElementById("inpLat").value = lat; }
+    if (!lng && geo.lng) { lng = geo.lng; document.getElementById("inpLng").value = lng; }
+    if (!addr && geo.address) { addr = geo.address; document.getElementById("inpFullAddress").value = addr; }
+  }
+  const storeName = document.getElementById("inpName").value.trim() || "Ghé thăm đại lý";
+  const stamped = await drawTimemarkStamp(file, {
+    address: addr || `Tọa độ: ${lat}, ${lng}`,
+    lat, lng,
+    staff: currentUser ? currentUser.fullName : "",
+    label: storeName
+  });
+  pendingPhotoDataUrl = stamped.dataUrl;
+  const prev = document.getElementById("photoPreview"); prev.src = pendingPhotoDataUrl; prev.classList.add("show");
+  if (statusEl) statusEl.textContent = "✅ Đã chụp & đóng dấu Timemark (sẽ ghi đè khi lưu)";
 }
 function distanceMeters(lat1, lng1, lat2, lng2) {
   const R = 6371000, r = d => d * Math.PI / 180;
