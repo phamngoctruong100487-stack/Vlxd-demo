@@ -547,27 +547,27 @@
     </div>
 
 
-    <!-- QLTT COMPACT HUB (NO SALES) -->
-    <div id="qlttNavGrid" class="qltt-nav-grid no-print" style="display:none;">
-      <button type="button" class="qltt-nav-card" id="qn_checkin" onclick="openActionSheet('checkin')">
+    <!-- QLTT COMPACT NAVIGATION (MATCHES LEADER UI) -->
+    <div id="qlttNavGrid" class="leader-nav-grid no-print" style="display:none;">
+      <button type="button" class="leader-nav-card" id="qn_checkin" onclick="selectQlttSection('checkin')">
         <span class="ln-icon">🕒</span>
-        <span class="ln-title">Check-in</span>
+        <span class="ln-title">Chấm công & Ở lại</span>
         <span class="ln-sub">Sáng • Chiều • Ở lại thị trường</span>
       </button>
-      <button type="button" class="qltt-nav-card" id="qn_store" onclick="openActionSheet('store')">
+      <button type="button" class="leader-nav-card" id="qn_store" onclick="selectQlttSection('stores')">
         <span class="ln-icon">🏪</span>
-        <span class="ln-title">Check-in đại lý</span>
-        <span class="ln-sub">Thêm/cập nhật • Danh sách • Bản đồ</span>
+        <span class="ln-title">Danh sách đại lý</span>
+        <span class="ln-sub">Thêm / Cập nhật / Báo giá</span>
       </button>
-      <button type="button" class="qltt-nav-card" id="qn_filter" onclick="openActionSheet('filter')">
-        <span class="ln-icon">🧭</span>
-        <span class="ln-title">Bộ lọc địa bàn</span>
-        <span class="ln-sub">Trước / Sau sáp nhập • Xem bản đồ</span>
+      <button type="button" class="leader-nav-card" id="qn_filter" onclick="selectQlttSection('map_filter')">
+        <span class="ln-icon">🗺️</span>
+        <span class="ln-title">Bản đồ & Bộ lọc</span>
+        <span class="ln-sub">Trước / Sau sáp nhập • Ghim xanh</span>
       </button>
-      <button type="button" class="qltt-nav-card" id="qn_report" onclick="openActionSheet('report')">
+      <button type="button" class="leader-nav-card" id="qn_report" onclick="selectQlttSection('report')">
         <span class="ln-icon">📄</span>
         <span class="ln-title">Báo cáo BCTT</span>
-        <span class="ln-sub">Sửa thông tin • Xem trước • Xuất PDF</span>
+        <span class="ln-sub">Xem trước • Sửa • Xuất PDF</span>
       </button>
     </div>
 
@@ -983,6 +983,19 @@
     <div class="modal-footer">
       <button class="btn btn-light" onclick="closeUserModal()">Hủy</button>
       <button class="btn btn-success" onclick="saveUser()">💾 Lưu tài khoản</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: QLTT ACTION SHEET -->
+<div class="modal-backdrop" id="actionSheetModal" onclick="if(event.target===this) closeActionSheet()">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-header">
+      <span id="actionSheetTitle">Chọn tác vụ</span>
+      <button class="btn btn-light" style="padding:3px 8px;" onclick="closeActionSheet()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="action-sheet-list" id="actionSheetList"></div>
     </div>
   </div>
 </div>
@@ -1669,15 +1682,14 @@ function buildTabsForRole() {
     return;
   }
 
-  // QLTT layout (compact buttons, no sales)
+  // QLTT layout (matches leader card grid, no sales)
   const qlttNav = document.getElementById("qlttNavGrid");
   if (qlttNav) qlttNav.style.display = "grid";
   leaderNav.style.display = "none";
   tabsEl.style.display = "none";
   attCard.style.display = "none";
   topGrid.style.display = "none";
-  setQlttHubActive("qn_store");
-  switchTab("stores");
+  selectQlttSection("stores");
 }
 
 function switchTab(tabId) {
@@ -1686,12 +1698,16 @@ function switchTab(tabId) {
   const btn = document.getElementById("tabBtn_" + tabId);
   if (btn) btn.classList.add("active");
 
-  // Highlight active leader nav card
-  document.querySelectorAll("#leaderNavGrid .leader-nav-card").forEach(c => c.classList.remove("active"));
+  // Highlight active leader / QLTT nav card
+  document.querySelectorAll("#leaderNavGrid .leader-nav-card, #qlttNavGrid .leader-nav-card").forEach(c => c.classList.remove("active"));
   if (tabId === "leader_work") document.getElementById("ln_work")?.classList.add("active");
   if (tabId === "stats") document.getElementById("ln_stats")?.classList.add("active");
   if (tabId === "leader_att") document.getElementById("ln_att")?.classList.add("active");
   if (tabId === "leader_map") document.getElementById("ln_map")?.classList.add("active");
+  if (tabId === "checkin") document.getElementById("qn_checkin")?.classList.add("active");
+  if (tabId === "stores" || tabId === "allstores") document.getElementById("qn_store")?.classList.add("active");
+  if (tabId === "map_filter") document.getElementById("qn_filter")?.classList.add("active");
+  if (tabId === "report") document.getElementById("qn_report")?.classList.add("active");
 
   ["dailyCheckinCard", "regionStatsCard", "storeListCard", "allStoresCard", "reportCard", "adminUsersCard", "leaderWorkCard", "leaderAttendanceCard"].forEach(id => {
     const el = document.getElementById(id);
@@ -1903,19 +1919,6 @@ function viewAnyPhoto(dataUrl, title = "Ảnh Timemark") {
   if (!dataUrl) return;
   const w = window.open("", "_blank");
   if (w) w.document.write(`<title>${title}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${dataUrl}" style="max-width:100%;max-height:100vh;" />
-<!-- MODAL: QLTT ACTION SHEET -->
-<div class="modal-backdrop" id="actionSheetModal" onclick="if(event.target===this) closeActionSheet()">
-  <div class="modal" style="max-width:460px;">
-    <div class="modal-header">
-      <span id="actionSheetTitle">Chọn tác vụ</span>
-      <button class="btn btn-light" style="padding:3px 8px;" onclick="closeActionSheet()">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="action-sheet-list" id="actionSheetList"></div>
-    </div>
-  </div>
-</div>
-
 </body>`);
 }
 
@@ -3077,6 +3080,42 @@ function checkNearbyDuplicate() {
 }
 function applyMatchedStoreForUpdate() { if (matchedCandidateId) editStore(matchedCandidateId); }
 function clearMatchedStore() { document.getElementById("editId").value = ""; matchedCandidateId = ""; document.getElementById("dupBanner").classList.remove("show"); }
+function autoSelectAdminFromText(text) {
+  const norm = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d").replace(/^(tinh|tp\.?|thanh pho|huyen|quan|tx\.?|thi xa|phuong|xa|thi tran|p\.?|x\.?|tt\.?|q\.?|h\.?)\s+/gi, "")
+    .replace(/\(moi\)|\(cu\)/gi, "").replace(/[^a-z0-9]/g, " ").replace(/\s+/g, " ").trim();
+  const hay = norm(text);
+  if (!hay) return false;
+  const mode = document.getElementById("inpAdminMode").value;
+  const tree = ADMIN_DATA[mode] || {};
+  let bestProv = "", bestDist = "", bestWard = "", bestScore = 0;
+
+  for (const [prov, dists] of Object.entries(tree)) {
+    const np = norm(prov);
+    const pHit = np && hay.includes(np);
+    for (const [dist, wards] of Object.entries(dists)) {
+      const nd = norm(dist);
+      const dHit = nd && hay.includes(nd);
+      for (const ward of wards) {
+        const nw = norm(ward);
+        const wHit = nw && hay.includes(nw);
+        let score = (pHit ? 4 : 0) + (dHit ? 2 : 0) + (wHit ? 3 : 0);
+        if (score > bestScore) {
+          bestScore = score;
+          bestProv = prov; bestDist = dist; bestWard = ward;
+        }
+      }
+    }
+  }
+  if (bestScore >= 4) {
+    populateModalProvince(bestProv);
+    populateModalDistrict(bestDist);
+    populateModalWard(bestWard);
+    return true;
+  }
+  return false;
+}
+
 function getGPS() {
   if (!navigator.geolocation) { alert("Trình duyệt không hỗ trợ GPS."); return; }
   document.getElementById("gpsStatus").textContent = "⏳ Đang lấy tọa độ GPS...";
@@ -3084,15 +3123,42 @@ function getGPS() {
     const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
     document.getElementById("inpLat").value = lat; document.getElementById("inpLng").value = lng;
     updateGmapsPreview(lat, lng);
+
+    let fullAddr = "", street = "", matched = false;
+    // 1. Thử Nominatim (OpenStreetMap)
     try {
       const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&addressdetails=1&accept-language=vi`);
-      const data = await res.json();
-      const addr = data.address || {};
-      const st = [addr.house_number, addr.road || addr.suburb].filter(Boolean).join(" ").trim();
-      if (st) document.getElementById("inpStreet").value = st;
-      if (data.display_name) document.getElementById("inpFullAddress").value = data.display_name;
-      document.getElementById("gpsStatus").textContent = "✅ Đã nhận diện địa chỉ từ GPS.";
-    } catch { document.getElementById("gpsStatus").textContent = "⚠️ Đã lấy tọa độ GPS (không tải được tên đường)."; }
+      if (res.ok) {
+        const data = await res.json();
+        const addr = data.address || {};
+        street = [addr.house_number, addr.road || addr.suburb].filter(Boolean).join(" ").trim();
+        fullAddr = data.display_name || "";
+      }
+    } catch (e) {}
+
+    // 2. Dự phòng BigDataCloud (chạy ổn định trên Safari iOS, không bị chặn CORS)
+    if (!fullAddr) {
+      try {
+        const res2 = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=vi`);
+        if (res2.ok) {
+          const d2 = await res2.json();
+          const parts = [d2.locality, d2.city, d2.principalSubdivision, d2.countryName].filter(Boolean);
+          fullAddr = [...new Set(parts)].join(", ");
+          street = d2.locality || "";
+        }
+      } catch (e) {}
+    }
+
+    if (street) document.getElementById("inpStreet").value = street;
+    if (fullAddr) {
+      document.getElementById("inpFullAddress").value = fullAddr;
+      matched = autoSelectAdminFromText(fullAddr);
+      document.getElementById("gpsStatus").textContent = matched
+        ? "✅ Đã lấy GPS, địa chỉ & tự chọn Tỉnh/Phường."
+        : "✅ Đã lấy GPS & địa chỉ (vui lòng kiểm tra lại Tỉnh/Phường).";
+    } else {
+      document.getElementById("gpsStatus").textContent = "⚠️ Đã lấy tọa độ GPS (không tải được tên đường).";
+    }
     checkNearbyDuplicate();
   }, err => { document.getElementById("gpsStatus").textContent = "❌ " + err.message; }, { enableHighAccuracy: true, timeout: 10000 });
 }
@@ -3150,6 +3216,14 @@ function saveReportMeta() {
   renderReport();
 }
 
+
+function selectQlttSection(section) {
+  switchTab(section);
+  if (section === "checkin") renderAttendance();
+  if (section === "stores") renderStoreList();
+  if (section === "map_filter") applyFilters();
+  if (section === "report") renderReport();
+}
 
 function setQlttHubActive(cardId) {
   document.querySelectorAll("#qlttNavGrid .qltt-nav-card").forEach(c => c.classList.remove("active"));
