@@ -254,6 +254,109 @@
     }
     .att-preview.show { display: block; }
 
+
+    /* Leader Dashboard Clean UI */
+    .leader-nav-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px;
+    }
+    @media (max-width: 850px) { .leader-nav-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .leader-nav-grid { grid-template-columns: 1fr; } }
+    .leader-nav-card {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      padding: 12px 14px; cursor: pointer; text-align: left;
+      transition: all 0.15s; display: flex; flex-direction: column; gap: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .leader-nav-card:hover { border-color: var(--primary-light); background: #f8fbff; }
+    .leader-nav-card.active {
+      border-color: var(--primary); background: #eff6ff;
+      box-shadow: 0 2px 8px rgba(0,84,166,0.16);
+    }
+    .leader-nav-card .ln-icon { font-size: 20px; }
+    .leader-nav-card .ln-title { font-weight: 800; font-size: 13px; color: var(--primary); }
+    .leader-nav-card .ln-sub { font-size: 11px; color: var(--muted); }
+
+    .qltt-nav-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px;
+    }
+    @media (max-width: 850px) { .qltt-nav-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .qltt-nav-grid { grid-template-columns: 1fr; } }
+    .qltt-nav-card {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      padding: 12px 14px; cursor: pointer; text-align: left;
+      transition: all 0.15s; display: flex; flex-direction: column; gap: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .qltt-nav-card:hover { border-color: var(--primary-light); background: #f8fbff; }
+    .qltt-nav-card.active {
+      border-color: var(--primary); background: #eff6ff;
+      box-shadow: 0 2px 8px rgba(0,84,166,0.16);
+    }
+    .qltt-nav-card .ln-icon { font-size: 20px; }
+    .qltt-nav-card .ln-title { font-weight: 800; font-size: 13px; color: var(--primary); }
+    .qltt-nav-card .ln-sub { font-size: 11px; color: var(--muted); }
+    .action-sheet-list { display: flex; flex-direction: column; gap: 8px; }
+    .action-sheet-btn {
+      width: 100%; justify-content: flex-start; padding: 11px 14px;
+      border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc;
+      color: #0f172a; font-weight: 700; cursor: pointer; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .action-sheet-btn:hover { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+    .action-sheet-desc { font-size: 11.5px; font-weight: 400; color: #475569; }
+
+
+    .drill-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .drill-item {
+      border: 1px solid #cbd5e1; border-radius: 8px; padding: 11px 12px;
+      background: #fff; cursor: pointer; transition: 0.15s;
+    }
+    .drill-item:hover { border-color: var(--primary); background: #f0f7ff; transform: translateY(-1px); }
+    .drill-item-title { font-weight: 700; color: var(--primary); font-size: 13.5px; margin-bottom: 3px; }
+    .drill-item-meta { font-size: 11.5px; color: #475569; }
+    .drill-breadcrumb {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 12.5px; margin-bottom: 12px; padding: 7px 10px;
+      background: #f1f5f9; border-radius: 6px;
+    }
+    .drill-crumb { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline; }
+    .drill-crumb.current { color: var(--text); text-decoration: none; cursor: default; }
+
+    .brand-ratio-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #eff6ff; border: 1.5px solid #2563eb; color: #1e3a8a;
+      padding: 5px 11px; border-radius: 999px; font-weight: 800; font-size: 12.5px;
+    }
+
+    .stay-tag-yes { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .stay-tag-no { background: #f1f5f9; color: #64748b; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+
+    .pdf-photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .pdf-photo-item { border: 1px solid #94a3b8; border-radius: 6px; padding: 6px; text-align: center; page-break-inside: avoid; }
+    .pdf-photo-item img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; display: block; margin-bottom: 4px; }
+    .pdf-photo-cap { font-size: 11px; color: #0f172a; line-height: 1.3; }
+
+    @media print {
+      body.printing-monthly #loginOverlay,
+      body.printing-monthly header,
+      body.printing-monthly .no-print,
+      body.printing-monthly #topGrid,
+      body.printing-monthly #attendanceCard,
+      body.printing-monthly #leaderNavGrid,
+      body.printing-monthly #mainTabs,
+      body.printing-monthly #dailyCheckinCard,
+      body.printing-monthly #regionStatsCard,
+      body.printing-monthly #storeListCard,
+      body.printing-monthly #allStoresCard,
+      body.printing-monthly #reportCard,
+      body.printing-monthly #adminUsersCard,
+      body.printing-monthly #leaderWorkCard,
+      body.printing-monthly #leaderMapCard { display: none !important; }
+      body.printing-monthly #leaderAttendanceCard { display: block !important; border: none !important; box-shadow: none !important; }
+      body.printing-monthly #leaderAttendanceCard .card-header { display: none !important; }
+      body.printing-monthly #leaderAttendancePrintArea { display: block !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -308,7 +411,7 @@
 
   <div class="container">
     <!-- TOP: FILTER + MAP -->
-    <div class="top-grid no-print">
+    <div class="top-grid no-print" id="topGrid">
       <div class="card" id="filterCard">
         <div class="card-header">
           <span>Bộ lọc địa bàn</span>
@@ -336,6 +439,12 @@
               <label id="lblWard">Xã / Phường (mới)</label>
               <select id="filterWard" onchange="applyFilters()">
                 <option value="">-- Tất cả Xã / Phường --</option>
+              </select>
+            </div>
+            <div class="filter-row">
+              <label>Sản phẩm / Nhãn hàng</label>
+              <select id="filterBrand" onchange="applyFilters()">
+                <option value="">-- Tất cả nhãn hàng --</option>
               </select>
             </div>
             <div class="filter-row">
@@ -367,7 +476,7 @@
       <div class="card" id="mapCard">
         <div class="card-header">
           <span>Bản đồ hệ thống đại lý (Ghim xanh + Tên)</span>
-          <span style="font-size:11px;font-weight:500;color:#475569;">Chạm ghim để xem chi tiết & Google Maps</span>
+          <span id="mapBrandRatioBadge" class="brand-ratio-badge">Hiển thị: 0 / 0 đại lý</span>
         </div>
         <div id="map"></div>
         <div class="map-hint">
@@ -437,6 +546,85 @@
       </div>
     </div>
 
+
+    <!-- QLTT COMPACT HUB (NO SALES) -->
+    <div id="qlttNavGrid" class="qltt-nav-grid no-print" style="display:none;">
+      <button type="button" class="qltt-nav-card" id="qn_checkin" onclick="openActionSheet('checkin')">
+        <span class="ln-icon">🕒</span>
+        <span class="ln-title">Check-in</span>
+        <span class="ln-sub">Sáng • Chiều • Ở lại thị trường</span>
+      </button>
+      <button type="button" class="qltt-nav-card" id="qn_store" onclick="openActionSheet('store')">
+        <span class="ln-icon">🏪</span>
+        <span class="ln-title">Check-in đại lý</span>
+        <span class="ln-sub">Thêm/cập nhật • Danh sách • Bản đồ</span>
+      </button>
+      <button type="button" class="qltt-nav-card" id="qn_filter" onclick="openActionSheet('filter')">
+        <span class="ln-icon">🧭</span>
+        <span class="ln-title">Bộ lọc địa bàn</span>
+        <span class="ln-sub">Trước / Sau sáp nhập • Xem bản đồ</span>
+      </button>
+      <button type="button" class="qltt-nav-card" id="qn_report" onclick="openActionSheet('report')">
+        <span class="ln-icon">📄</span>
+        <span class="ln-title">Báo cáo BCTT</span>
+        <span class="ln-sub">Sửa thông tin • Xem trước • Xuất PDF</span>
+      </button>
+    </div>
+
+    <!-- LEADER COMPACT NAVIGATION (Trưởng khu vực trở lên & Admin) -->
+    <div id="leaderNavGrid" class="leader-nav-grid no-print" style="display:none;">
+      <button type="button" class="leader-nav-card" id="ln_work" onclick="switchTab('leader_work')">
+        <span class="ln-icon">📋</span>
+        <span class="ln-title">Kiểm tra công việc theo ngày</span>
+        <span class="ln-sub">Chọn QLTT → Ngày đi làm → Chi tiết</span>
+      </button>
+      <button type="button" class="leader-nav-card" id="ln_stats" onclick="switchTab('stats')">
+        <span class="ln-icon">📊</span>
+        <span class="ln-title">Thống kê đại lý</span>
+        <span class="ln-sub">Lọc theo Tỉnh & Nhãn hàng</span>
+      </button>
+      <button type="button" class="leader-nav-card" id="ln_att" onclick="switchTab('leader_att')">
+        <span class="ln-icon">🕒</span>
+        <span class="ln-title">Bảng chấm công tháng</span>
+        <span class="ln-sub">Ở/Không ở nhà nghỉ & Xuất PDF ảnh</span>
+      </button>
+      <button type="button" class="leader-nav-card" id="ln_map" onclick="switchTab('leader_map')">
+        <span class="ln-icon">🗺️</span>
+        <span class="ln-title">Bản đồ hệ thống đại lý</span>
+        <span class="ln-sub">Lọc Tỉnh, Huyện, Xã, Nhãn hàng (SL/Tổng)</span>
+      </button>
+    </div>
+
+    <!-- LEADER 1: KIỂM TRA CÔNG VIỆC THEO NGÀY (DRILL-DOWN) -->
+    <div class="card no-print" id="leaderWorkCard" style="display:none;">
+      <div class="card-header">
+        <span>📋 Kiểm tra công việc theo ngày (QLTT)</span>
+        <span style="font-size:11.5px;color:#475569;">Nhấn tên QLTT → Chọn ngày đi làm → Xem chi tiết</span>
+      </div>
+      <div class="card-body">
+        <div class="drill-breadcrumb" id="leaderWorkBreadcrumb"></div>
+        <div id="leaderWorkContent"></div>
+      </div>
+    </div>
+
+    <!-- LEADER 3: BẢNG CHẤM CÔNG THÁNG + XUẤT PDF KÈM ẢNH Ở LẠI THỊ TRƯỜNG -->
+    <div class="card" id="leaderAttendanceCard" style="display:none;">
+      <div class="card-header no-print">
+        <span>🕒 Bảng chấm công tháng (Có/Không ở nhà nghỉ)</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <label style="font-size:12px;font-weight:600;">Tháng:</label>
+          <input type="month" id="attMonthFilter" onchange="renderLeaderMonthlyAttendance()" style="padding:4px 8px;font-size:12px;" />
+          <select id="attStaffFilter" onchange="renderLeaderMonthlyAttendance()" style="padding:4px 8px;font-size:12px;">
+            <option value="">-- Tất cả QLTT --</option>
+          </select>
+          <button type="button" class="btn btn-success" style="padding:5px 10px;font-size:12px;" onclick="exportMonthlyAttendancePDF()">🖨️ Xuất PDF kèm ảnh ở lại</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="leaderAttendancePrintArea"></div>
+      </div>
+    </div>
+
     <!-- TABS (Dynamic per role) -->
     <div class="tabs no-print" id="mainTabs"></div>
 
@@ -478,22 +666,46 @@
     <!-- 2. REGION STATS (For Trưởng khu vực trở lên & Admin) -->
     <div class="card no-print" id="regionStatsCard" style="display:none;">
       <div class="card-header">
-        <span>📊 Thống kê số lượng đại lý theo từng vùng</span>
-        <span style="font-size:11px;color:#475569;">Chế độ hiện tại: <b id="statsModeLabel">Sau sáp nhập</b></span>
+        <span>📊 Thống kê đại lý</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="statsProvFilter" onchange="renderRegionStats()" style="padding:4px 8px;font-size:12px;">
+            <option value="">-- Tất cả Tỉnh / TP --</option>
+          </select>
+          <select id="statsBrandFilter" onchange="renderRegionStats()" style="padding:4px 8px;font-size:12px;">
+            <option value="">-- Tất cả Nhãn hàng --</option>
+          </select>
+          <span style="font-size:11px;color:#475569;">Chế độ: <b id="statsModeLabel">Sau sáp nhập</b></span>
+        </div>
       </div>
-      <div class="card-body table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>STT</th>
-              <th>Tỉnh / Thành phố</th>
-              <th>Số đại lý</th>
-              <th>Tổng sản lượng TB (tấn)</th>
-              <th>Số dòng báo giá</th>
-            </tr>
-          </thead>
-          <tbody id="regionStatsBody"></tbody>
-        </table>
+      <div class="card-body">
+        <div class="kpi-grid" style="margin-top:0;margin-bottom:12px;">
+          <div class="kpi-box">
+            <div class="kpi-val" id="statsTotalMatch">0</div>
+            <div class="kpi-lbl">Số đại lý khớp lọc / Tổng</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="statsTotalVol">0</div>
+            <div class="kpi-lbl">Tổng SL TB (tấn)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="statsTotalBrands">0</div>
+            <div class="kpi-lbl">Số dòng báo giá</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Tỉnh / Thành phố</th>
+                <th>Số đại lý</th>
+                <th>Tổng sản lượng TB (tấn)</th>
+                <th>Số dòng báo giá</th>
+              </tr>
+            </thead>
+            <tbody id="regionStatsBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -796,52 +1008,490 @@ const DEFAULT_USERS = [
 
 const ADMIN_DATA = {
   before: {
-    "Đắk Lắk": {
-      "TP. Buôn Ma Thuột": ["P. Tân Lợi", "P. Tân An", "P. Tự An", "P. Ea Tam", "X. Ea Kao", "X. Cư Êbur"],
-      "H. Krông Pắk": ["TT. Phước An", "X. Ea Yông", "X. Hòa An", "X. Krông Búk", "X. Ea Knuếc"],
-      "H. Cư Kuin": ["X. Ea Tiêu", "X. Ea Bhốk", "X. Dray Bhăng", "X. Hòa Hiệp"],
-      "H. Krông Búk": ["X. Pơng Drang", "X. Cư Né", "X. Chư Kbô"],
-      "TX. Buôn Hồ": ["P. An Lạc", "P. Đạt Hiếu", "P. Thống Nhất"]
+    "Hà Nội": {
+      "Q. Hoàn Kiếm": ["P. Hàng Bạc", "P. Hàng Bài", "P. Hàng Bồ", "P. Tràng Tiền", "P. Đồng Xuân"],
+      "Q. Ba Đình": ["P. Điện Biên", "P. Kim Mã", "P. Giảng Võ", "P. Ngọc Khánh", "P. Thành Công"],
+      "Q. Đống Đa": ["P. Láng Hạ", "P. Ô Chợ Dừa", "P. Trung Liệt", "P. Khâm Thiên"],
+      "Q. Cầu Giấy": ["P. Dịch Vọng", "P. Yên Hòa", "P. Mai Dịch", "P. Trung Hòa"],
+      "Q. Hai Bà Trưng": ["P. Bạch Mai", "P. Minh Khai", "P. Vĩnh Tuy", "P. Phố Huế"],
+      "Q. Thanh Xuân": ["P. Nhân Chính", "P. Khương Trung", "P. Thanh Xuân Bắc"],
+      "Q. Hoàng Mai": ["P. Hoàng Liệt", "P. Giáp Bát", "P. Lĩnh Nam", "P. Định Công"],
+      "Q. Long Biên": ["P. Bồ Đề", "P. Gia Thụy", "P. Ngọc Lâm", "P. Việt Hưng"],
+      "Q. Nam Từ Liêm": ["P. Mỹ Đình 1", "P. Mỹ Đình 2", "P. Mễ Trì", "P. Tây Mỗ"],
+      "Q. Bắc Từ Liêm": ["P. Cổ Nhuế 1", "P. Xuân Đỉnh", "P. Phú Diễn"],
+      "Q. Hà Đông": ["P. Quang Trung", "P. Văn Quán", "P. Mộ Lao", "P. Dương Nội"],
+      "H. Đông Anh": ["TT. Đông Anh", "X. Hải Bối", "X. Vĩnh Ngọc", "X. Nguyên Khê"],
+      "H. Gia Lâm": ["TT. Trâu Quỳ", "X. Đa Tốn", "X. Ninh Hiệp", "X. Kiêu Kỵ"],
+      "H. Thanh Trì": ["TT. Văn Điển", "X. Tứ Hiệp", "X. Ngọc Hồi", "X. Tân Triều"]
     },
-    "Đắk Nông": {
-      "TP. Gia Nghĩa": ["P. Nghĩa Đức", "P. Nghĩa Thành", "P. Nghĩa Phú"],
-      "H. Đắk R'lấp": ["TT. Kiến Đức", "X. Quảng Tín", "X. Nhân Cơ"]
+    "TP. Hồ Chí Minh": {
+      "Q. 1": ["P. Bến Nghé", "P. Bến Thành", "P. Đa Kao", "P. Tân Định", "P. Nguyễn Thái Bình"],
+      "Q. 3": ["P. Võ Thị Sáu", "P. 1", "P. 2", "P. 9", "P. 14"],
+      "Q. 5": ["P. 1", "P. 5", "P. 7", "P. 11", "P. 14"],
+      "Q. 7": ["P. Tân Phong", "P. Tân Phú", "P. Phú Mỹ", "P. Tân Quy", "P. Bình Thuận"],
+      "Q. 10": ["P. 1", "P. 4", "P. 10", "P. 12", "P. 15"],
+      "Q. 12": ["P. Thạnh Lộc", "P. An Phú Đông", "P. Tân Chánh Hiệp", "P. Hiệp Thành"],
+      "Q. Bình Thạnh": ["P. 1", "P. 13", "P. 17", "P. 22", "P. 25"],
+      "Q. Gò Vấp": ["P. 1", "P. 5", "P. 10", "P. 14", "P. 17"],
+      "Q. Tân Bình": ["P. 2", "P. 4", "P. 10", "P. 12", "P. 15"],
+      "Q. Bình Tân": ["P. An Lạc", "P. Bình Trị Đông", "P. Tân Tạo", "P. Bình Hưng Hòa"],
+      "TP. Thủ Đức": ["P. Thảo Điền", "P. An Phú", "P. Hiệp Bình Chánh", "P. Linh Trung", "P. Trường Thọ"],
+      "H. Bình Chánh": ["TT. Tân Túc", "X. Bình Hưng", "X. Vĩnh Lộc A", "X. Vĩnh Lộc B"],
+      "H. Hóc Môn": ["TT. Hóc Môn", "X. Bà Điểm", "X. Xuân Thới Đông", "X. Thới Tam Thôn"],
+      "H. Củ Chi": ["TT. Củ Chi", "X. Tân An Hội", "X. Phước Vĩnh An", "X. Trung An"]
     },
-    "Lâm Đồng": {
-      "TP. Đà Lạt": ["P. 1", "P. 2", "P. 3", "P. 8", "P. 12"],
-      "TP. Bảo Lộc": ["P. 1", "P. 2", "P. B'Lao", "X. Lộc Châu"],
-      "H. Đức Trọng": ["TT. Liên Nghĩa", "X. Ninh Gia", "X. Hiệp Thạnh"]
+    "Hải Phòng": {
+      "Q. Hồng Bàng": ["P. Hoàng Văn Thụ", "P. Minh Khai", "P. Quán Toan", "P. Sở Dầu"],
+      "Q. Ngô Quyền": ["P. Lạch Tray", "P. Cầu Đất", "P. Đằng Giang", "P. Đông Khê"],
+      "Q. Lê Chân": ["P. An Biên", "P. Kênh Dương", "P. Vĩnh Niệm", "P. Dư Hàng Kênh"],
+      "Q. Hải An": ["P. Đằng Hải", "P. Cát Bi", "P. Đông Hải 1", "P. Tràng Cát"],
+      "TP. Thủy Nguyên": ["P. Thủy Đường", "P. Núi Đèo", "P. Hòa Bình", "P. An Lư"],
+      "H. An Dương": ["TT. An Dương", "X. An Đồng", "X. Đặng Cương"]
     },
-    "Khánh Hòa": {
-      "TP. Nha Trang": ["P. Vĩnh Hải", "P. Vĩnh Hòa", "P. Phước Long", "P. Vĩnh Nguyên"],
-      "TX. Ninh Hòa": ["P. Ninh Thủy", "P. Ninh Hiệp", "X. Ninh An", "X. Ninh Đa"],
-      "TP. Cam Ranh": ["P. Cam Lộc", "P. Cam Lợi", "P. Cam Nghĩa"]
+    "Đà Nẵng": {
+      "Q. Hải Châu": ["P. Thạch Thang", "P. Hải Châu 1", "P. Phước Ninh", "P. Hòa Thuận Đông"],
+      "Q. Thanh Khê": ["P. Tam Thuận", "P. Xuân Hà", "P. Chính Gián", "P. An Khê"],
+      "Q. Sơn Trà": ["P. An Hải Bắc", "P. An Hải Đông", "P. Mân Thái", "P. Thọ Quang"],
+      "Q. Ngũ Hành Sơn": ["P. Mỹ An", "P. Khuê Mỹ", "P. Hòa Hải", "P. Hòa Quý"],
+      "Q. Liên Chiểu": ["P. Hòa Khánh Bắc", "P. Hòa Khánh Nam", "P. Hòa Minh", "P. Hòa Hiệp Nam"],
+      "Q. Cẩm Lệ": ["P. Khuê Trung", "P. Hòa Phát", "P. Hòa An", "P. Hòa Thọ Đông"],
+      "H. Hòa Vang": ["X. Hòa Phong", "X. Hòa Châu", "X. Hòa Tiến", "X. Hòa Nhơn"]
     },
-    "Ninh Thuận": {
-      "TP. Phan Rang - Tháp Chàm": ["P. Kinh Dinh", "P. Phủ Hà", "P. Đô Vinh"],
-      "H. Ninh Phước": ["TT. Phước Dân", "X. An Hải"]
+    "Cần Thơ": {
+      "Q. Ninh Kiều": ["P. Tân An", "P. An Cư", "P. Xuân Khánh", "P. Hưng Lợi", "P. An Khánh"],
+      "Q. Bình Thủy": ["P. Bình Thủy", "P. Trà Nóc", "P. Long Tuyền", "P. An Thới"],
+      "Q. Cái Răng": ["P. Lê Bình", "P. Hưng Phú", "P. Ba Láng", "P. Thường Thạnh"],
+      "Q. Ô Môn": ["P. Châu Văn Liêm", "P. Phước Thới", "P. Trường Lạc"],
+      "Q. Thốt Nốt": ["P. Thốt Nốt", "P. Trung Kiên", "P. Thuận Hưng"]
+    },
+    "An Giang": {
+      "TP. Long Xuyên": ["P. Mỹ Bình", "P. Mỹ Long", "P. Mỹ Xuyên", "P. Bình Khánh"],
+      "TP. Châu Đốc": ["P. Châu Phú A", "P. Châu Phú B", "P. Núi Sam"],
+      "TX. Tân Châu": ["P. Long Thạnh", "P. Long Châu"],
+      "H. Thoại Sơn": ["TT. Núi Sập", "X. Vĩnh Trạch"]
+    },
+    "Bà Rịa - Vũng Tàu": {
+      "TP. Vũng Tàu": ["P. 1", "P. 2", "P. 7", "P. Thắng Tam", "P. Rạch Dừa", "P. 12"],
+      "TP. Bà Rịa": ["P. Phước Trung", "P. Phước Hiệp", "P. Long Toàn", "P. Kim Dinh"],
+      "TX. Phú Mỹ": ["P. Phú Mỹ", "P. Mỹ Xuân", "P. Hắc Dịch", "P. Tân Phước"],
+      "H. Long Điền": ["TT. Long Điền", "TT. Long Hải"]
+    },
+    "Bắc Giang": {
+      "TP. Bắc Giang": ["P. Hoàng Văn Thụ", "P. Ngô Quyền", "P. Trần Phú", "P. Dĩnh Kế"],
+      "TX. Việt Yên": ["P. Bích Động", "P. Nếnh", "P. Quang Châu", "P. Vân Trung"],
+      "H. Hiệp Hòa": ["TT. Thắng", "X. Đông Lỗ"]
+    },
+    "Bắc Kạn": {
+      "TP. Bắc Kạn": ["P. Đức Xuân", "P. Phùng Chí Kiên", "P. Nguyễn Thị Minh Khai", "P. Sông Cầu"],
+      "H. Chợ Mới": ["TT. Đồng Tâm", "X. Yên Hân"]
+    },
+    "Bạc Liêu": {
+      "TP. Bạc Liêu": ["P. 1", "P. 2", "P. 3", "P. 7", "P. Nhà Mát"],
+      "TX. Giá Rai": ["P. 1", "P. Hộ Phòng", "P. Láng Tròn"]
+    },
+    "Bắc Ninh": {
+      "TP. Bắc Ninh": ["P. Suối Hoa", "P. Tiền An", "P. Đại Phúc", "P. Võ Cường", "P. Kinh Bắc"],
+      "TP. Từ Sơn": ["P. Đông Ngàn", "P. Đình Bảng", "P. Đồng Kỵ", "P. Tân Hồng"],
+      "TX. Thuận Thành": ["P. Hồ", "P. Song Hồ", "P. Trí Quả"],
+      "TX. Quế Võ": ["P. Phố Mới", "P. Phương Liễu", "P. Nam Sơn"]
+    },
+    "Bến Tre": {
+      "TP. Bến Tre": ["P. An Hội", "P. Phú Khương", "P. 6", "P. 7", "X. Mỹ Thạnh An"],
+      "H. Châu Thành": ["TT. Châu Thành", "X. An Hiệp", "X. Giao Long"]
+    },
+    "Bình Định": {
+      "TP. Quy Nhơn": ["P. Lê Hồng Phong", "P. Ngô Mây", "P. Trần Phú", "P. Ghềnh Ráng", "P. Nhơn Bình"],
+      "TX. An Nhơn": ["P. Bình Định", "P. Đập Đá", "P. Nhơn Hưng"],
+      "TX. Hoài Nhơn": ["P. Bồng Sơn", "P. Tam Quan"]
+    },
+    "Bình Dương": {
+      "TP. Thủ Dầu Một": ["P. Phú Cường", "P. Hiệp Thành", "P. Chánh Nghĩa", "P. Phú Lợi", "P. Hòa Phú"],
+      "TP. Dĩ An": ["P. Dĩ An", "P. An Bình", "P. Đông Hòa", "P. Tân Đông Hiệp"],
+      "TP. Thuận An": ["P. Lái Thiêu", "P. An Phú", "P. Thuận Giao", "P. Bình Hòa"],
+      "TP. Tân Uyên": ["P. Uyên Hưng", "P. Tân Hiệp", "P. Khánh Bình"],
+      "TP. Bến Cát": ["P. Mỹ Phước", "P. Thới Hòa", "P. Chánh Phú Hòa"]
+    },
+    "Bình Phước": {
+      "TP. Đồng Xoài": ["P. Tân Phú", "P. Tân Bình", "P. Tân Đồng", "P. Tiến Thành"],
+      "TX. Chơn Thành": ["P. Hưng Long", "P. Minh Long", "P. Minh Thành"],
+      "TX. Phước Long": ["P. Long Thủy", "P. Thác Mơ"]
     },
     "Bình Thuận": {
-      "TP. Phan Thiết": ["P. Phú Thủy", "P. Xuân An", "P. Hưng Long"],
-      "TX. La Gi": ["P. Phước Hội", "P. Tân Thiện"]
+      "TP. Phan Thiết": ["P. Phú Thủy", "P. Xuân An", "P. Hưng Long", "P. Phú Hài", "P. Mũi Né", "P. Tiến Lợi"],
+      "TX. La Gi": ["P. Phước Hội", "P. Tân Thiện", "P. Tân An", "P. Bình Tân"],
+      "H. Hàm Thuận Nam": ["TT. Thuận Nam", "X. Hàm Mỹ", "X. Hàm Kiệm"],
+      "H. Tuy Phong": ["TT. Liên Hương", "TT. Phan Rí Cửa"]
+    },
+    "Cà Mau": {
+      "TP. Cà Mau": ["P. 1", "P. 2", "P. 5", "P. 6", "P. 8", "P. Tân Thành"],
+      "H. Năm Căn": ["TT. Năm Căn", "X. Hàm Rồng"]
+    },
+    "Cao Bằng": {
+      "TP. Cao Bằng": ["P. Sông Bằng", "P. Hợp Giang", "P. Tân Giang", "P. Đề Thám"],
+      "H. Trùng Khánh": ["TT. Trùng Khánh", "X. Đàm Thủy"]
+    },
+    "Đắk Lắk": {
+      "TP. Buôn Ma Thuột": ["P. Tân Lợi", "P. Tân An", "P. Tự An", "P. Ea Tam", "P. Thành Nhất", "P. Tân Lập", "X. Ea Kao", "X. Cư Êbur", "X. Hòa Phú", "X. Hòa Khánh"],
+      "TX. Buôn Hồ": ["P. An Lạc", "P. Đạt Hiếu", "P. Thống Nhất", "P. An Bình"],
+      "H. Krông Pắk": ["TT. Phước An", "X. Ea Yông", "X. Hòa An", "X. Krông Búk", "X. Ea Knuếc", "X. Ea Phê"],
+      "H. Cư Kuin": ["X. Ea Tiêu", "X. Ea Bhốk", "X. Dray Bhăng", "X. Hòa Hiệp", "X. Ea Ktur"],
+      "H. Krông Búk": ["X. Pơng Drang", "X. Cư Né", "X. Chư Kbô"],
+      "H. Cư M'gar": ["TT. Quảng Phú", "TT. Ea Pốk", "X. Cư Suê", "X. Ea Tul"],
+      "H. Ea Kar": ["TT. Ea Kar", "TT. Ea Knốp", "X. Ea Đar", "X. Cư Ni"],
+      "H. Krông Năng": ["TT. Krông Năng", "X. Tam Giang", "X. Phú Lộc"],
+      "H. Buôn Đôn": ["X. Ea Wer", "X. Tân Hòa", "X. Cuôr Knia"]
+    },
+    "Đắk Nông": {
+      "TP. Gia Nghĩa": ["P. Nghĩa Đức", "P. Nghĩa Thành", "P. Nghĩa Phú", "P. Nghĩa Tân", "P. Quảng Thành"],
+      "H. Đắk R'lấp": ["TT. Kiến Đức", "X. Quảng Tín", "X. Nhân Cơ", "X. Đắk Wer"],
+      "H. Cư Jút": ["TT. Ea T'ling", "X. Tâm Thắng", "X. Trúc Sơn"],
+      "H. Đắk Mil": ["TT. Đắk Mil", "X. Thuận An", "X. Đức Mạnh"],
+      "H. Đắk Song": ["TT. Đức An", "X. Nâm N'Jang", "X. Thuận Hà"]
+    },
+    "Điện Biên": {
+      "TP. Điện Biên Phủ": ["P. Mường Thanh", "P. Tân Thanh", "P. Him Lam", "P. Noong Bua"],
+      "TX. Mường Lay": ["P. Na Lay", "P. Sông Đà"]
+    },
+    "Đồng Nai": {
+      "TP. Biên Hòa": ["P. Trảng Dài", "P. Tân Phong", "P. Long Bình", "P. Tân Hiệp", "P. An Bình", "P. Bửu Long"],
+      "TP. Long Khánh": ["P. Xuân An", "P. Xuân Trung", "P. Phú Bình", "P. Suối Tre"],
+      "H. Long Thành": ["TT. Long Thành", "X. An Phước", "X. Long Đức", "X. Lộc An"],
+      "H. Nhơn Trạch": ["TT. Hiệp Phước", "X. Phú Hội", "X. Phước Thiền"],
+      "H. Trảng Bom": ["TT. Trảng Bom", "X. Hố Nai 3", "X. Bắc Sơn"]
+    },
+    "Đồng Tháp": {
+      "TP. Cao Lãnh": ["P. 1", "P. 2", "P. 4", "P. Mỹ Phú", "P. Hòa Thuận"],
+      "TP. Sa Đéc": ["P. 1", "P. 2", "P. An Hòa", "P. Tân Quy Đông"],
+      "TP. Hồng Ngự": ["P. An Thạnh", "P. An Lộc"]
+    },
+    "Gia Lai": {
+      "TP. Pleiku": ["P. Hoa Lư", "P. Tây Sơn", "P. Diên Hồng", "P. Ia Kring", "P. Yên Thế", "P. Chi Lăng"],
+      "TX. An Khê": ["P. An Phú", "P. Tây Sơn", "P. An Bình"],
+      "TX. Ayun Pa": ["P. Cheo Reo", "P. Hòa Bình", "P. Sông Bờ"],
+      "H. Chư Sê": ["TT. Chư Sê", "X. Ia Hlốp", "X. Dun"]
+    },
+    "Hà Giang": {
+      "TP. Hà Giang": ["P. Nguyễn Trãi", "P. Minh Khai", "P. Trần Phú", "P. Ngọc Hà"],
+      "H. Đồng Văn": ["TT. Đồng Văn", "TT. Phó Bảng"]
+    },
+    "Hà Nam": {
+      "TP. Phủ Lý": ["P. Lương Khánh Thiện", "P. Hai Bà Trưng", "P. Minh Khai", "P. Châu Sơn"],
+      "TX. Duy Tiên": ["P. Đồng Văn", "P. Hòa Mạc", "P. Bạch Thượng"],
+      "TX. Kim Bảng": ["P. Quế", "P. Ba Sao", "P. Đồng Hóa"]
+    },
+    "Hà Tĩnh": {
+      "TP. Hà Tĩnh": ["P. Bắc Hà", "P. Nam Hà", "P. Trần Phú", "P. Nguyễn Du", "P. Thạch Quý"],
+      "TX. Hồng Lĩnh": ["P. Bắc Hồng", "P. Nam Hồng", "P. Đậu Liêu"],
+      "TX. Kỳ Anh": ["P. Hưng Trí", "P. Kỳ Liên", "P. Kỳ Phương"]
+    },
+    "Hải Dương": {
+      "TP. Hải Dương": ["P. Quang Trung", "P. Lê Thanh Nghị", "P. Thanh Bình", "P. Tân Bình", "P. Việt Hòa"],
+      "TP. Chí Linh": ["P. Sao Đỏ", "P. Cộng Hòa", "P. Phả Lại"],
+      "TX. Kinh Môn": ["P. An Lưu", "P. Hiệp An", "P. Phú Thứ"]
+    },
+    "Hậu Giang": {
+      "TP. Vị Thanh": ["P. 1", "P. 3", "P. 4", "P. 5", "P. 7"],
+      "TP. Ngã Bảy": ["P. Ngã Bảy", "P. Lái Hiếu", "P. Hiệp Lợi"]
+    },
+    "Hòa Bình": {
+      "TP. Hòa Bình": ["P. Phương Lâm", "P. Đồng Tiến", "P. Tân Thịnh", "P. Hữu Nghị"],
+      "H. Lương Sơn": ["TT. Lương Sơn", "X. Hòa Sơn", "X. Nhuận Trạch"]
+    },
+    "Hưng Yên": {
+      "TP. Hưng Yên": ["P. Lê Lợi", "P. Hiến Nam", "P. An Tảo", "P. Quang Trung"],
+      "TX. Mỹ Hào": ["P. Bần Yên Nhân", "P. Phùng Chí Kiên", "P. Nhân Hòa"],
+      "H. Văn Giang": ["TT. Văn Giang", "X. Xuân Quan", "X. Phụng Công"]
+    },
+    "Khánh Hòa": {
+      "TP. Nha Trang": ["P. Lộc Thọ", "P. Vĩnh Hải", "P. Vĩnh Hòa", "P. Phước Long", "P. Vĩnh Nguyên", "P. Vĩnh Ngọc"],
+      "TX. Ninh Hòa": ["P. Ninh Thủy", "P. Ninh Hiệp", "P. Ninh Hải", "X. Ninh An", "X. Ninh Đa", "X. Ninh Quang"],
+      "TP. Cam Ranh": ["P. Cam Lộc", "P. Cam Lợi", "P. Cam Nghĩa", "P. Ba Ngòi", "P. Cam Phúc Bắc"],
+      "H. Diên Khánh": ["TT. Diên Khánh", "X. Diên An", "X. Diên Toàn"],
+      "H. Cam Lâm": ["TT. Cam Đức", "X. Cam Hải Tây", "X. Suối Tân"]
+    },
+    "Kiên Giang": {
+      "TP. Rạch Giá": ["P. Vĩnh Thanh Vân", "P. Vĩnh Bảo", "P. Vĩnh Lạc", "P. An Hòa", "P. Rạch Sỏi"],
+      "TP. Phú Quốc": ["P. Dương Đông", "P. An Thới", "X. Cửa Dương", "X. Dương Tơ"],
+      "TP. Hà Tiên": ["P. Bình San", "P. Đông Hồ", "P. Pháo Đài"]
+    },
+    "Kon Tum": {
+      "TP. Kon Tum": ["P. Quyết Thắng", "P. Quang Trung", "P. Thắng Lợi", "P. Duy Tân", "P. Trường Chinh"],
+      "H. Ngọc Hồi": ["TT. Plei Kần", "X. Đắk Xú"]
+    },
+    "Lai Châu": {
+      "TP. Lai Châu": ["P. Quyết Thắng", "P. Tân Phong", "P. Đoàn Kết", "P. Đông Phong"],
+      "H. Tam Đường": ["TT. Tam Đường", "X. Bình Lư"]
+    },
+    "Lâm Đồng": {
+      "TP. Đà Lạt": ["P. 1", "P. 2", "P. 3", "P. 4", "P. 8", "P. 9", "P. 11", "P. 12"],
+      "TP. Bảo Lộc": ["P. 1", "P. 2", "P. B'Lao", "P. Lộc Sơn", "X. Lộc Châu"],
+      "H. Đức Trọng": ["TT. Liên Nghĩa", "X. Ninh Gia", "X. Hiệp Thạnh", "X. Phú Hội"],
+      "H. Di Linh": ["TT. Di Linh", "X. Hòa Ninh", "X. Tân Châu"],
+      "H. Lâm Hà": ["TT. Đinh Văn", "TT. Nam Ban", "X. Mê Linh"]
+    },
+    "Lạng Sơn": {
+      "TP. Lạng Sơn": ["P. Chi Lăng", "P. Hoàng Văn Thụ", "P. Tam Thanh", "P. Vĩnh Trại"],
+      "H. Cao Lộc": ["TT. Cao Lộc", "TT. Đồng Đăng"]
+    },
+    "Lào Cai": {
+      "TP. Lào Cai": ["P. Cốc Lếu", "P. Kim Tân", "P. Bắc Lệnh", "P. Duyên Hải", "P. Lào Cai"],
+      "TX. Sa Pa": ["P. Sa Pa", "P. Phan Si Păng", "P. Hàm Rồng"]
+    },
+    "Long An": {
+      "TP. Tân An": ["P. 1", "P. 2", "P. 3", "P. 4", "P. Khánh Hậu"],
+      "H. Đức Hòa": ["TT. Đức Hòa", "TT. Hậu Nghĩa", "X. Đức Lập Hạ", "X. Mỹ Hạnh Nam"],
+      "H. Bến Lức": ["TT. Bến Lức", "X. Lương Hòa", "X. Nhựt Chánh"]
+    },
+    "Nam Định": {
+      "TP. Nam Định": ["P. Bà Triệu", "P. Nguyễn Du", "P. Trần Hưng Đạo", "P. Lộc Vượng", "P. Cửa Nam"],
+      "H. Hải Hậu": ["TT. Yên Định", "TT. Thịnh Long", "TT. Cồn"]
+    },
+    "Nghệ An": {
+      "TP. Vinh": ["P. Bến Thủy", "P. Hà Huy Tập", "P. Hưng Bình", "P. Lê Lợi", "P. Quán Bàu", "P. Cửa Lò"],
+      "TX. Thái Hòa": ["P. Hòa Hiếu", "P. Quang Tiến"],
+      "TX. Hoàng Mai": ["P. Quỳnh Thiện", "P. Mai Hùng"]
+    },
+    "Ninh Bình": {
+      "TP. Hoa Lư": ["P. Đông Thành", "P. Tân Thành", "P. Nam Thành", "P. Vân Giang", "P. Ninh Khánh"],
+      "TP. Tam Điệp": ["P. Bắc Sơn", "P. Trung Sơn", "P. Nam Sơn"],
+      "H. Gia Viễn": ["TT. Thịnh Vượng", "X. Gia Tân"]
+    },
+    "Ninh Thuận": {
+      "TP. Phan Rang - Tháp Chàm": ["P. Kinh Dinh", "P. Phủ Hà", "P. Đô Vinh", "P. Mỹ Bình", "P. Thanh Sơn", "P. Đông Hải"],
+      "H. Ninh Phước": ["TT. Phước Dân", "X. An Hải", "X. Phước Thuận"],
+      "H. Ninh Hải": ["TT. Khánh Hải", "X. Tri Hải", "X. Hộ Hải"]
+    },
+    "Phú Thọ": {
+      "TP. Việt Trì": ["P. Gia Cẩm", "P. Tân Dân", "P. Nông Trang", "P. Thanh Miếu", "P. Bạch Hạc"],
+      "TX. Phú Thọ": ["P. Âu Cơ", "P. Hùng Vương", "P. Phong Châu"]
+    },
+    "Phú Yên": {
+      "TP. Tuy Hòa": ["P. 1", "P. 2", "P. 5", "P. 7", "P. 9", "P. Phú Đông", "P. Phú Lâm"],
+      "TX. Sông Cầu": ["P. Xuân Phú", "P. Xuân Đài", "P. Xuân Thành"],
+      "TX. Đông Hòa": ["P. Hòa Vinh", "P. Hòa Hiệp Trung"]
+    },
+    "Quảng Bình": {
+      "TP. Đồng Hới": ["P. Hải Thành", "P. Đồng Hải", "P. Nam Lý", "P. Bắc Lý", "P. Đức Ninh Đông"],
+      "TX. Ba Đồn": ["P. Ba Đồn", "P. Quảng Long", "P. Quảng Thọ"]
+    },
+    "Quảng Nam": {
+      "TP. Tam Kỳ": ["P. An Mỹ", "P. Phước Hòa", "P. Tân Thạnh", "P. Hòa Hương", "P. An Xuân"],
+      "TP. Hội An": ["P. Minh An", "P. Cẩm Phô", "P. Sơn Phong", "P. Cẩm An", "P. Cửa Đại"],
+      "TX. Điện Bàn": ["P. Vĩnh Điện", "P. Điện Ngọc", "P. Điện Nam Bắc"]
+    },
+    "Quảng Ngãi": {
+      "TP. Quảng Ngãi": ["P. Lê Hồng Phong", "P. Trần Hưng Đạo", "P. Nguyễn Nghiêm", "P. Quảng Phú", "P. Trương Quang Trọng"],
+      "TX. Đức Phổ": ["P. Nguyễn Nghiêm", "P. Phổ Hòa", "P. Phổ Vinh"]
+    },
+    "Quảng Ninh": {
+      "TP. Hạ Long": ["P. Bãi Cháy", "P. Hồng Gai", "P. Bạch Đằng", "P. Cao Thắng", "P. Giếng Đáy"],
+      "TP. Cẩm Phả": ["P. Cẩm Trung", "P. Cẩm Thành", "P. Cẩm Bình", "P. Cửa Ông"],
+      "TP. Uông Bí": ["P. Quang Trung", "P. Thanh Sơn", "P. Phương Đông"],
+      "TP. Móng Cái": ["P. Trần Phú", "P. Ka Long", "P. Hòa Lạc"]
+    },
+    "Quảng Trị": {
+      "TP. Đông Hà": ["P. 1", "P. 2", "P. 5", "P. Đông Lương", "P. Đông Lễ"],
+      "TX. Quảng Trị": ["P. 1", "P. 2", "P. 3", "P. An Đôn"]
+    },
+    "Sóc Trăng": {
+      "TP. Sóc Trăng": ["P. 1", "P. 2", "P. 3", "P. 4", "P. 6", "P. 7"],
+      "TX. Vĩnh Châu": ["P. 1", "P. 2", "P. Khánh Hòa"]
+    },
+    "Sơn La": {
+      "TP. Sơn La": ["P. Tô Hiệu", "P. Quyết Thắng", "P. Chiềng Lề", "P. Quyết Tâm"],
+      "TX. Mộc Châu": ["P. Mộc Lỵ", "P. Mộc Sơn", "P. Bình Minh"]
+    },
+    "Tây Ninh": {
+      "TP. Tây Ninh": ["P. 1", "P. 2", "P. 3", "P. Hiệp Ninh", "P. Ninh Sơn"],
+      "TX. Trảng Bàng": ["P. Trảng Bàng", "P. An Tịnh", "P. Gia Lộc"],
+      "TX. Hòa Thành": ["P. Long Hoa", "P. Hiệp Tân", "P. Long Thành Bắc"]
+    },
+    "Thái Bình": {
+      "TP. Thái Bình": ["P. Đề Thám", "P. Kỳ Bá", "P. Lê Hồng Phong", "P. Bồ Xuyên", "P. Tiền Phong"],
+      "H. Tiền Hải": ["TT. Tiền Hải", "X. Đông Cơ"]
+    },
+    "Thái Nguyên": {
+      "TP. Thái Nguyên": ["P. Hoàng Văn Thụ", "P. Phan Đình Phùng", "P. Trưng Vương", "P. Túc Duyên", "P. Thịnh Đán"],
+      "TP. Sông Công": ["P. Mỏ Chè", "P. Thắng Lợi", "P. Cải Đan"],
+      "TP. Phổ Yên": ["P. Ba Hàng", "P. Đồng Tiến", "P. Bãi Bông"]
+    },
+    "Thanh Hóa": {
+      "TP. Thanh Hóa": ["P. Lam Sơn", "P. Ba Đình", "P. Điện Biên", "P. Đông Vệ", "P. Phú Sơn", "P. Đông Hải"],
+      "TP. Sầm Sơn": ["P. Bắc Sơn", "P. Trung Sơn", "P. Trường Sơn"],
+      "TX. Bỉm Sơn": ["P. Ba Đình", "P. Ngọc Trạo", "P. Bắc Sơn"],
+      "TX. Nghi Sơn": ["P. Hải Hòa", "P. Hải Thượng", "P. Nguyên Bình"]
+    },
+    "Thừa Thiên Huế": {
+      "Q. Phú Xuân": ["P. Thuận Lộc", "P. Đông Ba", "P. Hương Sơ", "P. An Hòa"],
+      "Q. Thuận Hóa": ["P. Phú Hội", "P. Phú Nhuận", "P. Vĩnh Ninh", "P. Xuân Phú", "P. An Cựu"],
+      "TX. Hương Thủy": ["P. Phú Bài", "P. Thủy Dương", "P. Thủy Phương"],
+      "TX. Hương Trà": ["P. Tứ Hạ", "P. Hương Văn", "P. Hương Chữ"]
+    },
+    "Tiền Giang": {
+      "TP. Mỹ Tho": ["P. 1", "P. 2", "P. 4", "P. 5", "P. 6", "P. Đạo Thạnh"],
+      "TP. Gò Công": ["P. 1", "P. 2", "P. 5", "P. Long Hòa"],
+      "TX. Cai Lậy": ["P. 1", "P. 4", "P. 5"]
+    },
+    "Trà Vinh": {
+      "TP. Trà Vinh": ["P. 1", "P. 2", "P. 3", "P. 4", "P. 5", "P. 7"],
+      "TX. Duyên Hải": ["P. 1", "P. 2"]
+    },
+    "Tuyên Quang": {
+      "TP. Tuyên Quang": ["P. Minh Xuân", "P. Phan Thiết", "P. Tân Quang", "P. Nông Tiến", "P. Ỷ La"],
+      "H. Sơn Dương": ["TT. Sơn Dương", "X. Tân Trào"]
+    },
+    "Vĩnh Long": {
+      "TP. Vĩnh Long": ["P. 1", "P. 2", "P. 3", "P. 4", "P. 8", "P. 9"],
+      "TX. Bình Minh": ["P. Cái Vồn", "P. Đông Thuận", "P. Thành Phước"]
+    },
+    "Vĩnh Phúc": {
+      "TP. Vĩnh Yên": ["P. Ngô Quyền", "P. Đống Đa", "P. Liên Bảo", "P. Khai Quang", "P. Tích Sơn"],
+      "TP. Phúc Yên": ["P. Trưng Trắc", "P. Hùng Vương", "P. Phúc Thắng"]
+    },
+    "Yên Bái": {
+      "TP. Yên Bái": ["P. Nguyễn Thái Học", "P. Đồng Tâm", "P. Minh Tân", "P. Yên Ninh", "P. Hồng Hà"],
+      "TX. Nghĩa Lộ": ["P. Trung Tâm", "P. Tân An", "P. Pú Trạng"]
     }
   },
   after: {
-    "Tỉnh Đắk Lắk (mới)": {
-      "Khu vực Buôn Ma Thuột": ["P. Buôn Ma Thuột", "P. Tân An", "P. Tân Lập", "P. Thành Nhất", "P. Ea Kao", "X. Hòa Phú"],
-      "Khu vực Krông Pắk": ["X. Krông Pắk", "X. Ea Knuếc", "X. Ea Phê", "X. Tân Tiến"],
-      "Khu vực Cư Kuin": ["X. Dray Bhăng", "X. Ea Ktur", "X. Ea Ning"],
-      "Khu vực Tuy Hòa (Phú Yên cũ)": ["P. Tuy Hòa", "P. Phú Yên", "P. Bình Kiến"]
+    "TP. Hà Nội": {
+      "Khu vực trung tâm": ["P. Hoàn Kiếm", "P. Cửa Nam", "P. Ba Đình", "P. Ngọc Hà", "P. Giảng Võ", "P. Hai Bà Trưng", "P. Đống Đa", "P. Kim Liên", "P. Láng", "P. Văn Miếu - Quốc Tử Giám"],
+      "Khu vực Tây - Bắc - Đông": ["P. Cầu Giấy", "P. Nghĩa Đô", "P. Yên Hòa", "P. Tây Hồ", "P. Thanh Xuân", "P. Hoàng Mai", "P. Long Biên", "P. Bồ Đề", "P. Từ Liêm", "P. Hà Đông"],
+      "Khu vực ngoại thành": ["X. Đông Anh", "X. Gia Lâm", "X. Thanh Trì", "X. Sóc Sơn", "X. Hoài Đức", "X. Đan Phượng", "X. Chương Mỹ", "X. Quốc Oai"]
     },
-    "Tỉnh Lâm Đồng (mới)": {
-      "Khu vực Đà Lạt": ["P. Xuân Hương - Đà Lạt", "P. Cam Ly - Đà Lạt", "P. Lâm Viên - Đà Lạt"],
-      "Khu vực Gia Nghĩa (Đắk Nông cũ)": ["P. Bắc Gia Nghĩa", "P. Nam Gia Nghĩa", "P. Đông Gia Nghĩa"],
-      "Khu vực Phan Thiết (Bình Thuận cũ)": ["P. Phan Thiết", "P. Phú Thủy", "P. Mũi Né"]
+    "TP. Hồ Chí Minh": {
+      "Khu vực TP. HCM (cũ)": ["P. Sài Gòn", "P. Bến Thành", "P. Tân Định", "P. Cầu Ông Lãnh", "P. Bàn Cờ", "P. Xuân Hòa", "P. Chợ Lớn", "P. Tân Hưng", "P. Tân Mỹ", "P. Bình Thạnh", "P. Gò Vấp", "P. Tân Bình", "P. Bình Tân", "P. Thủ Đức", "P. Hiệp Bình", "P. Linh Xuân"],
+      "Khu vực Bình Dương (cũ)": ["P. Thủ Dầu Một", "P. Phú Lợi", "P. Bình Dương", "P. Dĩ An", "P. Đông Hòa", "P. Thuận An", "P. Lái Thiêu", "P. Tân Uyên", "P. Bến Cát"],
+      "Khu vực Bà Rịa - Vũng Tàu (cũ)": ["P. Vũng Tàu", "P. Tam Thắng", "P. Rạch Dừa", "P. Bà Rịa", "P. Long Hương", "P. Phú Mỹ", "X. Long Điền", "X. Xuyên Mộc"]
+    },
+    "TP. Hải Phòng": {
+      "Khu vực Hải Phòng (cũ)": ["P. Hồng Bàng", "P. Ngô Quyền", "P. Lê Chân", "P. Hải An", "P. Kiến An", "P. Thủy Nguyên", "P. An Dương", "P. Đồ Sơn"],
+      "Khu vực Hải Dương (cũ)": ["P. Hải Dương", "P. Lê Thanh Nghị", "P. Thành Đông", "P. Chí Linh", "P. Chu Văn An", "P. Kinh Môn"]
+    },
+    "TP. Đà Nẵng": {
+      "Khu vực Đà Nẵng (cũ)": ["P. Hải Châu", "P. Hòa Cường", "P. Thanh Khê", "P. An Khê", "P. Sơn Trà", "P. Ngũ Hành Sơn", "P. Liên Chiểu", "P. Cẩm Lệ", "X. Hòa Vang"],
+      "Khu vực Quảng Nam (cũ)": ["P. Tam Kỳ", "P. Quảng Phú", "P. Bàn Thạch", "P. Hội An", "P. Hội An Đông", "P. Điện Bàn", "X. Đại Lộc", "X. Thăng Bình", "X. Núi Thành"]
+    },
+    "TP. Cần Thơ": {
+      "Khu vực Cần Thơ (cũ)": ["P. Ninh Kiều", "P. Cái Khế", "P. Tân An", "P. Bình Thủy", "P. Cái Răng", "P. Ô Môn", "P. Thốt Nốt"],
+      "Khu vực Sóc Trăng (cũ)": ["P. Sóc Trăng", "P. Phú Lợi", "P. Vĩnh Châu", "X. Mỹ Xuyên"],
+      "Khu vực Hậu Giang (cũ)": ["P. Vị Thanh", "P. Vị Tân", "P. Ngã Bảy", "X. Long Mỹ"]
+    },
+    "TP. Huế": {
+      "Khu vực nội đô": ["P. Phú Xuân", "P. Thuận Hóa", "P. An Cựu", "P. Thủy Xuân", "P. Kim Long", "P. Vỹ Dạ"],
+      "Khu vực ngoại thành": ["P. Phú Bài", "P. Hương Thủy", "P. Hương Trà", "P. Thuận An", "X. Phú Lộc", "X. Quảng Điền"]
+    },
+    "Tỉnh Tuyên Quang (mới)": {
+      "Khu vực Tuyên Quang (cũ)": ["P. Minh Xuân", "P. An Tường", "P. Nông Tiến", "X. Sơn Dương", "X. Yên Sơn"],
+      "Khu vực Hà Giang (cũ)": ["P. Hà Giang 1", "P. Hà Giang 2", "X. Đồng Văn", "X. Vị Xuyên"]
+    },
+    "Tỉnh Lào Cai (mới)": {
+      "Khu vực Lào Cai (cũ)": ["P. Lào Cai", "P. Cam Đường", "P. Sa Pa", "X. Bảo Thắng", "X. Bát Xát"],
+      "Khu vực Yên Bái (cũ)": ["P. Yên Bái", "P. Nam Cường", "P. Văn Phú", "P. Nghĩa Lộ", "X. Trấn Yên"]
+    },
+    "Tỉnh Thái Nguyên (mới)": {
+      "Khu vực Thái Nguyên (cũ)": ["P. Phan Đình Phùng", "P. Tích Lương", "P. Gia Sàng", "P. Sông Công", "P. Phổ Yên"],
+      "Khu vực Bắc Kạn (cũ)": ["P. Bắc Kạn", "P. Đức Xuân", "X. Chợ Mới", "X. Ba Bể"]
+    },
+    "Tỉnh Phú Thọ (mới)": {
+      "Khu vực Phú Thọ (cũ)": ["P. Việt Trì", "P. Nông Trang", "P. Thanh Miếu", "P. Phú Thọ", "X. Lâm Thao"],
+      "Khu vực Vĩnh Phúc (cũ)": ["P. Vĩnh Yên", "P. Vĩnh Phúc", "P. Phúc Yên", "X. Tam Dương"],
+      "Khu vực Hòa Bình (cũ)": ["P. Hòa Bình", "P. Kỳ Sơn", "X. Lương Sơn", "X. Kim Bôi"]
+    },
+    "Tỉnh Bắc Ninh (mới)": {
+      "Khu vực Bắc Ninh (cũ)": ["P. Kinh Bắc", "P. Võ Cường", "P. Vũ Ninh", "P. Từ Sơn", "P. Thuận Thành", "P. Quế Võ"],
+      "Khu vực Bắc Giang (cũ)": ["P. Bắc Giang", "P. Đa Mai", "P. Tân An", "P. Việt Yên", "P. Nếnh", "X. Hiệp Hòa"]
+    },
+    "Tỉnh Hưng Yên (mới)": {
+      "Khu vực Hưng Yên (cũ)": ["P. Phố Hiến", "P. Sơn Nam", "P. Mỹ Hào", "X. Văn Giang", "X. Văn Lâm"],
+      "Khu vực Thái Bình (cũ)": ["P. Thái Bình", "P. Trần Lãm", "P. Trần Hưng Đạo", "X. Tiền Hải", "X. Đông Hưng"]
+    },
+    "Tỉnh Ninh Bình (mới)": {
+      "Khu vực Ninh Bình (cũ)": ["P. Hoa Lư", "P. Nam Hoa Lư", "P. Tây Hoa Lư", "P. Tam Điệp", "X. Gia Viễn"],
+      "Khu vực Hà Nam (cũ)": ["P. Phủ Lý", "P. Phù Vân", "P. Duy Tiên", "P. Đồng Văn", "P. Kim Bảng"],
+      "Khu vực Nam Định (cũ)": ["P. Nam Định", "P. Đông A", "P. Trường Thi", "X. Hải Hậu", "X. Xuân Trường"]
+    },
+    "Tỉnh Quảng Trị (mới)": {
+      "Khu vực Quảng Trị (cũ)": ["P. Đông Hà", "P. Nam Đông Hà", "P. Quảng Trị", "X. Triệu Phong", "X. Gio Linh"],
+      "Khu vực Quảng Bình (cũ)": ["P. Đồng Hới", "P. Đồng Thuận", "P. Đồng Sơn", "P. Ba Đồn", "X. Bố Trạch"]
+    },
+    "Tỉnh Quảng Ngãi (mới)": {
+      "Khu vực Quảng Ngãi (cũ)": ["P. Cẩm Thành", "P. Nghĩa Lộ", "P. Trương Quang Trọng", "P. Đức Phổ", "X. Bình Sơn"],
+      "Khu vực Kon Tum (cũ)": ["P. Kon Tum", "P. Đắk Cấm", "P. Đắk Bla", "X. Ngọc Hồi", "X. Đắk Hà"]
+    },
+    "Tỉnh Gia Lai (mới)": {
+      "Khu vực Gia Lai (cũ)": ["P. Pleiku", "P. Diên Hồng", "P. An Phú", "P. Thống Nhất", "P. An Khê", "P. Ayun Pa", "X. Chư Sê"],
+      "Khu vực Bình Định (cũ)": ["P. Quy Nhơn", "P. Quy Nhơn Nam", "P. Quy Nhơn Bắc", "P. An Nhơn", "P. Hoài Nhơn", "X. Tuy Phước"]
     },
     "Tỉnh Khánh Hòa (mới)": {
-      "Khu vực Nha Trang": ["P. Nha Trang", "P. Bắc Nha Trang", "P. Nam Nha Trang"],
-      "Khu vực Ninh Hòa": ["P. Ninh Hòa", "P. Đông Ninh Hòa", "X. Bắc Ninh Hòa"],
-      "Khu vực Phan Rang (Ninh Thuận cũ)": ["P. Phan Rang", "P. Đông Hải", "P. Đô Vinh"]
+      "Khu vực Nha Trang": ["P. Nha Trang", "P. Bắc Nha Trang", "P. Nam Nha Trang", "P. Tây Nha Trang"],
+      "Khu vực Ninh Hòa": ["P. Ninh Hòa", "P. Đông Ninh Hòa", "P. Hòa Thắng", "X. Bắc Ninh Hòa", "X. Tân Định"],
+      "Khu vực Cam Ranh": ["P. Cam Ranh", "P. Bắc Cam Ranh", "P. Cam Linh", "P. Ba Ngòi", "X. Cam Lâm", "X. Diên Khánh"],
+      "Khu vực Phan Rang (Ninh Thuận cũ)": ["P. Phan Rang", "P. Đông Hải", "P. Đô Vinh", "P. Bảo An", "X. Ninh Phước", "X. Ninh Hải"]
+    },
+    "Tỉnh Lâm Đồng (mới)": {
+      "Khu vực Đà Lạt": ["P. Xuân Hương - Đà Lạt", "P. Cam Ly - Đà Lạt", "P. Lâm Viên - Đà Lạt", "P. Xuân Trường - Đà Lạt", "P. Lang Biang - Đà Lạt"],
+      "Khu vực Bảo Lộc - Đức Trọng": ["P. 1 Bảo Lộc", "P. 2 Bảo Lộc", "P. B'Lao", "X. Đức Trọng", "X. Di Linh", "X. Lâm Hà"],
+      "Khu vực Gia Nghĩa (Đắk Nông cũ)": ["P. Bắc Gia Nghĩa", "P. Nam Gia Nghĩa", "P. Đông Gia Nghĩa", "X. Kiến Đức", "X. Đắk Mil", "X. Cư Jút", "X. Đắk Song"],
+      "Khu vực Phan Thiết (Bình Thuận cũ)": ["P. Phan Thiết", "P. Phú Thủy", "P. Mũi Né", "P. Tiến Thành", "P. La Gi", "X. Hàm Thuận Nam", "X. Tuy Phong"]
+    },
+    "Tỉnh Đắk Lắk (mới)": {
+      "Khu vực Buôn Ma Thuột": ["P. Buôn Ma Thuột", "P. Tân An", "P. Tân Lập", "P. Thành Nhất", "P. Ea Kao", "X. Hòa Phú"],
+      "Khu vực Krông Pắk - Cư Kuin": ["X. Krông Pắk", "X. Ea Knuếc", "X. Ea Phê", "X. Tân Tiến", "X. Dray Bhăng", "X. Ea Ktur", "X. Ea Ning"],
+      "Khu vực Buôn Hồ - Huyện": ["P. Buôn Hồ", "P. Cư Bao", "X. Pơng Drang", "X. Krông Búk", "X. Ea Kar", "X. Quảng Phú"],
+      "Khu vực Tuy Hòa (Phú Yên cũ)": ["P. Tuy Hòa", "P. Phú Yên", "P. Bình Kiến", "P. Sông Cầu", "P. Đông Hòa", "X. Tuy An"]
+    },
+    "Tỉnh Đồng Nai (mới)": {
+      "Khu vực Đồng Nai (cũ)": ["P. Trấn Biên", "P. Tam Hiệp", "P. Long Bình", "P. Trảng Dài", "P. Long Khánh", "X. Long Thành", "X. Nhơn Trạch", "X. Trảng Bom"],
+      "Khu vực Bình Phước (cũ)": ["P. Bình Phước", "P. Đồng Xoài", "P. Chơn Thành", "P. Minh Hưng", "P. Phước Long"]
+    },
+    "Tỉnh Tây Ninh (mới)": {
+      "Khu vực Tây Ninh (cũ)": ["P. Tân Ninh", "P. Bình Minh", "P. Long Hoa", "P. Trảng Bàng", "P. An Tịnh"],
+      "Khu vực Long An (cũ)": ["P. Long An", "P. Tân An", "P. Khánh Hậu", "X. Đức Hòa", "X. Bến Lức"]
+    },
+    "Tỉnh Vĩnh Long (mới)": {
+      "Khu vực Vĩnh Long (cũ)": ["P. Long Châu", "P. Phước Hậu", "P. Tân Hạnh", "P. Bình Minh"],
+      "Khu vực Bến Tre (cũ)": ["P. An Hội", "P. Phú Khương", "P. Sơn Đông", "X. Châu Thành"],
+      "Khu vực Trà Vinh (cũ)": ["P. Trà Vinh", "P. Nguyệt Hóa", "P. Duyên Hải"]
+    },
+    "Tỉnh Đồng Tháp (mới)": {
+      "Khu vực Đồng Tháp (cũ)": ["P. Cao Lãnh", "P. Mỹ Ngãi", "P. Sa Đéc", "P. Hồng Ngự"],
+      "Khu vực Tiền Giang (cũ)": ["P. Mỹ Tho", "P. Đạo Thạnh", "P. Trung An", "P. Gò Công", "P. Cai Lậy"]
+    },
+    "Tỉnh Cà Mau (mới)": {
+      "Khu vực Cà Mau (cũ)": ["P. An Xuyên", "P. Lý Văn Lâm", "P. Tân Thành", "P. Hòa Thành", "X. Năm Căn"],
+      "Khu vực Bạc Liêu (cũ)": ["P. Bạc Liêu", "P. Vĩnh Trạch", "P. Hiệp Thành", "P. Giá Rai"]
+    },
+    "Tỉnh An Giang (mới)": {
+      "Khu vực An Giang (cũ)": ["P. Long Xuyên", "P. Bình Đức", "P. Mỹ Thới", "P. Châu Đốc", "P. Tân Châu"],
+      "Khu vực Kiên Giang (cũ)": ["P. Rạch Giá", "P. Vĩnh Thông", "P. Hà Tiên", "Đặc khu Phú Quốc"]
+    },
+    "Tỉnh Cao Bằng": {
+      "Khu vực trung tâm": ["P. Thục Phán", "P. Nùng Trí Cao", "P. Tân Giang", "X. Trùng Khánh", "X. Quảng Hòa"]
+    },
+    "Tỉnh Điện Biên": {
+      "Khu vực trung tâm": ["P. Điện Biên Phủ", "P. Mường Thanh", "P. Mường Lay", "X. Tuần Giáo"]
+    },
+    "Tỉnh Lai Châu": {
+      "Khu vực trung tâm": ["P. Tân Phong", "P. Đoàn Kết", "X. Tam Đường", "X. Than Uyên"]
+    },
+    "Tỉnh Sơn La": {
+      "Khu vực trung tâm": ["P. Tô Hiệu", "P. Chiềng Cơi", "P. Chiềng An", "P. Mộc Châu", "P. Mộc Sơn"]
+    },
+    "Tỉnh Lạng Sơn": {
+      "Khu vực trung tâm": ["P. Lương Văn Tri", "P. Kỳ Lừa", "P. Tam Thanh", "P. Đông Kinh", "X. Đồng Đăng"]
+    },
+    "Tỉnh Quảng Ninh": {
+      "Khu vực trung tâm": ["P. Hồng Gai", "P. Bãi Cháy", "P. Hạ Long", "P. Cẩm Phả", "P. Uông Bí", "P. Móng Cái 1"]
+    },
+    "Tỉnh Thanh Hóa": {
+      "Khu vực trung tâm": ["P. Hạc Thành", "P. Quảng Phú", "P. Đông Sơn", "P. Sầm Sơn", "P. Bỉm Sơn", "P. Nghi Sơn"]
+    },
+    "Tỉnh Nghệ An": {
+      "Khu vực trung tâm": ["P. Trường Vinh", "P. Thành Vinh", "P. Vinh Hưng", "P. Vinh Phú", "P. Cửa Lò", "P. Thái Hòa", "P. Hoàng Mai"]
+    },
+    "Tỉnh Hà Tĩnh": {
+      "Khu vực trung tâm": ["P. Thành Sen", "P. Trần Phú", "P. Bắc Hồng Lĩnh", "P. Nam Hồng Lĩnh", "P. Sông Trí", "P. Vũng Áng"]
     }
   }
 };
@@ -981,36 +1631,53 @@ function bootApp() {
 
 function buildTabsForRole() {
   const tabsEl = document.getElementById("mainTabs");
+  const leaderNav = document.getElementById("leaderNavGrid");
+  const attCard = document.getElementById("attendanceCard");
+  const topGrid = document.getElementById("topGrid");
   const r = currentUser.role;
-  let tabs = [];
-  if (r === "QLTT") {
-    tabs = [
-      { id: "stores", label: "📋 Danh sách cửa hàng (sau khi lọc)" },
-      { id: "allstores", label: `🏪 Toàn bộ cửa hàng (${stores.length})` },
-      { id: "report", label: "📄 Báo cáo Thị trường (BCTT - PDF)" }
-    ];
-  } else if (isManagerRole(r)) {
-    tabs = [
-      { id: "daily", label: "📅 Check-in hàng ngày QLTT" },
-      { id: "stats", label: "📊 Thống kê đại lý theo vùng" },
-      { id: "stores", label: "📋 Danh sách đại lý theo bộ lọc" }
-    ];
-  } else if (r === "ADMIN") {
-    tabs = [
-      { id: "daily", label: "📅 Check-in hàng ngày QLTT" },
-      { id: "stats", label: "📊 Thống kê vùng" },
-      { id: "stores", label: "📋 Danh sách lọc" },
-      { id: "allstores", label: `🏪 Toàn bộ (${stores.length})` },
-      { id: "report", label: "📄 Báo cáo BCTT" },
-      { id: "users", label: "🔐 Quản lý tài khoản" }
-    ];
+
+  // Populate brand dropdowns whenever role boots
+  populateBrandFilters();
+  const monthInput = document.getElementById("attMonthFilter");
+  if (monthInput && !monthInput.value) monthInput.value = todayISO.slice(0, 7);
+
+  if (isManagerRole(r)) {
+    // Compact leader layout: hide noisy tabs & self-attendance card
+    const qlttNav = document.getElementById("qlttNavGrid"); if (qlttNav) qlttNav.style.display = "none";
+    leaderNav.style.display = "grid";
+    tabsEl.style.display = "none";
+    attCard.style.display = "none";
+    topGrid.style.display = "none";
+    switchTab("leader_work");
+    return;
   }
 
-  tabsEl.innerHTML = tabs.map(t =>
-    `<button class="tab-btn" id="tabBtn_${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`
-  ).join("");
+  if (r === "ADMIN") {
+    const qlttNav = document.getElementById("qlttNavGrid"); if (qlttNav) qlttNav.style.display = "none";
+    leaderNav.style.display = "grid";
+    tabsEl.style.display = "flex";
+    attCard.style.display = "block";
+    const tabs = [
+      { id: "users", label: "🔐 Quản lý tài khoản" },
+      { id: "allstores", label: `🏪 Toàn bộ (${stores.length})` },
+      { id: "report", label: "📄 Báo cáo BCTT" }
+    ];
+    tabsEl.innerHTML = tabs.map(t =>
+      `<button class="tab-btn" id="tabBtn_${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`
+    ).join("");
+    switchTab("leader_work");
+    return;
+  }
 
-  switchTab(tabs[0].id);
+  // QLTT layout (compact buttons, no sales)
+  const qlttNav = document.getElementById("qlttNavGrid");
+  if (qlttNav) qlttNav.style.display = "grid";
+  leaderNav.style.display = "none";
+  tabsEl.style.display = "none";
+  attCard.style.display = "none";
+  topGrid.style.display = "none";
+  setQlttHubActive("qn_store");
+  switchTab("stores");
 }
 
 function switchTab(tabId) {
@@ -1019,15 +1686,51 @@ function switchTab(tabId) {
   const btn = document.getElementById("tabBtn_" + tabId);
   if (btn) btn.classList.add("active");
 
-  ["dailyCheckinCard", "regionStatsCard", "storeListCard", "allStoresCard", "reportCard", "adminUsersCard"].forEach(id => {
-    document.getElementById(id).style.display = "none";
+  // Highlight active leader nav card
+  document.querySelectorAll("#leaderNavGrid .leader-nav-card").forEach(c => c.classList.remove("active"));
+  if (tabId === "leader_work") document.getElementById("ln_work")?.classList.add("active");
+  if (tabId === "stats") document.getElementById("ln_stats")?.classList.add("active");
+  if (tabId === "leader_att") document.getElementById("ln_att")?.classList.add("active");
+  if (tabId === "leader_map") document.getElementById("ln_map")?.classList.add("active");
+
+  ["dailyCheckinCard", "regionStatsCard", "storeListCard", "allStoresCard", "reportCard", "adminUsersCard", "leaderWorkCard", "leaderAttendanceCard"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "none";
   });
 
-  if (tabId === "daily") {
+  const topGrid = document.getElementById("topGrid");
+  if (isManagerRole(currentUser?.role) || currentUser?.role === "ADMIN") {
+    // Only show topGrid (filter + map) when on leader_map or QLTT-style views
+    if (tabId === "leader_map" || tabId === "stores") {
+      topGrid.style.display = "grid";
+      setTimeout(() => { if (map) { map.invalidateSize(); fitMapToStores(); } }, 120);
+    } else {
+      topGrid.style.display = "none";
+    }
+  } else if (currentUser?.role === "QLTT") {
+    const showMapAndList = (tabId === "stores" || tabId === "map_filter");
+    topGrid.style.display = showMapAndList ? "grid" : "none";
+    document.getElementById("attendanceCard").style.display = (tabId === "checkin") ? "block" : "none";
+    if (showMapAndList) setTimeout(() => { if (map) { map.invalidateSize(); fitMapToStores(); } }, 120);
+  } else {
+    topGrid.style.display = "grid";
+  }
+
+  if (tabId === "leader_work") {
+    document.getElementById("leaderWorkCard").style.display = "block";
+    renderLeaderWorkView();
+  } else if (tabId === "leader_att") {
+    document.getElementById("leaderAttendanceCard").style.display = "block";
+    renderLeaderMonthlyAttendance();
+  } else if (tabId === "leader_map") {
+    document.getElementById("storeListCard").style.display = "block";
+    applyFilters();
+  } else if (tabId === "daily") {
     document.getElementById("dailyCheckinCard").style.display = "block";
     renderDailyCheckin();
   } else if (tabId === "stats") {
     document.getElementById("regionStatsCard").style.display = "block";
+    populateBrandFilters();
     renderRegionStats();
   } else if (tabId === "stores") {
     document.getElementById("storeListCard").style.display = "block";
@@ -1141,6 +1844,7 @@ function applyFilters() {
   const p = document.getElementById("filterProvince").value;
   const d = document.getElementById("filterDistrict").value;
   const w = document.getElementById("filterWard").value;
+  const b = (document.getElementById("filterBrand")?.value || "").trim().toLowerCase();
   const q = document.getElementById("filterSearch").value.trim().toLowerCase();
 
   filteredStores = stores.filter(s => {
@@ -1148,12 +1852,24 @@ function applyFilters() {
     if (p && area.province !== p) return false;
     if (d && area.district !== d) return false;
     if (w && area.ward !== w) return false;
+    if (b) {
+      const hasBrand = (s.products || []).some(x => (x.brand || "").trim().toLowerCase() === b);
+      if (!hasBrand) return false;
+    }
     if (q) {
       const hay = `${s.name} ${s.contact} ${(s.products||[]).map(x=>x.brand).join(" ")}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
+
+  const ratioBadge = document.getElementById("mapBrandRatioBadge");
+  if (ratioBadge) {
+    const bLabel = document.getElementById("filterBrand")?.value || "";
+    ratioBadge.textContent = bLabel
+      ? `Nhãn hàng "${bLabel}": ${filteredStores.length} / ${stores.length} đại lý`
+      : `Hiển thị: ${filteredStores.length} / ${stores.length} đại lý`;
+  }
 
   document.getElementById("kpiStores").textContent = filteredStores.length;
   document.getElementById("listCount").textContent = filteredStores.length;
@@ -1174,6 +1890,7 @@ function resetFilters() {
   document.getElementById("filterDistrict").innerHTML = `<option value="">-- Tất cả --</option>`;
   document.getElementById("filterWard").innerHTML = `<option value="">-- Tất cả Xã / Phường --</option>`;
   document.getElementById("filterSearch").value = "";
+  if (document.getElementById("filterBrand")) document.getElementById("filterBrand").value = "";
   applyFilters();
 }
 
@@ -1185,7 +1902,21 @@ function resetFilters() {
 function viewAnyPhoto(dataUrl, title = "Ảnh Timemark") {
   if (!dataUrl) return;
   const w = window.open("", "_blank");
-  if (w) w.document.write(`<title>${title}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${dataUrl}" style="max-width:100%;max-height:100vh;" /></body>`);
+  if (w) w.document.write(`<title>${title}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${dataUrl}" style="max-width:100%;max-height:100vh;" />
+<!-- MODAL: QLTT ACTION SHEET -->
+<div class="modal-backdrop" id="actionSheetModal" onclick="if(event.target===this) closeActionSheet()">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-header">
+      <span id="actionSheetTitle">Chọn tác vụ</span>
+      <button class="btn btn-light" style="padding:3px 8px;" onclick="closeActionSheet()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="action-sheet-list" id="actionSheetList"></div>
+    </div>
+  </div>
+</div>
+
+</body>`);
 }
 
 function getCurrentGPSAndAddress() {
@@ -1701,12 +2432,58 @@ async function drawSelectedRoute() {
   if (sum) sum.innerHTML = `<span>⚠️ Đường chim bay (offline): ${pts.length} điểm • ~<b>${(totalM/1000).toFixed(2)} km</b></span>`;
 }
 
-// MANAGER VIEW: REGION STATS
+function populateBrandFilters() {
+  const brandSet = new Set();
+  const provSet = new Set();
+  stores.forEach(s => {
+    (s.products || []).forEach(p => { if (p.brand && p.brand.trim()) brandSet.add(p.brand.trim()); });
+    const prov = (s[adminMode] && s[adminMode].province) || "";
+    if (prov) provSet.add(prov);
+  });
+  const brands = Array.from(brandSet).sort((a, b) => a.localeCompare(b, "vi"));
+  const provs = Array.from(provSet).sort((a, b) => a.localeCompare(b, "vi"));
+
+  ["filterBrand", "statsBrandFilter"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = `<option value="">-- Tất cả Nhãn hàng --</option>` + brands.map(b => `<option value="${b}">${b}</option>`).join("");
+    if (prev && brands.includes(prev)) el.value = prev;
+  });
+
+  const sp = document.getElementById("statsProvFilter");
+  if (sp) {
+    const prev = sp.value;
+    sp.innerHTML = `<option value="">-- Tất cả Tỉnh / TP --</option>` + provs.map(p => `<option value="${p}">${p}</option>`).join("");
+    if (prev && provs.includes(prev)) sp.value = prev;
+  }
+}
+
+// MANAGER VIEW: REGION STATS (Filter by Province & Brand)
 function renderRegionStats() {
-  document.getElementById("statsModeLabel").textContent = adminMode === "after" ? "Sau sáp nhập" : "Trước sáp nhập";
+  const lbl = document.getElementById("statsModeLabel");
+  if (lbl) lbl.textContent = adminMode === "after" ? "Sau sáp nhập" : "Trước sáp nhập";
   const tbody = document.getElementById("regionStatsBody");
+  if (!tbody) return;
+  const selProv = document.getElementById("statsProvFilter")?.value || "";
+  const selBrand = (document.getElementById("statsBrandFilter")?.value || "").trim().toLowerCase();
+
+  const matching = stores.filter(s => {
+    const prov = (s[adminMode] && s[adminMode].province) || "Chưa phân vùng";
+    if (selProv && prov !== selProv) return false;
+    if (selBrand && !(s.products || []).some(x => (x.brand || "").trim().toLowerCase() === selBrand)) return false;
+    return true;
+  });
+
+  const kpiMatch = document.getElementById("statsTotalMatch");
+  const kpiVol = document.getElementById("statsTotalVol");
+  const kpiBrands = document.getElementById("statsTotalBrands");
+  if (kpiMatch) kpiMatch.textContent = `${matching.length} / ${stores.length}`;
+  if (kpiVol) kpiVol.textContent = formatMoney(matching.reduce((a, s) => a + (Number(s.volume) || 0), 0));
+  if (kpiBrands) kpiBrands.textContent = matching.reduce((a, s) => a + (s.products || []).length, 0);
+
   const groups = {};
-  filteredStores.forEach(s => {
+  matching.forEach(s => {
     const prov = (s[adminMode] && s[adminMode].province) || "Chưa phân vùng";
     if (!groups[prov]) groups[prov] = { count: 0, vol: 0, brands: 0 };
     groups[prov].count += 1;
@@ -1715,7 +2492,7 @@ function renderRegionStats() {
   });
   const keys = Object.keys(groups);
   if (!keys.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="center" style="padding:14px;color:#6b7280;">Không có dữ liệu thống kê.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="center" style="padding:14px;color:#6b7280;">Không có dữ liệu thống kê khớp bộ lọc.</td></tr>`;
     return;
   }
   tbody.innerHTML = keys.map((k, i) => `
@@ -1727,6 +2504,239 @@ function renderRegionStats() {
       <td class="center">${groups[k].brands}</td>
     </tr>
   `).join("");
+}
+
+// =====================
+// LEADER 1: KIỂM TRA CÔNG VIỆC THEO NGÀY (DRILL-DOWN)
+// =====================
+let lwSelectedStaffId = "";
+let lwSelectedDate = "";
+
+function selectLeaderStaff(staffId) {
+  lwSelectedStaffId = staffId;
+  lwSelectedDate = "";
+  renderLeaderWorkView();
+}
+function selectLeaderDate(dateISO) {
+  lwSelectedDate = dateISO;
+  renderLeaderWorkView();
+}
+function resetLeaderDrill() {
+  lwSelectedStaffId = "";
+  lwSelectedDate = "";
+  renderLeaderWorkView();
+}
+
+function getAllQLTTStaff() {
+  const map = new Map();
+  users.filter(u => u.role === "QLTT").forEach(u => map.set(u.id, { id: u.id, fullName: u.fullName, region: u.region || "" }));
+  stores.forEach(s => {
+    const id = s.visitedById || s.visitedBy;
+    if (id && !map.has(id)) map.set(id, { id, fullName: s.visitedBy || id, region: (s.after?.province || s.before?.province || "") });
+  });
+  attendanceLogs.forEach(a => {
+    if (a.userId && !map.has(a.userId)) map.set(a.userId, { id: a.userId, fullName: a.fullName || a.userId, region: a.region || "" });
+  });
+  return Array.from(map.values());
+}
+
+function renderLeaderWorkView() {
+  const bc = document.getElementById("leaderWorkBreadcrumb");
+  const box = document.getElementById("leaderWorkContent");
+  if (!bc || !box) return;
+
+  const staffList = getAllQLTTStaff();
+
+  // Level 1: List of all QLTT
+  if (!lwSelectedStaffId) {
+    bc.innerHTML = `<span class="drill-crumb current">Danh sách tất cả Quản lý thị trường (${staffList.length})</span>`;
+    if (!staffList.length) {
+      box.innerHTML = `<div style="padding:16px;text-align:center;color:#64748b;">Chưa có tài khoản QLTT nào.</div>`;
+      return;
+    }
+    box.innerHTML = `<div class="drill-list">` + staffList.map(st => {
+      const visits = stores.filter(s => (s.visitedById || s.visitedBy) === st.id || s.visitedBy === st.fullName);
+      const days = new Set([
+        ...visits.map(v => (v.lastVisitedAt || "").slice(0, 10)).filter(Boolean),
+        ...attendanceLogs.filter(a => a.userId === st.id).map(a => a.date)
+      ]);
+      return `
+        <div class="drill-item" onclick="selectLeaderStaff('${st.id}')">
+          <div class="drill-item-title">👤 ${st.fullName}</div>
+          <div class="drill-item-meta">Khu vực: <b>${st.region || "Chưa phân vùng"}</b></div>
+          <div class="drill-item-meta" style="margin-top:4px;">📅 <b>${days.size}</b> ngày đi làm • 🏪 <b>${visits.length}</b> lượt đại lý</div>
+        </div>`;
+    }).join("") + `</div>`;
+    return;
+  }
+
+  const staff = staffList.find(x => x.id === lwSelectedStaffId) || { id: lwSelectedStaffId, fullName: lwSelectedStaffId };
+  const staffVisits = stores.filter(s => (s.visitedById || s.visitedBy) === staff.id || s.visitedBy === staff.fullName);
+  const staffAtts = attendanceLogs.filter(a => a.userId === staff.id || a.fullName === staff.fullName);
+
+  const daySet = new Set([
+    ...staffVisits.map(v => (v.lastVisitedAt || "").slice(0, 10)).filter(Boolean),
+    ...staffAtts.map(a => a.date)
+  ]);
+  const sortedDays = Array.from(daySet).sort((a, b) => b.localeCompare(a));
+
+  // Level 2: List of workdays for selected QLTT
+  if (!lwSelectedDate) {
+    bc.innerHTML = `<span class="drill-crumb" onclick="resetLeaderDrill()">Danh sách QLTT</span> <span>›</span> <span class="drill-crumb current">👤 ${staff.fullName} (${sortedDays.length} ngày)</span>`;
+    if (!sortedDays.length) {
+      box.innerHTML = `<div style="padding:16px;text-align:center;color:#64748b;">Nhân sự ${staff.fullName} chưa có dữ liệu ngày đi làm.</div>`;
+      return;
+    }
+    box.innerHTML = `<div class="drill-list">` + sortedDays.map(dISO => {
+      const dVN = dISO.split("-").reverse().join("/");
+      const dv = staffVisits.filter(v => (v.lastVisitedAt || "").slice(0, 10) === dISO);
+      const da = staffAtts.find(a => a.date === dISO);
+      const stayBadge = da?.overnight
+        ? `<span class="stay-tag-yes">🏨 Ở nhà nghỉ</span>`
+        : `<span class="stay-tag-no">Không ở lại</span>`;
+      return `
+        <div class="drill-item" onclick="selectLeaderDate('${dISO}')">
+          <div class="drill-item-title">📅 Ngày ${dVN}</div>
+          <div class="drill-item-meta">☀️ Sáng: <b>${da?.morning?.time || "Thiếu"}</b> • 🌇 Chiều: <b>${da?.evening?.time || "Thiếu"}</b></div>
+          <div class="drill-item-meta" style="margin-top:4px;">🏪 <b>${dv.length}</b> đại lý ghé thăm • ${stayBadge}</div>
+        </div>`;
+    }).join("") + `</div>`;
+    return;
+  }
+
+  // Level 3: Detailed info for selected QLTT & Date
+  const dVN = lwSelectedDate.split("-").reverse().join("/");
+  bc.innerHTML = `
+    <span class="drill-crumb" onclick="resetLeaderDrill()">Danh sách QLTT</span> <span>›</span>
+    <span class="drill-crumb" onclick="selectLeaderStaff('${staff.id}')">${staff.fullName}</span> <span>›</span>
+    <span class="drill-crumb current">📅 Ngày ${dVN}</span>`;
+
+  const dayVisits = staffVisits.filter(v => (v.lastVisitedAt || "").slice(0, 10) === lwSelectedDate);
+  const dayAtt = staffAtts.find(a => a.date === lwSelectedDate);
+
+  const slotCard = (title, rec) => {
+    if (!rec) return `<div class="att-box"><div class="att-box-title"><span>${title}</span><span class="att-status st-miss">Chưa ghi</span></div><div style="font-size:12px;color:#64748b;">Không có dữ liệu.</div></div>`;
+    const img = rec.photoDataUrl ? `<img src="${rec.photoDataUrl}" class="att-preview show" onclick="viewAnyPhoto('${rec.photoDataUrl}', '${title}')" />` : "";
+    return `<div class="att-box">
+      <div class="att-box-title"><span>${title}</span><span class="att-status st-ok">${rec.time}</span></div>
+      <div style="font-size:11.5px;color:#334155;">${rec.status}${rec.note ? ` • ${rec.note}` : ""}</div>
+      <div style="font-size:11px;color:#64748b;">${rec.address || (rec.lat ? `GPS: ${rec.lat}, ${rec.lng}` : "")}</div>
+      ${img}
+    </div>`;
+  };
+
+  let html = `<div class="att-grid">
+    ${slotCard("☀️ Check-in sáng", dayAtt?.morning)}
+    ${slotCard("🌇 Check-out chiều", dayAtt?.evening)}
+    ${slotCard("🌙 Ở lại thị trường", dayAtt?.overnight)}
+  </div>`;
+
+  html += `<h4 style="margin:12px 0 8px;color:var(--primary);font-size:13px;">🏪 Các đại lý đã ghé thăm ngày ${dVN} (${dayVisits.length} điểm)</h4>`;
+  if (!dayVisits.length) {
+    html += `<div style="padding:12px;color:#64748b;background:#f8fafc;border-radius:6px;">Không có lượt ghé thăm đại lý nào trong ngày này.</div>`;
+  } else {
+    html += `<div class="daily-grid">` + dayVisits.map(s => {
+      const area = s[adminMode] || s.after || s.before || {};
+      const img = s.photoDataUrl
+        ? `<img src="${s.photoDataUrl}" onclick="viewPhotoModal('${s.id}')" alt="${s.name}" />`
+        : `<div style="height:120px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">Chưa có ảnh</div>`;
+      const prods = (s.products || []).map(p => `${p.brand} (${p.type}): ${formatMoney(p.dealerPrice)}`).join("<br/>");
+      return `<div class="daily-card">${img}<div class="daily-card-body">
+        <b style="color:#1e3a8a;">${s.name}</b> (${s.contact || "-"})<br/>
+        <span style="color:#64748b;">${[area.ward, area.district, area.province].filter(Boolean).join(", ")}</span>
+        <div style="margin-top:4px;font-size:11px;color:#334155;">${prods || "Chưa có báo giá"}</div>
+      </div></div>`;
+    }).join("") + `</div>`;
+  }
+  box.innerHTML = html;
+}
+
+// =====================
+// LEADER 3: BẢNG CHẤM CÔNG THÁNG & XUẤT PDF KÈM ẢNH Ở LẠI THỊ TRƯỜNG
+// =====================
+function renderLeaderMonthlyAttendance() {
+  const area = document.getElementById("leaderAttendancePrintArea");
+  if (!area) return;
+  const monthVal = document.getElementById("attMonthFilter")?.value || todayISO.slice(0, 7);
+  const staffSel = document.getElementById("attStaffFilter");
+  const staffList = getAllQLTTStaff();
+  if (staffSel) {
+    const prev = staffSel.value;
+    staffSel.innerHTML = `<option value="">-- Tất cả QLTT --</option>` + staffList.map(u => `<option value="${u.id}">${u.fullName}</option>`).join("");
+    if (prev) staffSel.value = prev;
+  }
+  const selectedStaff = staffSel?.value || "";
+
+  const rows = attendanceLogs
+    .filter(a => (a.date || "").startsWith(monthVal) && (!selectedStaff || a.userId === selectedStaff))
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.fullName || "").localeCompare(b.fullName || "", "vi"));
+
+  const [y, m] = monthVal.split("-");
+  const overnightRows = rows.filter(r => !!r.overnight);
+
+  let html = `
+    <div style="text-align:center;margin-bottom:12px;">
+      <h3 style="margin:0;color:#0054a6;text-transform:uppercase;">BẢNG CHẤM CÔNG & THEO DÕI Ở LẠI THỊ TRƯỜNG</h3>
+      <div style="font-size:12.5px;color:#334155;">Tháng ${m}/${y} • Tổng số bản ghi: <b>${rows.length}</b> • Số đêm ở nhà nghỉ: <b>${overnightRows.length}</b></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Ngày</th>
+            <th>Họ và tên QLTT</th>
+            <th>Check-in sáng (≤08:00)</th>
+            <th>Check-out chiều (≥17:00)</th>
+            <th>Lưu trú thị trường</th>
+            <th>Giờ / Địa điểm nhà nghỉ</th>
+          </tr>
+        </thead>
+        <tbody>`;
+
+  if (!rows.length) {
+    html += `<tr><td colspan="7" class="center" style="padding:14px;color:#64748b;">Chưa có dữ liệu chấm công trong tháng ${m}/${y}.</td></tr>`;
+  } else {
+    html += rows.map((r, i) => `
+      <tr>
+        <td class="center">${i + 1}</td>
+        <td class="center">${r.date.split("-").reverse().join("/")}</td>
+        <td><b>${r.fullName}</b></td>
+        <td class="center">${r.morning ? `<b>${r.morning.time}</b> (${r.morning.status})` : `<span style="color:#dc2626;">Thiếu</span>`}</td>
+        <td class="center">${r.evening ? `<b>${r.evening.time}</b> (${r.evening.status})` : `<span style="color:#dc2626;">Thiếu</span>`}</td>
+        <td class="center">${r.overnight ? `<span class="stay-tag-yes">Có ở nhà nghỉ</span>` : `<span class="stay-tag-no">Không ở nhà nghỉ</span>`}</td>
+        <td style="font-size:11.5px;">${r.overnight ? `<b>${r.overnight.time}</b> • ${r.overnight.note || r.overnight.address || "-"}` : "-"}</td>
+      </tr>`).join("");
+  }
+  html += `</tbody></table></div>`;
+
+  // Attached photos for overnight market stay days (included in PDF print)
+  if (overnightRows.length > 0) {
+    html += `<div style="margin-top:16px;">
+      <h4 style="margin:0 0 8px;color:#0054a6;font-size:13px;text-transform:uppercase;">📷 Hình ảnh check-in các ngày ở lại thị trường (Tháng ${m}/${y})</h4>
+      <div class="pdf-photo-grid">`;
+    overnightRows.forEach(r => {
+      const img = r.overnight.photoDataUrl
+        ? `<img src="${r.overnight.photoDataUrl}" onclick="viewAnyPhoto('${r.overnight.photoDataUrl}', '${r.fullName} - ${r.date}')" alt="Ảnh ở lại" />`
+        : `<div style="height:120px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:11px;color:#94a3b8;">Không có ảnh</div>`;
+      html += `<div class="pdf-photo-item">
+        ${img}
+        <div class="pdf-photo-cap"><b>${r.fullName}</b><br/>Ngày ${r.date.split("-").reverse().join("/")} • ${r.overnight.time}<br/>${r.overnight.note || r.overnight.address || ""}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  }
+
+  area.innerHTML = html;
+}
+
+function exportMonthlyAttendancePDF() {
+  renderLeaderMonthlyAttendance();
+  document.body.classList.add("printing-monthly");
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => document.body.classList.remove("printing-monthly"), 500);
+  }, 200);
 }
 
 function renderStoreList() {
@@ -2138,6 +3148,77 @@ function saveReportMeta() {
   localStorage.setItem("vlxd_meta_v2", JSON.stringify(reportMeta));
   closeReportMetaModal();
   renderReport();
+}
+
+
+function setQlttHubActive(cardId) {
+  document.querySelectorAll("#qlttNavGrid .qltt-nav-card").forEach(c => c.classList.remove("active"));
+  const el = document.getElementById(cardId);
+  if (el) el.classList.add("active");
+}
+function closeActionSheet() {
+  document.getElementById("actionSheetModal").classList.remove("open");
+}
+function openActionSheet(group) {
+  const titleEl = document.getElementById("actionSheetTitle");
+  const listEl = document.getElementById("actionSheetList");
+  const configs = {
+    checkin: {
+      title: "🕒 Tác vụ Check-in / Chấm công",
+      activeCard: "qn_checkin",
+      items: [
+        { label: "☀️ Check-in sáng (≤ 08:00)", desc: "Chụp ảnh Timemark + GPS đầu ngày", fn: () => { switchTab("checkin"); startAttendanceWithPhoto("morning"); } },
+        { label: "🌇 Check-out chiều (≥ 17:00)", desc: "Chụp ảnh Timemark + GPS cuối ngày", fn: () => { switchTab("checkin"); startAttendanceWithPhoto("evening"); } },
+        { label: "🌙 Check-in ở lại thị trường (19:00–23:59)", desc: "Ghi nhận lưu trú kèm ảnh Timemark", fn: () => { switchTab("checkin"); document.getElementById("attStayNote")?.focus(); } },
+        { label: "📋 Xem bảng chấm công ngày", desc: "Mở khu vực chấm công & lịch sử ngày", fn: () => { switchTab("checkin"); renderAttendance(); } }
+      ]
+    },
+    store: {
+      title: "🏪 Tác vụ Check-in đại lý",
+      activeCard: "qn_store",
+      items: [
+        { label: "➕ Thêm cửa hàng / Check-in đại lý mới", desc: "Lấy GPS, chụp ảnh trực tiếp, nhập báo giá đối thủ", fn: () => { switchTab("stores"); openCheckinModal(); } },
+        { label: "📋 Danh sách đại lý đã lọc", desc: "Xem bảng đại lý & cập nhật thông tin", fn: () => { switchTab("stores"); } },
+        { label: "🗂️ Toàn bộ cửa hàng đã ghé thăm", desc: `Quản lý ${stores.length} điểm trên hệ thống`, fn: () => { switchTab("allstores"); } },
+        { label: "🗺️ Mở bản đồ hệ thống đại lý", desc: "Xem ghim xanh & căn giữa bản đồ", fn: () => { switchTab("map_filter"); } }
+      ]
+    },
+    filter: {
+      title: "🧭 Bộ lọc địa bàn & Bản đồ",
+      activeCard: "qn_filter",
+      items: [
+        { label: "🗺️ Hiện bộ lọc + Bản đồ địa bàn", desc: "Chuyển đổi Trước / Sau sáp nhập (63 / 34 tỉnh)", fn: () => { switchTab("map_filter"); } },
+        { label: "🔄 Đặt lại toàn bộ bộ lọc", desc: "Hiển thị lại tất cả đại lý", fn: () => { switchTab("map_filter"); resetFilters(); } }
+      ]
+    },
+    report: {
+      title: "📄 Báo cáo Thị trường (BCTT)",
+      activeCard: "qn_report",
+      items: [
+        { label: "👁️ Xem trước báo cáo BCTT", desc: "Hiển thị biểu mẫu báo cáo theo ngày lọc", fn: () => { switchTab("report"); } },
+        { label: "✏️ Sửa thông tin chung / Kế hoạch", desc: "Cập nhật kết quả, đề xuất, kế hoạch ngày mai", fn: () => { switchTab("report"); openReportMetaModal(); } },
+        { label: "🖨️ Xuất PDF báo cáo", desc: "In / lưu PDF chuẩn mẫu BCTT", fn: () => { exportPDF(); } }
+      ]
+    }
+  };
+  const cfg = configs[group];
+  if (!cfg) return;
+  setQlttHubActive(cfg.activeCard);
+  titleEl.textContent = cfg.title;
+  listEl.innerHTML = cfg.items.map((it, idx) =>
+    `<button type="button" class="action-sheet-btn" onclick="runActionSheetItem('${group}', ${idx})">
+      <span>${it.label}</span>
+      <span class="action-sheet-desc">${it.desc}</span>
+    </button>`
+  ).join("");
+  window.__actionSheetItems = cfg.items;
+  document.getElementById("actionSheetModal").classList.add("open");
+}
+function runActionSheetItem(group, idx) {
+  const items = window.__actionSheetItems || [];
+  const item = items[idx];
+  closeActionSheet();
+  if (item && typeof item.fn === "function") item.fn();
 }
 
 // Auto-boot if already logged in this session
