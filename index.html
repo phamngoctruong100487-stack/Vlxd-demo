@@ -7,18 +7,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-light: #2563eb;
-      --accent: #f59e0b;
-      --success: #10b981;
-      --danger: #ef4444;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --border: #e5e7eb;
-      --text: #111827;
-      --muted: #6b7280;
-    }
+    
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; }
 
@@ -188,6 +177,72 @@
       .report-sheet { border: none !important; padding: 0 !important; }
       @page { size: A4 landscape; margin: 10mm; }
     }
+
+    .route-pin-badge {
+      background: #1d4ed8; color: #fff; border: 2px solid #fff;
+      border-radius: 999px; width: 26px; height: 26px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+    .route-toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 12px; font-size: 12px;
+    }
+    .route-summary {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      color: #1e3a8a; font-weight: 600;
+    }
+
+    :root {
+      --primary: #0054a6;
+      --primary-light: #0066b3;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #eef4fa;
+      --card: rgba(255, 255, 255, 0.96);
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 102, 179, 0.09), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(0, 84, 166, 0.08), transparent 45%),
+        linear-gradient(180deg, #f3f8fd 0%, #e6eff8 100%);
+    }
+    .xt-watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      background-repeat: repeat;
+      background-size: 300px 210px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='210' viewBox='0 0 300 210'%3E%3Cg transform='translate(150,82)'%3E%3Cellipse cx='0' cy='0' rx='66' ry='48' fill='none' stroke='%230054a6' stroke-width='9'/%3E%3Cpath d='M-56,-14 C-16,-14 -14,18 14,18 L52,-38' fill='none' stroke='%230054a6' stroke-width='15' stroke-linecap='round'/%3E%3Cpath d='M-46,36 L8,-14 C34,-14 42,10 60,12' fill='none' stroke='%230054a6' stroke-width='13' stroke-linecap='round'/%3E%3C/g%3E%3Ctext x='150' y='158' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='14' fill='%230054a6'%3EXUAN THANH CEMENT%3C/text%3E%3Ctext x='150' y='176' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='12' fill='%230066b3'%3EGROUP%3C/text%3E%3C/svg%3E");
+    }
+    #appRoot, header, .container, .card { position: relative; z-index: 1; }
+    .brand-logo-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #ffffff; color: #0054a6;
+      padding: 3px 9px; border-radius: 7px; font-weight: 800; font-size: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    }
+    .att-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 768px) { .att-grid { grid-template-columns: 1fr; } }
+    .att-box {
+      border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 12px;
+      background: #f8fbff; display: flex; flex-direction: column; gap: 6px;
+    }
+    .att-box-title { font-weight: 700; color: #0054a6; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+    .att-status { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .st-ok { background: #dcfce7; color: #166534; }
+    .st-late { background: #fef3c7; color: #92400e; }
+    .st-miss { background: #fee2e2; color: #991b1b; }
+    .st-stay { background: #dbeafe; color: #1e40af; }
+
   </style>
 </head>
 <body>
@@ -218,9 +273,20 @@
 </div>
 
 <!-- MAIN APP -->
+<div class="xt-watermark"></div>
 <div id="appRoot" style="display:none;">
   <header class="no-print">
-    <h1>🗺️ Bản đồ VLXD & Báo cáo Thị trường</h1>
+    <h1>
+      <span class="brand-logo-badge">
+        <svg width="20" height="16" viewBox="0 0 120 88" aria-hidden="true">
+          <ellipse cx="60" cy="44" rx="52" ry="38" fill="none" stroke="#0054a6" stroke-width="8"/>
+          <path d="M16,32 C46,32 48,58 70,58 L100,12" fill="none" stroke="#0054a6" stroke-width="13" stroke-linecap="round"/>
+          <path d="M24,72 L66,32 C86,32 92,50 106,52" fill="none" stroke="#0054a6" stroke-width="11" stroke-linecap="round"/>
+        </svg>
+        XUAN THANH
+      </span>
+      Bản đồ VLXD & Báo cáo Thị trường
+    </h1>
     <div class="header-actions">
       <span class="user-chip" id="userChip"></span>
       <button class="btn btn-primary" id="btnAddStoreHeader" onclick="openCheckinModal()">+ Thêm cửa hàng / Check-in</button>
@@ -300,6 +366,62 @@
       </div>
     </div>
 
+
+    <!-- ATTENDANCE & OVERNIGHT MARKET STAY CARD -->
+    <div class="card no-print" id="attendanceCard">
+      <div class="card-header">
+        <span>🕒 Chấm công & Theo dõi ở lại thị trường (Xuan Thanh Cement Group)</span>
+        <span style="font-size:12px;color:#0054a6;">Quy định: Sáng ≤ 08:00 • Chiều ≥ 17:00 • Tối (19:00–23:59) ở lại thị trường</span>
+      </div>
+      <div class="card-body">
+        <div class="att-grid">
+          <div class="att-box">
+            <div class="att-box-title">
+              <span>☀️ Check-in sáng (≤ 08:00)</span>
+              <span class="att-status st-miss" id="attMorningBadge">Chưa check-in</span>
+            </div>
+            <div style="font-size:12px;color:#334155;" id="attMorningInfo">Chưa có dữ liệu ngày đang chọn.</div>
+            <button type="button" class="btn btn-blue" style="justify-content:center;" onclick="recordAttendance('morning')">📍 Check-in sáng (GPS)</button>
+          </div>
+          <div class="att-box">
+            <div class="att-box-title">
+              <span>🌇 Check-out chiều (≥ 17:00)</span>
+              <span class="att-status st-miss" id="attEveningBadge">Chưa check-out</span>
+            </div>
+            <div style="font-size:12px;color:#334155;" id="attEveningInfo">Chưa có dữ liệu ngày đang chọn.</div>
+            <button type="button" class="btn btn-primary" style="justify-content:center;" onclick="recordAttendance('evening')">🏁 Check-out chiều (GPS)</button>
+          </div>
+          <div class="att-box">
+            <div class="att-box-title">
+              <span>🌙 Ở lại thị trường (19:00–23:59)</span>
+              <span class="att-status st-miss" id="attOvernightBadge">Không đăng ký</span>
+            </div>
+            <div style="font-size:12px;color:#334155;" id="attOvernightInfo">Chưa có check-in tối.</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <input type="text" id="attStayNote" placeholder="Địa bàn / Khách sạn lưu trú..." style="flex:1;min-width:130px;padding:5px 8px;font-size:12px;" />
+              <button type="button" class="btn btn-success" onclick="recordAttendance('overnight')">🏨 Check-in tối</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Ngày</th>
+                <th>QLTT</th>
+                <th>Check-in sáng (≤08:00)</th>
+                <th>Check-out chiều (≥17:00)</th>
+                <th>Ở lại thị trường (19:00–23:59)</th>
+                <th>Vị trí / Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <!-- TABS (Dynamic per role) -->
     <div class="tabs no-print" id="mainTabs"></div>
 
@@ -323,6 +445,16 @@
             <div class="kpi-val" id="dailyCountPhotos">0</div>
             <div class="kpi-lbl">Hình ảnh chụp trong ngày</div>
           </div>
+        </div>
+        <div class="route-toolbar">
+          <label style="font-weight:700;color:#1e3a8a;">🧭 Hành trình QLTT:</label>
+          <select id="routeStaffSelect" onchange="renderDailyRoute()" style="padding:4px 8px;font-size:12px;">
+            <option value="">-- Chọn QLTT để vẽ tuyến --</option>
+          </select>
+          <button type="button" class="btn btn-blue" style="padding:4px 10px;font-size:11.5px;" onclick="drawSelectedRoute()">Vẽ tuyến đường tối ưu</button>
+          <button type="button" class="btn btn-light" style="padding:4px 9px;font-size:11.5px;" onclick="clearRoute()">Xóa tuyến</button>
+          <a id="routeGmapsLink" class="gmaps-link" href="#" target="_blank" rel="noopener" style="display:none;">🔗 Mở tuyến trên Google Maps</a>
+          <div class="route-summary" id="routeSummary"></div>
         </div>
         <div class="daily-grid" id="dailyGallery"></div>
       </div>
@@ -775,6 +907,7 @@ let existingPhotoDataUrl = "";
 let matchedCandidateId = "";
 let map = null;
 let markersLayer = null;
+let routeLayer = null;
 let activeTab = "";
 
 const isManagerRole = (role) => ["TRUONG_KHU_VUC", "GIAM_DOC_TRAM", "HDQT"].includes(role);
@@ -818,6 +951,7 @@ function bootApp() {
     map = L.map("map").setView([12.668, 108.11], 11);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
     markersLayer = L.layerGroup().addTo(map);
+    routeLayer = L.layerGroup().addTo(map);
   }
   setTimeout(() => map.invalidateSize(), 150);
 
@@ -827,6 +961,7 @@ function bootApp() {
 
   buildTabsForRole();
   setAdminMode("after");
+  renderAttendance();
 }
 
 function buildTabsForRole() {
@@ -982,6 +1117,7 @@ function onDistrictChange() {
 }
 
 function onDateChange() {
+  renderAttendance();
   if (activeTab === "daily") renderDailyCheckin();
   if (activeTab === "report") renderReport();
 }
@@ -1026,6 +1162,141 @@ function resetFilters() {
   applyFilters();
 }
 
+
+let attendanceLogs = JSON.parse(localStorage.getItem("vlxd_attendance_v1") || "[]");
+
+function getVNTimeParts(dateObj = new Date()) {
+  const fmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false
+  });
+  const parts = Object.fromEntries(fmt.formatToParts(dateObj).map(p => [p.type, p.value]));
+  return {
+    dateISO: `${parts.year}-${parts.month}-${parts.day}`,
+    hm: `${parts.hour}:${parts.minute}`,
+    minutes: Number(parts.hour) * 60 + Number(parts.minute)
+  };
+}
+
+function recordAttendance(slot) {
+  if (!currentUser) return;
+  const now = new Date();
+  const vn = getVNTimeParts(now);
+  const selectedDate = document.getElementById("reportDate").value || todayISO;
+  const stayNote = (document.getElementById("attStayNote")?.value || "").trim();
+
+  let status = "Hợp lệ";
+  if (slot === "morning") {
+    status = vn.minutes <= 8 * 60 ? "Đúng giờ (≤08:00)" : `Trễ giờ (${vn.hm})`;
+  } else if (slot === "evening") {
+    status = vn.minutes >= 17 * 60 ? "Đủ giờ (≥17:00)" : `Về sớm (${vn.hm})`;
+  } else if (slot === "overnight") {
+    const inWindow = vn.minutes >= 19 * 60 && vn.minutes <= 23 * 60 + 59;
+    status = inWindow ? "Ở lại thị trường (Đúng khung 19:00–23:59)" : `Ở lại thị trường (Ngoài khung: ${vn.hm})`;
+  }
+
+  const saveEntry = (lat = "", lng = "") => {
+    const keyDate = selectedDate;
+    let rec = attendanceLogs.find(x => x.date === keyDate && x.userId === currentUser.id);
+    if (!rec) {
+      rec = {
+        id: "att_" + Date.now(),
+        date: keyDate,
+        userId: currentUser.id,
+        fullName: currentUser.fullName,
+        region: currentUser.region || "",
+        morning: null, evening: null, overnight: null
+      };
+      attendanceLogs.unshift(rec);
+    }
+    const payload = { time: vn.hm, status, lat, lng, note: stayNote, recordedAt: now.toISOString() };
+    if (slot === "morning") rec.morning = payload;
+    if (slot === "evening") rec.evening = payload;
+    if (slot === "overnight") rec.overnight = payload;
+    localStorage.setItem("vlxd_attendance_v1", JSON.stringify(attendanceLogs));
+    renderAttendance();
+    alert(`✅ Đã ghi nhận ${slot === "morning" ? "Check-in sáng" : slot === "evening" ? "Check-out chiều" : "Check-in tối"} lúc ${vn.hm} (${status}).`);
+  };
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => saveEntry(pos.coords.latitude.toFixed(6), pos.coords.longitude.toFixed(6)),
+      () => saveEntry("", ""),
+      { enableHighAccuracy: true, timeout: 6000 }
+    );
+  } else {
+    saveEntry("", "");
+  }
+}
+
+function renderAttendance() {
+  const tbody = document.getElementById("attendanceTableBody");
+  if (!tbody) return;
+  const dateVal = document.getElementById("reportDate").value || todayISO;
+  const dayLogs = attendanceLogs.filter(x => x.date === dateVal);
+  const myRec = currentUser ? dayLogs.find(x => x.userId === currentUser.id) : null;
+
+  const mBadge = document.getElementById("attMorningBadge");
+  const mInfo = document.getElementById("attMorningInfo");
+  if (myRec?.morning) {
+    const ok = !myRec.morning.status.startsWith("Trễ");
+    mBadge.textContent = myRec.morning.status;
+    mBadge.className = "att-status " + (ok ? "st-ok" : "st-late");
+    mInfo.textContent = `Giờ ghi: ${myRec.morning.time}${myRec.morning.lat ? ` • GPS: ${myRec.morning.lat}, ${myRec.morning.lng}` : ""}`;
+  } else {
+    mBadge.textContent = "Chưa check-in"; mBadge.className = "att-status st-miss";
+    mInfo.textContent = "Chưa có check-in sáng (quy định ≤ 08:00).";
+  }
+
+  const eBadge = document.getElementById("attEveningBadge");
+  const eInfo = document.getElementById("attEveningInfo");
+  if (myRec?.evening) {
+    const ok = !myRec.evening.status.startsWith("Về sớm");
+    eBadge.textContent = myRec.evening.status;
+    eBadge.className = "att-status " + (ok ? "st-ok" : "st-late");
+    eInfo.textContent = `Giờ ghi: ${myRec.evening.time}${myRec.evening.lat ? ` • GPS: ${myRec.evening.lat}, ${myRec.evening.lng}` : ""}`;
+  } else {
+    eBadge.textContent = "Chưa check-out"; eBadge.className = "att-status st-miss";
+    eInfo.textContent = "Chưa có check-out chiều (quy định ≥ 17:00).";
+  }
+
+  const oBadge = document.getElementById("attOvernightBadge");
+  const oInfo = document.getElementById("attOvernightInfo");
+  if (myRec?.overnight) {
+    oBadge.textContent = "Đã ở lại"; oBadge.className = "att-status st-stay";
+    oInfo.textContent = `${myRec.overnight.time} • ${myRec.overnight.note || "Có lưu trú thị trường"}`;
+  } else {
+    oBadge.textContent = "Không đăng ký"; oBadge.className = "att-status st-miss";
+    oInfo.textContent = "Chưa check-in tối (19:00–23:59).";
+  }
+
+  const visibleLogs = (currentUser && (currentUser.role === "ADMIN" || isManagerRole(currentUser.role)))
+    ? dayLogs
+    : dayLogs.filter(x => x.userId === currentUser?.id);
+
+  if (!visibleLogs.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="center" style="padding:12px;color:#64748b;">Chưa có bản ghi chấm công nào cho ngày ${dateVal.split("-").reverse().join("/")}.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = visibleLogs.map((r, i) => {
+    const mTxt = r.morning ? `<b>${r.morning.time}</b> (${r.morning.status})` : `<span style="color:#dc2626;">Thiếu</span>`;
+    const eTxt = r.evening ? `<b>${r.evening.time}</b> (${r.evening.status})` : `<span style="color:#dc2626;">Thiếu</span>`;
+    const oTxt = r.overnight ? `<b>${r.overnight.time}</b> (${r.overnight.status})` : `<span style="color:#64748b;">Không</span>`;
+    const noteTxt = [r.overnight?.note, r.morning?.lat ? `GPS: ${r.morning.lat},${r.morning.lng}` : ""].filter(Boolean).join(" • ") || "-";
+    return `<tr>
+      <td class="center">${i + 1}</td>
+      <td class="center">${r.date.split("-").reverse().join("/")}</td>
+      <td><b>${r.fullName}</b></td>
+      <td>${mTxt}</td>
+      <td>${eTxt}</td>
+      <td>${oTxt}</td>
+      <td style="font-size:11.5px;">${noteTxt}</td>
+    </tr>`;
+  }).join("");
+}
+
 // MANAGER VIEW: DAILY CHECK-IN
 function renderDailyCheckin() {
   const dateVal = document.getElementById("reportDate").value || todayISO;
@@ -1040,6 +1311,7 @@ function renderDailyCheckin() {
   document.getElementById("dailyCountStaff").textContent = staffSet.size;
   document.getElementById("dailyCountPhotos").textContent = withPhoto.length;
 
+  populateRouteStaffSelect(visitedToday);
   const gallery = document.getElementById("dailyGallery");
   if (!visitedToday.length) {
     gallery.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:#6b7280;">Không có lượt check-in nào trong ngày ${d}/${m}/${y} theo bộ lọc hiện tại.</div>`;
@@ -1048,7 +1320,9 @@ function renderDailyCheckin() {
 
   gallery.innerHTML = visitedToday.map(s => {
     const area = s[adminMode] || s.after || s.before || {};
-    const timeStr = s.lastVisitedAt && s.lastVisitedAt.includes("T") ? s.lastVisitedAt.slice(11, 16) : "";
+    const timeStr = s.lastVisitedAt
+      ? new Date(s.lastVisitedAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Ho_Chi_Minh" })
+      : "";
     const imgBlock = s.photoDataUrl
       ? `<img src="${s.photoDataUrl}" onclick="viewPhotoModal('${s.id}')" alt="${s.name}" />`
       : `<div style="height:120px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">Chưa chụp ảnh</div>`;
@@ -1062,6 +1336,124 @@ function renderDailyCheckin() {
         </div>
       </div>`;
   }).join("");
+}
+
+
+function populateRouteStaffSelect(visitedToday) {
+  const sel = document.getElementById("routeStaffSelect");
+  if (!sel) return;
+  const prev = sel.value;
+  const staffList = Array.from(new Set(visitedToday.map(s => s.visitedBy || "Chưa rõ")));
+  sel.innerHTML = `<option value="">-- Chọn QLTT để vẽ tuyến (${staffList.length}) --</option>` +
+    staffList.map(name => `<option value="${name}">${name}</option>`).join("");
+  if (prev && staffList.includes(prev)) sel.value = prev;
+  else if (staffList.length === 1) sel.value = staffList[0];
+}
+
+function getSelectedRoutePoints() {
+  const dateVal = document.getElementById("reportDate").value || todayISO;
+  const staff = document.getElementById("routeStaffSelect")?.value || "";
+  if (!staff) return [];
+  return filteredStores
+    .filter(s => (s.lastVisitedAt || "").slice(0, 10) === dateVal && (s.visitedBy || "Chưa rõ") === staff && s.lat && s.lng)
+    .sort((a, b) => new Date(a.lastVisitedAt || 0) - new Date(b.lastVisitedAt || 0));
+}
+
+function clearRoute() {
+  if (routeLayer) routeLayer.clearLayers();
+  const sum = document.getElementById("routeSummary");
+  if (sum) sum.innerHTML = "";
+  const link = document.getElementById("routeGmapsLink");
+  if (link) link.style.display = "none";
+}
+
+function renderDailyRoute() {
+  clearRoute();
+  const pts = getSelectedRoutePoints();
+  if (pts.length >= 2) {
+    drawSelectedRoute();
+  } else if (pts.length === 1) {
+    const sum = document.getElementById("routeSummary");
+    if (sum) sum.innerHTML = `<span>Chỉ có 1 điểm check-in (${pts[0].name}), chưa đủ để nối tuyến.</span>`;
+  }
+}
+
+async function drawSelectedRoute() {
+  if (!map || !routeLayer) return;
+  routeLayer.clearLayers();
+  const sum = document.getElementById("routeSummary");
+  const gmapsLink = document.getElementById("routeGmapsLink");
+  const pts = getSelectedRoutePoints();
+
+  if (pts.length === 0) {
+    if (sum) sum.innerHTML = `<span style="color:#b45309;">Hãy chọn QLTT có ít nhất 2 điểm check-in trong ngày.</span>`;
+    if (gmapsLink) gmapsLink.style.display = "none";
+    return;
+  }
+
+  // Add numbered markers along the route
+  pts.forEach((s, idx) => {
+    const timeStr = s.lastVisitedAt
+      ? new Date(s.lastVisitedAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Ho_Chi_Minh" })
+      : "";
+    const icon = L.divIcon({
+      className: "",
+      html: `<div class="route-pin-badge">${idx + 1}</div>`,
+      iconSize: [26, 26],
+      iconAnchor: [13, 13]
+    });
+    L.marker([Number(s.lat), Number(s.lng)], { icon })
+      .bindPopup(`<b>Điểm ${idx + 1}: ${s.name}</b><br/>Giờ check-in: <b>${timeStr || "-"}</b><br/>QLTT: ${s.visitedBy || ""}`)
+      .addTo(routeLayer);
+  });
+
+  if (pts.length < 2) {
+    if (sum) sum.innerHTML = `<span>1 điểm check-in: ${pts[0].name}</span>`;
+    map.setView([Number(pts[0].lat), Number(pts[0].lng)], 14);
+    if (gmapsLink) gmapsLink.style.display = "none";
+    return;
+  }
+
+  // Build Google Maps multi-stop directions link
+  const origin = `${Number(pts[0].lat)},${Number(pts[0].lng)}`;
+  const dest = `${Number(pts[pts.length - 1].lat)},${Number(pts[pts.length - 1].lng)}`;
+  const waypoints = pts.slice(1, -1).map(s => `${Number(s.lat)},${Number(s.lng)}`).join("|");
+  const gmUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}${waypoints ? `&waypoints=${encodeURIComponent(waypoints)}` : ""}&travelmode=driving`;
+  if (gmapsLink) {
+    gmapsLink.href = gmUrl;
+    gmapsLink.style.display = "inline";
+  }
+
+  if (sum) sum.innerHTML = `<span>⏳ Đang tìm tuyến đường thực tế gần nhất...</span>`;
+
+  // Call OSRM public routing API (road-snapped fastest/shortest driving route)
+  const coordsParam = pts.map(s => `${Number(s.lng)},${Number(s.lat)}`).join(";");
+  try {
+    const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${coordsParam}?overview=full&geometries=geojson`);
+    const data = await res.json();
+    if (data && data.routes && data.routes.length > 0) {
+      const route = data.routes[0];
+      const latlngs = route.geometry.coordinates.map(c => [c[1], c[0]]);
+      const poly = L.polyline(latlngs, { color: "#1d4ed8", weight: 5, opacity: 0.85 }).addTo(routeLayer);
+      map.fitBounds(poly.getBounds(), { padding: [45, 45] });
+      const km = (route.distance / 1000).toFixed(2);
+      const mins = Math.max(1, Math.round(route.duration / 60));
+      if (sum) sum.innerHTML = `<span>✅ ${pts.length} điểm • <b>${km} km</b> • ~<b>${mins} phút</b> lái xe</span>`;
+      return;
+    }
+  } catch (e) {
+    // Fallback below
+  }
+
+  // Fallback straight-line polyline if offline / API rate-limited
+  const fallbackPts = pts.map(s => [Number(s.lat), Number(s.lng)]);
+  const poly = L.polyline(fallbackPts, { color: "#2563eb", weight: 4, dashArray: "6, 8", opacity: 0.8 }).addTo(routeLayer);
+  map.fitBounds(poly.getBounds(), { padding: [45, 45] });
+  let totalM = 0;
+  for (let i = 1; i < pts.length; i++) {
+    totalM += distanceMeters(Number(pts[i-1].lat), Number(pts[i-1].lng), Number(pts[i].lat), Number(pts[i].lng));
+  }
+  if (sum) sum.innerHTML = `<span>⚠️ Đường chim bay (offline): ${pts.length} điểm • ~<b>${(totalM/1000).toFixed(2)} km</b></span>`;
 }
 
 // MANAGER VIEW: REGION STATS
@@ -1157,7 +1549,7 @@ function renderAllStores() {
       <td>${s.contact || ""}</td>
       <td style="font-size:11px;"><div><b>Sau:</b> ${[a.ward,a.district,a.province].filter(Boolean).join(", ")||"-"}</div><div><b>Trước:</b> ${[b.ward,b.district,b.province].filter(Boolean).join(", ")||"-"}</div></td>
       <td class="center"><span class="badge-visit">${s.visitCount || 1} lần</span></td>
-      <td style="font-size:11px;white-space:nowrap;">${s.lastVisitedAt ? new Date(s.lastVisitedAt).toLocaleString("vi-VN") : "-"}</td>
+      <td style="font-size:11px;white-space:nowrap;">${s.lastVisitedAt ? new Date(s.lastVisitedAt).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }) : "-"}</td>
       <td class="num">${s.volume || 0}</td>
       <td class="center">${(s.products || []).length}</td>
       <td class="center" style="white-space:nowrap;">
